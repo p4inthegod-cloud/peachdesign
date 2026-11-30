@@ -72,12 +72,13 @@
     @media (max-width:760px){
       section[data-screen-label]{padding-top:68px !important;padding-bottom:68px !important;padding-left:16px !important;padding-right:16px !important;}
       #top{padding:0 !important;}
-      .hero-card{height:100dvh !important;min-height:100dvh !important;border-radius:0 !important;background:#04362a !important;}
-      .hero-card>img{object-fit:cover !important;object-position:center 52% !important;}
+      .hero-card{height:100dvh !important;min-height:100dvh !important;border-radius:0 !important;background:radial-gradient(circle at 50% 38%,#0a4836 0%,#021c15 74%) !important;}
+      .hero-card>img{object-fit:contain !important;object-position:center 38% !important;padding:74px 12px 235px !important;}
       .topbar{padding:14px 16px !important;}
       .tb-contact-txt{display:none !important;}
-      .hero-tagline{bottom:136px !important;font-size:13px !important;letter-spacing:0.1em !important;width:88% !important;max-width:88% !important;white-space:normal !important;line-height:1.4 !important;}
-      .hero-actions{bottom:48px !important;flex-direction:column !important;gap:10px !important;width:86% !important;}
+      .hero-bottom{bottom:28px !important;gap:16px !important;width:90% !important;}
+      .hero-tagline{font-size:13px !important;letter-spacing:0.09em !important;line-height:1.45 !important;}
+      .hero-actions{flex-direction:column !important;gap:10px !important;width:100% !important;}
       .hero-actions button{width:100% !important;}
       .carousel-wrap{transform:scale(0.56) !important;height:330px !important;margin-top:20px !important;}
       .marquee-sec{padding:9px 0 !important;}
@@ -97,7 +98,7 @@
 <div style="background:#021c15;min-height:100vh;width:100%;overflow-x:hidden;font-family:'Inter',sans-serif;">
 
   <!-- TOP BAR -->
-  <header class="topbar" data-screen-label="Top bar" style="position:fixed;top:0;left:0;right:0;z-index:60;display:flex;align-items:center;justify-content:space-between;padding:18px clamp(18px,4vw,48px);background:linear-gradient(180deg,rgba(2,24,18,0.88) 0%,rgba(2,24,18,0.45) 68%,rgba(2,24,18,0) 100%);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);">
+  <header class="topbar" data-screen-label="Top bar" style="position:fixed;top:0;left:0;right:0;z-index:60;display:flex;align-items:center;justify-content:space-between;padding:16px clamp(18px,4vw,48px);background:rgba(2,22,16,0.88);border-bottom:1px solid rgba(255,255,255,0.07);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);">
     <button class="tb-contact" onClick="{{ contact }}" style="display:inline-flex;align-items:center;gap:8px;background:none;border:none;cursor:pointer;color:#fff;font-family:'Inter',sans-serif;font-weight:600;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;padding:0;transition:color .2s ease;" style-hover="color:#EF5130">
       <span style="width:7px;height:7px;border-radius:99px;background:#EF5130;display:inline-block;box-shadow:0 0 10px #EF5130;"></span><span class="tb-contact-txt">Telegram @d4nelss</span>
     </button>
@@ -135,11 +136,13 @@
       <img src="assets/peach-logo-badge-green.png" alt="PEACH Design Studio" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 62%;display:block;">
       <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(2,28,21,0.38) 0%,rgba(2,28,21,0.08) 45%,rgba(2,28,21,0.82) 100%);pointer-events:none;"></div>
 
-      <p class="hero-tagline" style="position:absolute;left:50%;bottom:136px;transform:translateX(-50%);margin:0;width:max-content;max-width:90%;text-align:center;color:#fff;text-shadow:0 2px 24px rgba(0,0,0,0.65);font-family:'Inter',sans-serif;font-weight:700;font-size:clamp(14px,1.4vw,18px);letter-spacing:0.12em;line-height:1.3;text-transform:uppercase;z-index:6;">Рекламный дизайн и сайты для брендов, которые невозможно игнорировать</p>
+      <div class="hero-bottom" style="position:absolute;left:50%;bottom:44px;transform:translateX(-50%);width:min(90%,780px);display:flex;flex-direction:column;align-items:center;gap:22px;z-index:6;">
+        <p class="hero-tagline" style="margin:0;text-align:center;color:#fff;text-shadow:0 2px 24px rgba(0,0,0,0.75);font-family:'Inter',sans-serif;font-weight:700;font-size:clamp(14px,1.35vw,18px);letter-spacing:0.12em;line-height:1.35;text-transform:uppercase;">Рекламный дизайн и сайты для брендов, которые невозможно игнорировать</p>
 
-      <div class="hero-actions" style="position:absolute;left:50%;bottom:48px;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;gap:14px;z-index:6;">
-        <button onClick="{{ contact }}" style="background:#EF5130;border:none;cursor:pointer;color:#0d0d0d;font-family:'Oswald',sans-serif;font-weight:700;font-size:16px;line-height:1;text-transform:uppercase;letter-spacing:0.06em;padding:17px 34px;border-radius:999px;transition:transform .25s ease,box-shadow .25s ease;box-shadow:0 12px 34px rgba(239,81,48,0.34);white-space:nowrap;" style-hover="transform:translateY(-2px);box-shadow:0 16px 40px rgba(239,81,48,0.5)">Обсудить в Telegram</button>
-        <button onClick="{{ navPortfolio }}" style="background:rgba(2,28,21,0.68);border:1px solid rgba(255,255,255,0.32);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);cursor:pointer;color:#fff;font-family:'Inter',sans-serif;font-weight:600;font-size:14px;line-height:1;letter-spacing:0.04em;padding:17px 26px;border-radius:999px;transition:border-color .25s ease,background .25s ease;white-space:nowrap;" style-hover="border-color:#EF5130;background:rgba(2,28,21,0.9)">Смотреть работы ↓</button>
+        <div class="hero-actions" style="display:flex;align-items:center;justify-content:center;gap:14px;">
+          <button onClick="{{ contact }}" style="background:#EF5130;border:none;cursor:pointer;color:#0d0d0d;font-family:'Oswald',sans-serif;font-weight:700;font-size:16px;line-height:1;text-transform:uppercase;letter-spacing:0.06em;padding:17px 34px;border-radius:999px;transition:transform .25s ease,box-shadow .25s ease;box-shadow:0 12px 34px rgba(239,81,48,0.34);white-space:nowrap;" style-hover="transform:translateY(-2px);box-shadow:0 16px 40px rgba(239,81,48,0.5)">Обсудить в Telegram</button>
+          <button onClick="{{ navPortfolio }}" style="background:rgba(2,28,21,0.74);border:1px solid rgba(255,255,255,0.32);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);cursor:pointer;color:#fff;font-family:'Inter',sans-serif;font-weight:600;font-size:14px;line-height:1;letter-spacing:0.04em;padding:17px 26px;border-radius:999px;transition:border-color .25s ease,background .25s ease;white-space:nowrap;" style-hover="border-color:#EF5130;background:rgba(2,28,21,0.92)">Смотреть работы ↓</button>
+        </div>
       </div>
     </div>
   </section>
@@ -229,7 +232,7 @@
       <sc-for list="{{ filteredCases }}" as="item" hint-placeholder-count="4">
         <div onClick="{{ item.onClick }}" style="cursor:pointer;border-radius:26px;background:rgba(7,49,37,0.85);border:1px solid rgba(255,255,255,0.1);overflow:hidden;display:flex;flex-direction:column;transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease;" style-hover="transform:translateY(-5px);border-color:rgba(239,81,48,0.55);box-shadow:0 24px 56px rgba(0,0,0,0.48)">
           <div style="position:relative;aspect-ratio:16/10;width:100%;overflow:hidden;background:#04241b;">
-            <img src="{{ item.img }}" alt="{{ item.title }}" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;transition:transform .5s ease;" style-hover="transform:scale(1.03)">
+            <div style="{{ item.imgStyle }}" style-hover="transform:scale(1.03)"></div>
             <span style="position:absolute;top:16px;left:16px;background:rgba(2,28,21,0.86);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(239,81,48,0.45);color:#EF5130;font-family:'Fragment Mono',monospace;font-size:11px;letter-spacing:0.1em;padding:6px 11px;border-radius:8px;text-transform:uppercase;">{{ item.tag }}</span>
             <span style="position:absolute;bottom:14px;right:14px;background:rgba(2,28,21,0.82);color:#fff;font-family:'Fragment Mono',monospace;font-size:11px;padding:6px 11px;border-radius:8px;border:1px solid rgba(255,255,255,0.14);">{{ item.actionLabel }}</span>
           </div>
@@ -249,11 +252,11 @@
       </div>
       <div class="poster-strip" style="margin-top:0;">
         <sc-for list="{{ posters }}" as="p" hint-placeholder-count="4">
-          <div onClick="{{ p.onClick }}" style="cursor:pointer;position:relative;aspect-ratio:4/5;border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,0.1);background:#04241b;transition:transform .3s ease,border-color .3s ease;" style-hover="transform:translateY(-4px);border-color:#EF5130">
-            <img src="{{ p.img }}" alt="{{ p.title }}" style="width:100%;height:100%;object-fit:cover;display:block;">
-            <div style="position:absolute;inset:auto 0 0 0;padding:42px 14px 13px;background:linear-gradient(180deg,rgba(2,28,21,0) 0%,rgba(2,28,21,0.78) 45%,rgba(2,28,21,0.97) 100%);">
-              <div style="font-family:'Fragment Mono',monospace;font-size:10px;letter-spacing:0.1em;color:#FF7354;text-shadow:0 1px 6px rgba(0,0,0,0.9);text-transform:uppercase;">{{ p.niche }}</div>
-              <div style="font-family:'Inter',sans-serif;font-weight:700;font-size:14px;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,0.85);margin-top:2px;">{{ p.title }}</div>
+          <div onClick="{{ p.onClick }}" style="cursor:pointer;display:flex;flex-direction:column;border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,0.1);background:#05291f;transition:transform .3s ease,border-color .3s ease;" style-hover="transform:translateY(-4px);border-color:#EF5130">
+            <div style="{{ p.imgStyle }}"></div>
+            <div style="padding:12px 14px 14px;background:#04221a;border-top:1px solid rgba(255,255,255,0.06);">
+              <div style="font-family:'Fragment Mono',monospace;font-size:10px;letter-spacing:0.1em;color:#EF5130;text-transform:uppercase;">{{ p.niche }}</div>
+              <div style="font-family:'Inter',sans-serif;font-weight:700;font-size:14px;color:#fff;margin-top:3px;">{{ p.title }}</div>
             </div>
           </div>
         </sc-for>
@@ -278,8 +281,8 @@
             <span style="font-family:'Fragment Mono',monospace;font-size:11px;letter-spacing:0.14em;color:#EF5130;text-transform:uppercase;">СТАРТ · 2 ДНЯ</span>
             <span style="font-family:'Fragment Mono',monospace;font-size:11px;color:rgba(255,255,255,0.45);">01</span>
           </div>
-          <h3 style="margin:0 0 10px;color:#fff;font-family:'Oswald',sans-serif;font-weight:700;font-size:30px;text-transform:uppercase;line-height:1.05;">Тест-пак креативов</h3>
-          <p style="margin:0 0 24px;color:rgba(255,255,255,0.68);font-size:14px;line-height:1.5;">Быстрый вход, чтобы протестировать сильный визуал в рекламе и снизить цену клика.</p>
+          <h3 style="margin:0 0 10px;color:#fff;font-family:'Oswald',sans-serif;font-weight:700;font-size:28px;text-transform:uppercase;line-height:1.08;">Тест-пак креативов</h3>
+          <p style="margin:0 0 24px;min-height:44px;color:rgba(255,255,255,0.7);font-size:14px;line-height:1.5;">Быстрый вход, чтобы протестировать сильный визуал в рекламе и снизить цену клика.</p>
           <div style="font-family:'Oswald',sans-serif;font-weight:700;font-size:44px;color:#fff;line-height:1;margin-bottom:24px;">12 000 ₽</div>
           <div style="border-top:1px solid rgba(255,255,255,0.1);padding-top:20px;display:flex;flex-direction:column;gap:12px;font-size:14px;color:rgba(255,255,255,0.82);line-height:1.45;">
             <div><span style="color:#EF5130;margin-right:8px;">◆</span>5 статичных рекламных креативов</div>
@@ -298,8 +301,8 @@
             <span style="font-family:'Fragment Mono',monospace;font-size:11px;letter-spacing:0.12em;color:#0d0d0d;background:#EF5130;padding:4px 10px;border-radius:6px;font-weight:700;text-transform:uppercase;">ОПТИМАЛЬНО · 3–4 ДНЯ</span>
             <span style="font-family:'Fragment Mono',monospace;font-size:11px;color:#EF5130;">02</span>
           </div>
-          <h3 style="margin:0 0 10px;color:#fff;font-family:'Oswald',sans-serif;font-weight:700;font-size:30px;text-transform:uppercase;line-height:1.05;">Пакет под трафик</h3>
-          <p style="margin:0 0 24px;color:rgba(255,255,255,0.78);font-size:14px;line-height:1.5;">Полноценная сетка креативов для селлеров, экспертов и таргетологов под масштабирование.</p>
+          <h3 style="margin:0 0 10px;color:#fff;font-family:'Oswald',sans-serif;font-weight:700;font-size:28px;text-transform:uppercase;line-height:1.08;">Пакет под трафик</h3>
+          <p style="margin:0 0 24px;min-height:44px;color:rgba(255,255,255,0.78);font-size:14px;line-height:1.5;">Полноценная сетка креативов для селлеров, экспертов и таргетологов под масштабирование.</p>
           <div style="font-family:'Oswald',sans-serif;font-weight:700;font-size:44px;color:#EF5130;line-height:1;margin-bottom:24px;">20 000 ₽</div>
           <div style="border-top:1px solid rgba(239,81,48,0.3);padding-top:20px;display:flex;flex-direction:column;gap:12px;font-size:14px;color:#fff;line-height:1.45;">
             <div><span style="color:#EF5130;margin-right:8px;">◆</span>10 рекламных креативов под разные гипотезы</div>
@@ -318,8 +321,8 @@
             <span style="font-family:'Fragment Mono',monospace;font-size:11px;letter-spacing:0.14em;color:#EF5130;text-transform:uppercase;">ПОД КЛЮЧ · 4–5 ДНЕЙ</span>
             <span style="font-family:'Fragment Mono',monospace;font-size:11px;color:rgba(255,255,255,0.45);">03</span>
           </div>
-          <h3 style="margin:0 0 10px;color:#fff;font-family:'Oswald',sans-serif;font-weight:700;font-size:30px;text-transform:uppercase;line-height:1.05;">Связка: Сайт + Креативы</h3>
-          <p style="margin:0 0 24px;color:rgba(255,255,255,0.68);font-size:14px;line-height:1.5;">Полный комплект, чтобы сразу лить трафик на красивый сайт и принимать заявки.</p>
+          <h3 style="margin:0 0 10px;color:#fff;font-family:'Oswald',sans-serif;font-weight:700;font-size:28px;text-transform:uppercase;line-height:1.08;">Сайт + Креативы</h3>
+          <p style="margin:0 0 24px;min-height:44px;color:rgba(255,255,255,0.7);font-size:14px;line-height:1.5;">Полный комплект, чтобы сразу лить трафик на красивый сайт и принимать заявки.</p>
           <div style="font-family:'Oswald',sans-serif;font-weight:700;font-size:44px;color:#fff;line-height:1;margin-bottom:24px;">35 000 ₽</div>
           <div style="border-top:1px solid rgba(255,255,255,0.1);padding-top:20px;display:flex;flex-direction:column;gap:12px;font-size:14px;color:rgba(255,255,255,0.82);line-height:1.45;">
             <div><span style="color:#EF5130;margin-right:8px;">◆</span>Продающий одностраничный сайт под ключ</div>
@@ -439,12 +442,12 @@
           <button onClick="{{ contact }}" style="background:#EF5130;border:none;border-radius:14px;cursor:pointer;color:#0d0d0d;font-family:'Oswald',sans-serif;font-weight:700;font-size:18px;line-height:1;text-transform:uppercase;letter-spacing:0.04em;padding:19px 38px;transition:transform .25s ease,box-shadow .25s ease;box-shadow:0 12px 30px rgba(239,81,48,0.34);" style-hover="transform:translateY(-2px);box-shadow:0 16px 38px rgba(239,81,48,0.52)">Написать в Telegram</button>
           <a href="mailto:hello@peachdesign.art" style="color:rgba(255,255,255,0.62);font-family:'Fragment Mono',monospace;font-size:13px;text-decoration:none;padding:10px 6px;transition:color .2s ease;" style-hover="color:#fff">hello@peachdesign.art</a>
         </div>
-        <p style="margin:22px 0 0;font-family:'Fragment Mono',monospace;font-size:13px;letter-spacing:0.08em;color:rgba(255,255,255,0.48);">Telegram: @d4nelss · Ответ обычно в течение часа</p>
+        <p style="margin:22px 0 0;font-family:'Fragment Mono',monospace;font-size:13px;letter-spacing:0.08em;color:rgba(255,255,255,0.74);">Telegram: @d4nelss · Ответ обычно в течение часа</p>
       </div>
 
       <div style="flex:1 1 320px;min-width:300px;display:flex;justify-content:center;">
         <div style="position:relative;display:flex;flex-direction:column;align-items:center;transform:rotate(-3deg);">
-          <div style="width:46px;height:112px;background:#EF5130;writing-mode:vertical-rl;text-orientation:mixed;display:flex;align-items:center;justify-content:center;color:#0d0d0d;font-family:'Fragment Mono',monospace;font-size:12px;font-weight:700;letter-spacing:0.34em;text-transform:uppercase;">peach.studio</div>
+          <div style="width:46px;height:112px;background:#EF5130;writing-mode:vertical-rl;text-orientation:mixed;display:flex;align-items:center;justify-content:center;color:#0d0d0d;font-family:'Fragment Mono',monospace;font-size:11px;font-weight:700;letter-spacing:0.3em;text-transform:uppercase;mask-image:linear-gradient(180deg,transparent 0%,#000 38%);-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 38%);">peach.lab</div>
           <div style="width:24px;height:32px;background:#1a1a1a;border:1px solid #383838;border-radius:5px;margin-top:-8px;margin-bottom:-12px;position:relative;z-index:5;"></div>
           <div style="position:relative;width:296px;border-radius:22px;background:#0a3a2b;border:1px solid rgba(255,255,255,0.14);padding:28px 18px 18px;box-shadow:0 34px 70px rgba(0,0,0,0.65);z-index:4;">
             <div style="position:absolute;top:12px;left:50%;transform:translateX(-50%);width:46px;height:9px;border-radius:9px;background:#033929;border:1px solid #2c2c2c;"></div>
@@ -452,8 +455,10 @@
               <span style="color:#fff;font-family:'Inter',sans-serif;font-weight:600;font-size:18px;letter-spacing:-0.01em;">peach<span style="color:#EF5130;">.lab</span></span>
               <span style="width:30px;height:30px;border-radius:7px;background:#EF5130;display:flex;align-items:center;justify-content:center;color:#0d0d0d;font-family:'Oswald',sans-serif;font-weight:700;font-size:18px;">P</span>
             </div>
-            <div style="position:relative;aspect-ratio:1/1.02;border-radius:12px;overflow:hidden;background:radial-gradient(circle at 50% 45%,#0f5a43 0%,#032219 100%);border:1px solid rgba(239,81,48,0.22);display:flex;align-items:center;justify-content:center;">
-              <img src="assets/peach-logo-badge-green.png" alt="PE/ACH Badge" style="width:100%;height:100%;object-fit:cover;object-position:center 55%;display:block;">
+            <div style="position:relative;aspect-ratio:1/1.02;border-radius:12px;overflow:hidden;background:radial-gradient(circle at 50% 42%,#105f47 0%,#032018 100%);border:1px solid rgba(239,81,48,0.3);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:18px;text-align:center;">
+              <div style="font-family:'Oswald',sans-serif;font-weight:700;font-size:44px;letter-spacing:0.18em;color:#fff;line-height:1;">PE<span style="color:#EF5130;">/</span>ACH</div>
+              <div style="width:42px;height:2px;background:#EF5130;border-radius:2px;"></div>
+              <div style="font-family:'Fragment Mono',monospace;font-size:10px;letter-spacing:0.22em;color:rgba(255,255,255,0.72);text-transform:uppercase;">AD DESIGN STUDIO</div>
             </div>
             <div style="background:#ededed;border-radius:8px;margin-top:14px;padding:11px 12px 12px;display:flex;gap:10px;">
               <div style="flex:1;min-width:0;">
@@ -495,7 +500,7 @@
       <div onClick="{{ stopProp }}" style="position:relative;width:100%;max-width:980px;max-height:90dvh;overflow-y:auto;border-radius:24px;background:#052c21;border:1px solid rgba(239,81,48,0.4);padding:24px;box-shadow:0 32px 90px rgba(0,0,0,0.75);">
         <button onClick="{{ closeModal }}" style="position:absolute;top:14px;right:18px;z-index:5;width:38px;height:38px;border-radius:99px;background:rgba(2,28,21,0.85);border:1px solid rgba(255,255,255,0.2);color:#fff;font-size:22px;line-height:1;cursor:pointer;">×</button>
         <div style="border-radius:16px;overflow:hidden;background:#021610;display:flex;justify-content:center;margin-bottom:20px;">
-          <img src="{{ modalImg }}" alt="{{ modalTitle }}" style="width:100%;max-height:66dvh;object-fit:contain;display:block;">
+          <div style="{{ modalImgStyle }}"></div>
         </div>
         <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;">
           <div style="flex:1;min-width:240px;">
@@ -663,7 +668,11 @@ class Component extends DCLogic {
 
     const filteredCases = allCases
       .filter(c => this.state.filter === 'all' || c.cat === this.state.filter)
-      .map(c => ({ ...c, onClick: () => this.openCaseModal(c) }));
+      .map(c => ({
+        ...c,
+        imgStyle: `width:100%;height:100%;background:#04241b url('${c.img}') center/cover no-repeat;transition:transform .5s ease;`,
+        onClick: () => this.openCaseModal(c)
+      }));
 
     const rawPosters = [
       { title: 'Nord Form', niche: 'STREETWEAR', img: 'assets/poster-nordform.png', desc: 'Рекламный макет для бренда одежды с акцентом на выделение в ленте.' },
@@ -674,11 +683,16 @@ class Component extends DCLogic {
 
     const posters = rawPosters.map(p => ({
       ...p,
+      imgStyle: `width:100%;aspect-ratio:4/5;background:#04241b url('${p.img}') center/cover no-repeat;`,
       onClick: () => this.openCaseModal({ img: p.img, title: p.title, tag: 'РЕКЛАМНЫЙ МАКЕТ · ' + p.niche, desc: p.desc })
     }));
 
+    const modalImgStyle = this.state.modalImg
+      ? `width:100%;height:64dvh;background:#021610 url('${this.state.modalImg}') center/contain no-repeat;`
+      : 'width:100%;height:64dvh;background:#021610;';
+
     return {
-      cards, dots, filterTabs, filteredCases, posters,
+      cards, dots, filterTabs, filteredCases, posters, modalImgStyle,
       menuOpen: this.state.menuOpen,
       modalOpen: this.state.modalOpen,
       modalImg: this.state.modalImg,
