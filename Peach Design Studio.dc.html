@@ -33,30 +33,30 @@
     .svc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;width:100%;max-width:1040px;margin-top:84px;}
     .tb-nav{display:flex;align-items:center;gap:28px;}
 
-    .deep-sec{position:relative;overflow:hidden;isolation:isolate;}
-    .deep-sec::before{
+    .page-atmosphere{position:relative;background:#021c15;isolation:isolate;overflow:hidden;}
+    .page-atmosphere::before{
       content:'';
       position:absolute;
       inset:0;
       pointer-events:none;
       z-index:0;
       background-image:
-        linear-gradient(to right, rgba(255,255,255,0.032) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255,255,255,0.028) 1px, transparent 1px);
+        linear-gradient(to right, rgba(255,255,255,0.028) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.024) 1px, transparent 1px);
       background-size:72px 72px;
-      mask-image:radial-gradient(ellipse 78% 72% at 50% 45%, #000 18%, transparent 86%);
-      -webkit-mask-image:radial-gradient(ellipse 78% 72% at 50% 45%, #000 18%, transparent 86%);
+      opacity:0.9;
     }
-    .deep-sec::after{
+    .page-atmosphere::after{
       content:'';
       position:absolute;
       inset:0;
       pointer-events:none;
       z-index:0;
-      opacity:0.045;
+      opacity:0.04;
       background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
-    .deep-sec > *{position:relative;z-index:1;}
+    .page-atmosphere > section{position:relative;z-index:1;background-color:transparent !important;}
+    .deep-sec{position:relative;}
     .value-row{display:grid;grid-template-columns:1fr 220px;gap:32px;align-items:center;padding:42px 28px;border-top:1px solid rgba(255,255,255,0.09);border-radius:20px;transition:background .35s ease,border-color .35s ease;}
     .value-row:hover{background:linear-gradient(90deg,rgba(12,72,54,0.42) 0%,rgba(239,81,48,0.06) 100%);border-color:rgba(239,81,48,0.32);}
     .value-metric{display:flex;flex-direction:column;align-items:flex-end;justify-content:center;padding:20px 22px;border-radius:18px;background:rgba(2,22,16,0.62);border:1px solid rgba(239,81,48,0.22);box-shadow:inset 0 1px 0 rgba(255,255,255,0.06),0 14px 36px rgba(0,0,0,0.35);}
@@ -154,8 +154,11 @@
     </div>
   </section>
 
+  <!-- UNIFIED SEAMLESS ATMOSPHERE WRAPPER -->
+  <div class="page-atmosphere">
+
   <!-- SEC 01: CREATIVE CAROUSEL + 3 DIRECTIONS -->
-  <section id="creative" data-screen-label="Креатив" style="position:relative;background:radial-gradient(85% 55% at 50% -4%,rgba(239,81,48,0.13) 0%,rgba(239,81,48,0) 60%),linear-gradient(180deg,#05382a 0%,#021c15 100%);padding:110px 24px 100px;display:flex;flex-direction:column;align-items:center;">
+  <section id="creative" data-screen-label="Креатив" style="position:relative;background:radial-gradient(54% 38% at 50% 34%,rgba(239,81,48,0.11) 0%,transparent 72%),radial-gradient(48% 36% at 80% 68%,rgba(16,120,88,0.22) 0%,transparent 72%);padding:110px 24px 100px;display:flex;flex-direction:column;align-items:center;">
     <div style="display:inline-flex;align-items:center;gap:9px;margin:0 0 22px;">
       <span style="font-family:'Fragment Mono',monospace;font-size:11px;letter-spacing:0.1em;color:#0d0d0d;background:#EF5130;padding:5px 9px;border-radius:5px;text-transform:uppercase;line-height:1;">SEC&nbsp;01</span>
       <span style="font-family:'Fragment Mono',monospace;font-size:12px;letter-spacing:0.16em;color:#EF5130;text-transform:uppercase;line-height:1;">ГЛАВНОЕ&nbsp;НАПРАВЛЕНИЕ</span>
@@ -206,7 +209,7 @@
   </section>
 
   <!-- SEC 02: PORTFOLIO SHOWCASE -->
-  <section id="portfolio" class="deep-sec" data-screen-label="Портфолио" style="background:radial-gradient(52% 40% at 14% 18%,rgba(16,120,88,0.28) 0%,rgba(2,28,21,0) 70%),radial-gradient(46% 38% at 88% 72%,rgba(239,81,48,0.12) 0%,rgba(2,28,21,0) 70%),linear-gradient(180deg,#011711 0%,#042e22 50%,#01150f 100%);padding:110px 24px 110px;display:flex;flex-direction:column;align-items:center;">
+  <section id="portfolio" class="deep-sec" data-screen-label="Портфолио" style="background:radial-gradient(46% 36% at 16% 42%,rgba(16,125,92,0.24) 0%,transparent 72%),radial-gradient(42% 34% at 86% 60%,rgba(239,81,48,0.10) 0%,transparent 72%);padding:110px 24px 110px;display:flex;flex-direction:column;align-items:center;">
     <div style="display:inline-flex;align-items:center;gap:9px;margin:0 0 22px;">
       <span style="font-family:'Fragment Mono',monospace;font-size:11px;letter-spacing:0.1em;color:#0d0d0d;background:#EF5130;padding:5px 9px;border-radius:5px;text-transform:uppercase;line-height:1;">SEC&nbsp;02</span>
       <span style="font-family:'Fragment Mono',monospace;font-size:12px;letter-spacing:0.16em;color:#EF5130;text-transform:uppercase;line-height:1;">ВИТРИНА&nbsp;РАБОТ</span>
@@ -259,7 +262,7 @@
   </section>
 
   <!-- SEC 03: PRICING PACKAGES -->
-  <section id="pricing" class="deep-sec" data-screen-label="Пакеты и цены" style="background:radial-gradient(64% 44% at 50% 0%,rgba(239,81,48,0.14) 0%,rgba(2,28,21,0) 64%),radial-gradient(50% 42% at 85% 80%,rgba(14,110,80,0.24) 0%,rgba(2,28,21,0) 70%),linear-gradient(180deg,#01150f 0%,#043024 55%,#021912 100%);padding:110px 24px 110px;display:flex;flex-direction:column;align-items:center;">
+  <section id="pricing" class="deep-sec" data-screen-label="Пакеты и цены" style="background:radial-gradient(52% 42% at 50% 48%,rgba(239,81,48,0.12) 0%,transparent 70%),radial-gradient(44% 36% at 84% 56%,rgba(16,120,88,0.20) 0%,transparent 70%);padding:110px 24px 110px;display:flex;flex-direction:column;align-items:center;">
     <div style="display:inline-flex;align-items:center;gap:9px;margin:0 0 22px;">
       <span style="font-family:'Fragment Mono',monospace;font-size:11px;letter-spacing:0.1em;color:#0d0d0d;background:#EF5130;padding:5px 9px;border-radius:5px;text-transform:uppercase;line-height:1;">SEC&nbsp;03</span>
       <span style="font-family:'Fragment Mono',monospace;font-size:12px;letter-spacing:0.16em;color:#EF5130;text-transform:uppercase;line-height:1;">ПАКЕТЫ&nbsp;И&nbsp;ЦЕНЫ</span>
@@ -333,7 +336,7 @@
   </section>
 
   <!-- SEC 04: WHY AD DESIGN WORKS -->
-  <section id="cases" class="deep-sec" data-screen-label="Зачем дизайн" style="background:radial-gradient(58% 42% at 50% 8%,rgba(239,81,48,0.16) 0%,rgba(2,28,21,0) 62%),radial-gradient(48% 46% at 10% 62%,rgba(16,125,92,0.28) 0%,rgba(2,28,21,0) 68%),radial-gradient(44% 42% at 92% 78%,rgba(239,81,48,0.11) 0%,rgba(2,28,21,0) 68%),linear-gradient(180deg,#021912 0%,#042b20 48%,#01140e 100%);padding:110px 24px 110px;display:flex;flex-direction:column;align-items:center;">
+  <section id="cases" class="deep-sec" data-screen-label="Зачем дизайн" style="background:radial-gradient(48% 36% at 50% 36%,rgba(239,81,48,0.13) 0%,transparent 70%),radial-gradient(44% 38% at 14% 58%,rgba(16,125,92,0.24) 0%,transparent 70%),radial-gradient(40% 34% at 88% 62%,rgba(239,81,48,0.09) 0%,transparent 70%);padding:110px 24px 110px;display:flex;flex-direction:column;align-items:center;">
     <div style="position:absolute;top:14%;left:50%;transform:translateX(-50%);font-family:'Oswald',sans-serif;font-weight:700;font-size:clamp(140px,24vw,320px);letter-spacing:0.14em;color:rgba(255,255,255,0.022);pointer-events:none;user-select:none;white-space:nowrap;line-height:1;">PE/ACH</div>
 
     <div style="display:inline-flex;align-items:center;gap:9px;margin:0 0 22px;">
@@ -385,7 +388,7 @@
   </section>
 
   <!-- SEC 05: PROCESS -->
-  <section id="process" class="deep-sec" data-screen-label="Как мы работаем" style="background:radial-gradient(50% 44% at 88% 22%,rgba(16,120,88,0.26) 0%,rgba(2,28,21,0) 70%),radial-gradient(46% 36% at 12% 82%,rgba(239,81,48,0.11) 0%,rgba(2,28,21,0) 70%),linear-gradient(180deg,#01140e 0%,#042e22 55%,#021b14 100%);padding:100px 24px 100px;display:flex;flex-direction:column;align-items:center;">
+  <section id="process" class="deep-sec" data-screen-label="Как мы работаем" style="background:radial-gradient(46% 38% at 84% 46%,rgba(16,120,88,0.22) 0%,transparent 70%),radial-gradient(42% 34% at 16% 56%,rgba(239,81,48,0.09) 0%,transparent 70%);padding:100px 24px 100px;display:flex;flex-direction:column;align-items:center;">
     <div style="display:inline-flex;align-items:center;gap:9px;margin:0 0 22px;">
       <span style="font-family:'Fragment Mono',monospace;font-size:11px;letter-spacing:0.1em;color:#0d0d0d;background:#EF5130;padding:5px 9px;border-radius:5px;text-transform:uppercase;line-height:1;">SEC&nbsp;05</span>
       <span style="font-family:'Fragment Mono',monospace;font-size:12px;letter-spacing:0.16em;color:#EF5130;text-transform:uppercase;line-height:1;">ПРОЦЕСС</span>
@@ -422,7 +425,7 @@
   </section>
 
   <!-- SEC 06: CONTACT + PASS -->
-  <section id="contact" data-screen-label="Контакт" style="position:relative;background:radial-gradient(58% 80% at 86% 50%,rgba(239,81,48,0.16) 0%,rgba(239,81,48,0) 60%),linear-gradient(180deg,#05382a 0%,#021c15 100%);padding:110px 24px 110px;display:flex;justify-content:center;">
+  <section id="contact" data-screen-label="Контакт" style="position:relative;background:radial-gradient(50% 55% at 78% 50%,rgba(239,81,48,0.15) 0%,transparent 68%),radial-gradient(44% 42% at 18% 52%,rgba(16,120,88,0.20) 0%,transparent 70%);padding:110px 24px 110px;display:flex;justify-content:center;">
     <div class="cta-row" style="width:100%;max-width:1080px;display:flex;gap:64px;align-items:center;flex-wrap:wrap;">
 
       <div style="flex:1 1 380px;min-width:300px;">
@@ -474,6 +477,8 @@
 
     </div>
   </section>
+
+  </div><!-- /page-atmosphere -->
 
   <!-- FOOTER -->
   <footer style="background:#01140f;border-top:1px solid rgba(255,255,255,0.08);padding:34px 24px;">
