@@ -196,30 +196,7 @@
       <sc-for list="{{ filteredCases }}" as="item" hint-placeholder-count="4">
         <div onClick="{{ item.onClick }}" style="cursor:pointer;border-radius:26px;background:rgba(7,49,37,0.85);border:1px solid rgba(255,255,255,0.1);overflow:hidden;display:flex;flex-direction:column;transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease;" style-hover="transform:translateY(-5px);border-color:rgba(239,81,48,0.55);box-shadow:0 24px 56px rgba(0,0,0,0.48)">
           <div style="position:relative;aspect-ratio:16/10;width:100%;overflow:hidden;background:#04241b;">
-            <sc-if value="{{ item.isBrandCard }}" hint-placeholder-val="{{ false }}">
-              <div style="position:absolute;inset:0;background:linear-gradient(135deg,#FDF7EC 0%,#F7EAD5 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;color:#2D1A0A;">
-                <div style="width:118px;height:118px;border-radius:999px;border:1.5px solid #2D1A0A;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;background:#FDF7EC;box-shadow:0 12px 30px rgba(45,26,10,0.1);">
-                  <span style="font-family:'Bitter',serif;font-size:10px;letter-spacing:0.28em;color:#53442F;margin-bottom:4px;">МИНДАЛЬ</span>
-                  <svg width="36" height="48" viewBox="0 0 36 48" fill="none">
-                    <path d="M18 2 L32 24 L18 46 L4 24 Z" stroke="#2D1A0A" stroke-width="1.4" fill="none"/>
-                    <path d="M10 14 L18 26 L26 14 L26 36 L18 46 L10 36 Z" stroke="#2D1A0A" stroke-width="1.2" fill="none"/>
-                    <path d="M10 22 L15 30 L15 41 L10 35 Z" fill="#F3BEAD"/>
-                  </svg>
-                  <span style="font-family:'Fragment Mono',monospace;font-size:7px;letter-spacing:0.2em;color:#8D6D46;margin-top:4px;">КАФЕ · КРЫМ</span>
-                </div>
-                <div style="display:flex;gap:8px;margin-top:18px;">
-                  <span style="width:18px;height:18px;border-radius:4px;background:#FDF7EC;border:1px solid rgba(45,26,10,0.2);"></span>
-                  <span style="width:18px;height:18px;border-radius:4px;background:#8D6D46;"></span>
-                  <span style="width:18px;height:18px;border-radius:4px;background:#53442F;"></span>
-                  <span style="width:18px;height:18px;border-radius:4px;background:#2D1A0A;"></span>
-                  <span style="width:18px;height:18px;border-radius:4px;background:#F3BEAD;"></span>
-                </div>
-                <span style="margin-top:12px;font-family:'Fragment Mono',monospace;font-size:11px;letter-spacing:0.12em;color:#53442F;text-transform:uppercase;">PDF-БРЕНДБУК · 10 СТРАНИЦ</span>
-              </div>
-            </sc-if>
-            <sc-if value="{{ item.isImageCard }}" hint-placeholder-val="{{ true }}">
-              <img src="{{ item.img }}" alt="{{ item.title }}" style="width:100%;height:100%;object-fit:cover;object-position:top center;display:block;transition:transform .5s ease;" style-hover="transform:scale(1.03)">
-            </sc-if>
+            <img src="{{ item.img }}" alt="{{ item.title }}" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;transition:transform .5s ease;" style-hover="transform:scale(1.03)">
             <span style="position:absolute;top:16px;left:16px;background:rgba(2,28,21,0.86);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(239,81,48,0.45);color:#EF5130;font-family:'Fragment Mono',monospace;font-size:11px;letter-spacing:0.1em;padding:6px 11px;border-radius:8px;text-transform:uppercase;">{{ item.tag }}</span>
             <span style="position:absolute;bottom:14px;right:14px;background:rgba(2,28,21,0.82);color:#fff;font-family:'Fragment Mono',monospace;font-size:11px;padding:6px 11px;border-radius:8px;border:1px solid rgba(255,255,255,0.14);">{{ item.actionLabel }}</span>
           </div>
@@ -288,7 +265,7 @@
             <span style="font-family:'Fragment Mono',monospace;font-size:11px;letter-spacing:0.12em;color:#0d0d0d;background:#EF5130;padding:4px 10px;border-radius:6px;font-weight:700;text-transform:uppercase;">ОПТИМАЛЬНО · 3–4 ДНЯ</span>
             <span style="font-family:'Fragment Mono',monospace;font-size:11px;color:#EF5130;">02</span>
           </div>
-          <h3 style="margin:0 0 10px;color:#fff;font-family:'Oswald',sans-serif;font-weight:700;font-size:30px;text-transform:uppercase;line-height:1.05;">Боевой набор под трафик</h3>
+          <h3 style="margin:0 0 10px;color:#fff;font-family:'Oswald',sans-serif;font-weight:700;font-size:30px;text-transform:uppercase;line-height:1.05;">Пакет под трафик</h3>
           <p style="margin:0 0 24px;color:rgba(255,255,255,0.78);font-size:14px;line-height:1.5;">Полноценная сетка креативов для селлеров, экспертов и таргетологов под масштабирование.</p>
           <div style="font-family:'Oswald',sans-serif;font-weight:700;font-size:44px;color:#EF5130;line-height:1;margin-bottom:24px;">20 000 ₽</div>
           <div style="border-top:1px solid rgba(239,81,48,0.3);padding-top:20px;display:flex;flex-direction:column;gap:12px;font-size:14px;color:#fff;line-height:1.45;">
@@ -298,7 +275,7 @@
             <div><span style="color:#EF5130;margin-right:8px;">◆</span>Адаптация под несколько площадок</div>
           </div>
         </div>
-        <button onClick="{{ orderPack2 }}" style="width:100%;background:#EF5130;border:none;border-radius:14px;cursor:pointer;color:#0d0d0d;font-family:'Oswald',sans-serif;font-weight:700;font-size:17px;text-transform:uppercase;letter-spacing:0.06em;padding:17px 20px;transition:transform .25s ease,box-shadow .25s ease;box-shadow:0 12px 30px rgba(239,81,48,0.35);" style-hover="transform:translateY(-2px);box-shadow:0 16px 38px rgba(239,81,48,0.52)">Заказать боевой набор →</button>
+        <button onClick="{{ orderPack2 }}" style="width:100%;background:#EF5130;border:none;border-radius:14px;cursor:pointer;color:#0d0d0d;font-family:'Oswald',sans-serif;font-weight:700;font-size:17px;text-transform:uppercase;letter-spacing:0.06em;padding:17px 20px;transition:transform .25s ease,box-shadow .25s ease;box-shadow:0 12px 30px rgba(239,81,48,0.35);" style-hover="transform:translateY(-2px);box-shadow:0 16px 38px rgba(239,81,48,0.52)">Заказать пакет →</button>
       </div>
 
       <!-- PACK 3 -->
@@ -545,11 +522,11 @@ class Component extends DCLogic {
 
   renderVals() {
     const imgs = [
-      'assets/sec01-1.png',
-      'assets/sec01-2.jpg',
-      'assets/sec01-3.jpg',
-      'assets/sec01-4.jpg',
-      'assets/sec01-5.jpg'
+      'assets/poster-forno.png',
+      'assets/poster-blackoak.png',
+      'assets/poster-nordform.png',
+      'assets/poster-skinlab.png',
+      'assets/poster-roastery.png'
     ];
     const tf = {
       '-2': 'translateX(-360px) translateY(120px) scale(0.75) rotate(-16deg)',
@@ -585,30 +562,24 @@ class Component extends DCLogic {
         title: 'Коллекция рекламных креативов PE/ACH',
         desc: '10 вертикальных креативов для Stories и Reels: кофейня, доставка, streetwear, бьюти, спортпит и барбершоп. Хуки, которые тормозят скролл.',
         img: 'assets/portfolio/peach-creatives-grid.jpg',
-        isImageCard: true,
-        isBrandCard: false,
         actionLabel: 'Смотреть сетку ↗'
       },
       {
         cat: 'web',
-        tag: 'ПРОДАЮЩИЙ ЛЕНДИНГ',
-        title: 'Эльвира — сайт для эксперта',
-        desc: 'Конверсионный одностраничник под личный бренд: безопасный первый шаг за 99 ₽, блоки доверия, чистая типографика и запись в один клик.',
-        img: 'assets/portfolio/astrology-landing.jpg',
-        liveUrl: 'https://astrology-sigma-topaz.vercel.app/',
-        isImageCard: true,
-        isBrandCard: false,
-        actionLabel: 'Смотреть кейс ↗'
+        tag: 'ПРОДАЮЩИЙ САЙТ · WEB',
+        title: 'ANDROMEDA — лендинг платформы',
+        desc: 'Атмосферный продуктовый лендинг с сильным позиционированием, кастомной пиксельной типографикой и чёткой структурой преимуществ.',
+        img: 'assets/portfolio/andromeda-landing.jpg',
+        liveUrl: 'https://orbitum.trade',
+        actionLabel: 'Смотреть сайт ↗'
       },
       {
         cat: 'web',
-        tag: 'UI/UX · ВЕБ-СЕРВИС',
-        title: 'ORBITUM & Andromeda — дашборд и скринер',
-        desc: 'Сложный веб-интерфейс для трейдеров: кастомная геймификация, карты ликвидности, аналитика монет и профессиональный рыночный скринер.',
-        img: 'assets/portfolio/orbitum-andromeda.jpg',
+        tag: 'UI/UX · ВЕБ-ТЕРМИНАЛ',
+        title: 'ORBITUM / ANDROMEDA — интерфейс',
+        desc: 'Сложный веб-интерфейс для трейдеров: кастомная геймификация, карта ликвидности, инвентарь монет, графики и торговые сессии.',
+        img: 'assets/portfolio/andromeda-dashboard.jpg',
         liveUrl: 'https://orbitum.trade',
-        isImageCard: true,
-        isBrandCard: false,
         actionLabel: 'Смотреть UI ↗'
       },
       {
@@ -616,9 +587,8 @@ class Component extends DCLogic {
         tag: 'БРЕНДИНГ · PDF 10 СТР.',
         title: 'Кафе «Миндаль» — стиль и стратегия',
         desc: 'Полная упаковка заведения: логотип со смыслом, цветовая система, меню, вывеска, упаковка навынос и стратегия привлечения гостей.',
+        img: 'assets/portfolio/mindal-cover.jpg',
         directUrl: 'assets/portfolio/mindal-brandbook.pdf',
-        isImageCard: false,
-        isBrandCard: true,
         actionLabel: 'Открыть PDF ↗'
       }
     ];
@@ -682,7 +652,7 @@ class Component extends DCLogic {
       navProcess: () => this.scrollToId('process'),
       contact: () => this.openTelegram('Привет! Хочу обсудить проект по рекламному дизайну / сайту.'),
       orderPack1: () => this.openTelegram('Привет! Интересует «Тест-пак креативов» (5 макетов — 12 000 ₽).'),
-      orderPack2: () => this.openTelegram('Привет! Интересует «Боевой набор под трафик» (10 креативов — 20 000 ₽).'),
+      orderPack2: () => this.openTelegram('Привет! Интересует «Пакет под трафик» (10 креативов — 20 000 ₽).'),
       orderPack3: () => this.openTelegram('Привет! Интересует «Связка под ключ: Сайт + Креативы» (35 000 ₽).')
     };
   }
