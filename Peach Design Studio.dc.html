@@ -70,6 +70,12 @@
     .portfolio-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;}
     .poster-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;}
 
+    /* Logic 2x2 architectural grid */
+    .logic-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line-dark);border-bottom:1px solid var(--line-dark);}
+    .logic-cell{padding:38px 34px;display:flex;flex-direction:column;gap:14px;border-right:1px solid var(--line-dark);border-bottom:1px solid var(--line-dark);}
+    .logic-cell:nth-child(2n){border-right:none;}
+    .logic-cell:nth-child(n+3){border-bottom:none;}
+
     /* Pricing Swiss cream sheet */
     .pricing-sheet{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line-light);border-bottom:1px solid var(--line-light);}
     .price-col{padding:38px 30px;display:flex;flex-direction:column;justify-content:space-between;gap:32px;border-right:1px solid var(--line-light);}
@@ -104,6 +110,9 @@
       .carousel-wrap{transform:scale(0.54) !important;height:310px !important;margin-top:12px !important;}
       .portfolio-grid{grid-template-columns:1fr !important;gap:28px !important;}
       .poster-strip{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:14px !important;}
+      .logic-grid{grid-template-columns:1fr !important;}
+      .logic-cell{padding:28px 0 !important;border-right:none !important;border-bottom:1px solid var(--line-dark) !important;}
+      .logic-cell:last-child{border-bottom:none !important;}
       .proc-row{grid-template-columns:1fr !important;gap:10px !important;padding:26px 0 !important;}
       .hero-cta-row{flex-direction:column !important;align-items:stretch !important;}
       .hero-cta-row button{width:100% !important;justify-content:center !important;}
@@ -296,14 +305,52 @@
       </div>
     </section>
 
+    <!-- SEC 03: WHY AD DESIGN WORKS (THE LOGIC) -->
+    <section id="logic" data-screen-label="Логика" style="padding:96px 0 108px;border-top:1px solid var(--line-dark);background:radial-gradient(50% 42% at 84% 28%,rgba(239,81,48,0.09) 0%,transparent 70%);">
+      <div class="wrap">
+        <div class="sec-head" style="margin-bottom:52px;">
+          <div>
+            <div class="mono" style="font-size:11px;letter-spacing:0.16em;color:#EF5130;text-transform:uppercase;margin-bottom:14px;">03 / ЗАЧЕМ ЭТО НУЖНО</div>
+            <h2 style="margin:0;font-size:clamp(32px,4vw,52px);font-weight:700;letter-spacing:-0.032em;line-height:1.06;color:#fff;">
+              Почему рекламный дизайн нужен <span class="serif-it" style="color:#EF5130;font-size:1.1em;">каждому</span> бизнесу
+            </h2>
+          </div>
+          <p style="margin:0;font-size:16px;line-height:1.6;color:rgba(255,255,255,0.70);">Сегодня человек видит сотни объявлений и сайтов в день. Побеждает не тот, у кого громче скидка — а тот, кто умеет остановить взгляд и удержать внимание до заявки.</p>
+        </div>
+
+        <div class="logic-grid">
+          <div class="logic-cell">
+            <span class="mono" style="font-size:11px;letter-spacing:0.14em;color:#EF5130;text-transform:uppercase;">01 / ОСТАНОВКА СКРОЛЛА</span>
+            <h3 style="margin:0;font-size:24px;font-weight:700;letter-spacing:-0.025em;color:#fff;line-height:1.2;">Сначала покупают глазами, а не смыслом</h3>
+            <p style="margin:0;font-size:15px;line-height:1.62;color:rgba(255,255,255,0.70);">У вас есть полсекунды, пока человек листает ленту. Если макет выглядит шаблонно, мозг даже не дочитает ваш оффер — он пролистает дальше. Сильный визуал и точный заголовок физически тормозят палец.</p>
+          </div>
+          <div class="logic-cell">
+            <span class="mono" style="font-size:11px;letter-spacing:0.14em;color:#EF5130;text-transform:uppercase;">02 / УДЕРЖАНИЕ ВНИМАНИЯ</span>
+            <h3 style="margin:0;font-size:24px;font-weight:700;letter-spacing:-0.025em;color:#fff;line-height:1.2;">Дизайн ведёт взгляд от боли к кнопке</h3>
+            <p style="margin:0;font-size:15px;line-height:1.62;color:rgba(255,255,255,0.70);">Правильная композиция, ритм и иерархия текста удерживают человека внутри макета и сайта. Ему не приходится напрягаться и гадать, что вы продаёте — взгляд сам доходит до целевого действия.</p>
+          </div>
+          <div class="logic-cell">
+            <span class="mono" style="font-size:11px;letter-spacing:0.14em;color:#EF5130;text-transform:uppercase;">03 / ДОВЕРИЕ И ЧЕК</span>
+            <h3 style="margin:0;font-size:24px;font-weight:700;letter-spacing:-0.025em;color:#fff;line-height:1.2;">Дорогой визуал снимает страх оплаты</h3>
+            <p style="margin:0;font-size:15px;line-height:1.62;color:rgba(255,255,255,0.70);">Люди бессознательно переносят качество рекламы и сайта на качество вашего продукта. Когда бренд выглядит цельно и уверенно, клиент доверяет с первого касания и реже торгуется за цену.</p>
+          </div>
+          <div class="logic-cell">
+            <span class="mono" style="font-size:11px;letter-spacing:0.14em;color:#EF5130;text-transform:uppercase;">04 / ЭКОНОМИКА ТРАФИКА</span>
+            <h3 style="margin:0;font-size:24px;font-weight:700;letter-spacing:-0.025em;color:#fff;line-height:1.2;">Вы перестаёте сливать бюджет впустую</h3>
+            <p style="margin:0;font-size:15px;line-height:1.62;color:rgba(255,255,255,0.70);">Один и тот же бюджет в рекламе со слабыми баннерами и с сильным дизайном даёт кратно разную цену заявки. Рекламный дизайн — это не трата на «красоту», а инструмент, который снижает стоимость клиента.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </div><!-- /dark-zone 1 -->
 
-  <!-- HIGH-CONTRAST WARM EDITORIAL CREAM BAND: SEC 03 PRICING -->
+  <!-- HIGH-CONTRAST WARM EDITORIAL CREAM BAND: SEC 04 PRICING -->
   <section id="pricing" data-screen-label="Форматы и цены" style="background:var(--cream);color:var(--ink);padding:108px 0;">
     <div class="wrap">
       <div class="sec-head" style="margin-bottom:52px;">
         <div>
-          <div class="mono" style="font-size:11px;letter-spacing:0.16em;color:#EF5130;text-transform:uppercase;margin-bottom:14px;">03 / ФОРМАТЫ И ЦЕНЫ</div>
+          <div class="mono" style="font-size:11px;letter-spacing:0.16em;color:#EF5130;text-transform:uppercase;margin-bottom:14px;">04 / ФОРМАТЫ И ЦЕНЫ</div>
           <h2 style="margin:0;font-size:clamp(32px,4vw,52px);font-weight:700;letter-spacing:-0.032em;line-height:1.06;color:#141916;">Понятные пакеты без скрытых доплат</h2>
         </div>
         <p style="margin:0;font-size:16px;line-height:1.6;color:rgba(20,25,22,0.72);">Фиксированная стоимость и чёткие сроки. Выбираете формат, скидываете задачу в Telegram — стартуем в тот же день.</p>
@@ -380,7 +427,7 @@
       <div class="wrap">
         <div class="sec-head" style="margin-bottom:44px;">
           <div>
-            <div class="mono" style="font-size:11px;letter-spacing:0.16em;color:#EF5130;text-transform:uppercase;margin-bottom:14px;">04 / ПРОЦЕСС</div>
+            <div class="mono" style="font-size:11px;letter-spacing:0.16em;color:#EF5130;text-transform:uppercase;margin-bottom:14px;">05 / ПРОЦЕСС</div>
             <h2 style="margin:0;font-size:clamp(32px,4vw,52px);font-weight:700;letter-spacing:-0.032em;line-height:1.06;color:#fff;">Три шага до запуска</h2>
           </div>
           <p style="margin:0;font-size:16px;line-height:1.6;color:rgba(255,255,255,0.68);">Никаких созвонов на два часа и размытых сроков. Вся коммуникация в одном чате в Telegram.</p>
@@ -411,7 +458,7 @@
       <div class="wrap">
         <div class="contact-grid">
           <div>
-            <div class="mono" style="font-size:11px;letter-spacing:0.16em;color:#EF5130;text-transform:uppercase;margin-bottom:18px;">05 / КОНТАКТ</div>
+            <div class="mono" style="font-size:11px;letter-spacing:0.16em;color:#EF5130;text-transform:uppercase;margin-bottom:18px;">06 / КОНТАКТ</div>
             <h2 style="margin:0 0 20px;font-size:clamp(34px,4.5vw,58px);font-weight:700;letter-spacing:-0.035em;line-height:1.04;color:#fff;">
               Сделаем визуал, который <span class="serif-it" style="color:#EF5130;font-size:1.1em;">продает</span> с первого взгляда.
             </h2>
