@@ -37,6 +37,26 @@
     .mono{font-family:'Fragment Mono',monospace;}
     .serif-it{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:600;}
 
+    /* Lightweight GPU animations */
+    @keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes floatA{0%,100%{transform:translate(-50%,-50%) translateY(0px)}50%{transform:translate(-50%,-50%) translateY(-8px)}}
+    @keyframes floatB{0%,100%{transform:rotate(4deg) translateY(0px)}50%{transform:rotate(4.6deg) translateY(-7px)}}
+    @keyframes floatC{0%,100%{transform:rotate(-5deg) translateY(0px)}50%{transform:rotate(-5.6deg) translateY(7px)}}
+    @keyframes passSway{0%,100%{transform:rotate(-2.5deg) translateY(0px)}50%{transform:rotate(-1.2deg) translateY(-6px)}}
+    @keyframes pulseDot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.45;transform:scale(1.35)}}
+
+    .hero-enter{animation:fadeUp .75s cubic-bezier(.22,.61,.36,1) both;}
+    .hero-enter-d1{animation:fadeUp .75s cubic-bezier(.22,.61,.36,1) .1s both;}
+    .hero-enter-d2{animation:fadeUp .75s cubic-bezier(.22,.61,.36,1) .2s both;}
+    .hero-enter-d3{animation:fadeUp .75s cubic-bezier(.22,.61,.36,1) .3s both;}
+    .live-dot{animation:pulseDot 2.4s ease-in-out infinite;}
+
+    .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.22,.61,.36,1),transform .7s cubic-bezier(.22,.61,.36,1);will-change:opacity,transform;}
+    .reveal.is-in{opacity:1;transform:translateY(0);}
+
+    /* Scroll progress hairline */
+    .scroll-bar{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,#EF5130 0%,#FF8B64 100%);z-index:85;pointer-events:none;transition:width .1s linear;}
+
     /* Subtle film grain on dark zones */
     .dark-zone{position:relative;background:var(--bg);isolation:isolate;overflow:hidden;}
     .dark-zone::before{
@@ -54,7 +74,11 @@
     /* Hero */
     .hero-grid{display:grid;grid-template-columns:1.15fr 0.85fr;gap:48px;align-items:center;min-height:calc(100dvh - 64px);padding:112px 0 76px;}
     .hero-stack{position:relative;height:520px;width:100%;}
-    .hero-card-sm{position:absolute;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,0.14);box-shadow:0 28px 60px rgba(0,0,0,0.52);cursor:pointer;transition:transform .4s cubic-bezier(.22,.61,.36,1),border-color .3s ease;}
+    .hero-card-sm{position:absolute;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,0.14);box-shadow:0 28px 60px rgba(0,0,0,0.52);cursor:pointer;transition:transform .4s cubic-bezier(.22,.61,.36,1),border-color .3s ease,box-shadow .35s ease;will-change:transform;}
+    .hero-card-a{animation:floatA 7s ease-in-out infinite;}
+    .hero-card-b{animation:floatB 8.2s ease-in-out infinite;}
+    .hero-card-c{animation:floatC 7.6s ease-in-out infinite;}
+    .hero-card-sm:hover{animation-play-state:paused;z-index:6 !important;border-color:#EF5130 !important;box-shadow:0 34px 74px rgba(0,0,0,0.68);}
 
     /* Editorial split headers */
     .sec-head{display:grid;grid-template-columns:1.1fr 0.9fr;gap:32px;align-items:end;margin-bottom:56px;}
@@ -62,31 +86,56 @@
 
     /* Services hairline row */
     .svc-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--line-dark);border-bottom:1px solid var(--line-dark);margin-top:64px;}
-    .svc-col{padding:32px 28px 34px 0;border-right:1px solid var(--line-dark);display:flex;flex-direction:column;gap:12px;}
+    .svc-col{padding:32px 28px 34px 0;border-right:1px solid var(--line-dark);display:flex;flex-direction:column;gap:12px;transition:background .3s ease;}
     .svc-col:nth-child(2){padding-left:28px;}
     .svc-col:last-child{padding-left:28px;padding-right:0;border-right:none;}
 
     /* Portfolio clean gallery */
     .portfolio-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;}
+    .case-card{cursor:pointer;display:flex;flex-direction:column;gap:16px;}
+    .case-card .case-media{transition:transform .55s cubic-bezier(.22,.61,.36,1);}
+    .case-card:hover .case-media{transform:scale(1.035);}
+    .case-card .case-arrow{transition:transform .25s ease,border-color .25s ease,color .25s ease,background .25s ease;}
+    .case-card:hover .case-arrow{border-color:#EF5130;color:#0d0d0d;background:#EF5130;transform:translate(2px,-2px);}
     .poster-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;}
+    .poster-tile{cursor:pointer;display:flex;flex-direction:column;gap:10px;}
+    .poster-tile .poster-img{transition:transform .45s cubic-bezier(.22,.61,.36,1);}
+    .poster-tile:hover .poster-img{transform:scale(1.04);}
+    .poster-tile:hover .poster-frame{border-color:rgba(239,81,48,0.55) !important;}
 
     /* Logic 2x2 architectural grid */
     .logic-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line-dark);border-bottom:1px solid var(--line-dark);}
-    .logic-cell{padding:38px 34px;display:flex;flex-direction:column;gap:14px;border-right:1px solid var(--line-dark);border-bottom:1px solid var(--line-dark);}
+    .logic-cell{padding:38px 34px;display:flex;flex-direction:column;gap:14px;border-right:1px solid var(--line-dark);border-bottom:1px solid var(--line-dark);transition:background .35s ease;}
+    .logic-cell:hover{background:rgba(239,81,48,0.045);}
     .logic-cell:nth-child(2n){border-right:none;}
     .logic-cell:nth-child(n+3){border-bottom:none;}
 
     /* Pricing Swiss cream sheet */
     .pricing-sheet{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line-light);border-bottom:1px solid var(--line-light);}
-    .price-col{padding:38px 30px;display:flex;flex-direction:column;justify-content:space-between;gap:32px;border-right:1px solid var(--line-light);}
+    .price-col{padding:38px 30px;display:flex;flex-direction:column;justify-content:space-between;gap:32px;border-right:1px solid var(--line-light);transition:background .3s ease,transform .3s ease;}
+    .price-col:hover{background:rgba(20,25,22,0.03);}
     .price-col:last-child{border-right:none;}
 
     /* Process */
-    .proc-row{display:grid;grid-template-columns:92px 1fr 1.35fr;gap:28px;align-items:baseline;padding:34px 0;border-top:1px solid var(--line-dark);}
+    .proc-row{display:grid;grid-template-columns:92px 1fr 1.35fr;gap:28px;align-items:baseline;padding:34px 12px;border-top:1px solid var(--line-dark);transition:background .28s ease,padding-left .28s ease;}
+    .proc-row:hover{background:rgba(255,255,255,0.028);padding-left:20px;}
+
+    /* Pass card tactile animations */
+    .pass-wrap{position:relative;display:flex;flex-direction:column;align-items:center;animation:passSway 6.5s ease-in-out infinite;will-change:transform;}
+    .pass-wrap:hover{animation-play-state:paused;}
+    .pass-card{transition:transform .4s cubic-bezier(.22,.61,.36,1),box-shadow .4s ease,border-color .35s ease;}
+    .pass-wrap:hover .pass-card{transform:translateY(-6px) rotate(1.5deg);border-color:rgba(239,81,48,0.5) !important;box-shadow:0 40px 84px rgba(0,0,0,0.72) !important;}
+    .pass-sheen{position:absolute;inset:-20% -60%;background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,0.12) 50%,transparent 62%);transform:translateX(-45%);transition:transform .85s cubic-bezier(.22,.61,.36,1);pointer-events:none;}
+    .pass-wrap:hover .pass-sheen{transform:translateX(45%);}
 
     /* Contact + Footer */
     .contact-grid{display:grid;grid-template-columns:1.15fr 0.85fr;gap:56px;align-items:center;}
     .footer-cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px;padding-bottom:48px;border-bottom:1px solid var(--line-dark);}
+
+    @media (prefers-reduced-motion:reduce){
+      .hero-enter,.hero-enter-d1,.hero-enter-d2,.hero-enter-d3,.hero-card-a,.hero-card-b,.hero-card-c,.pass-wrap,.live-dot{animation:none !important;}
+      .reveal{opacity:1 !important;transform:none !important;transition:none !important;}
+    }
 
     @media (max-width:960px){
       .hero-grid{grid-template-columns:1fr !important;min-height:auto !important;padding:102px 0 56px !important;gap:40px !important;}
@@ -121,6 +170,9 @@
 </helmet>
 <div style="background:#031812;min-height:100vh;width:100%;overflow-x:hidden;">
 
+  <!-- SCROLL PROGRESS HAIRLINE -->
+  <div class="scroll-bar" style="{{ scrollBarStyle }}"></div>
+
   <!-- STICKY HEADER (No duplicate menu button on desktop) -->
   <header class="topbar" data-screen-label="Header">
     <div class="topbar-in">
@@ -128,13 +180,13 @@
 
       <nav class="nav-links">
         <button onClick="{{ navPortfolio }}" style="background:none;border:none;cursor:pointer;color:rgba(255,255,255,0.74);font-size:13px;font-weight:500;padding:0;transition:color .2s ease;" style-hover="color:#fff">Работы</button>
+        <button onClick="{{ navLogic }}" style="background:none;border:none;cursor:pointer;color:rgba(255,255,255,0.74);font-size:13px;font-weight:500;padding:0;transition:color .2s ease;" style-hover="color:#fff">Зачем дизайн</button>
         <button onClick="{{ navPricing }}" style="background:none;border:none;cursor:pointer;color:rgba(255,255,255,0.74);font-size:13px;font-weight:500;padding:0;transition:color .2s ease;" style-hover="color:#fff">Форматы и цены</button>
         <button onClick="{{ navProcess }}" style="background:none;border:none;cursor:pointer;color:rgba(255,255,255,0.74);font-size:13px;font-weight:500;padding:0;transition:color .2s ease;" style-hover="color:#fff">Процесс</button>
-        <button onClick="{{ navContact }}" style="background:none;border:none;cursor:pointer;color:rgba(255,255,255,0.74);font-size:13px;font-weight:500;padding:0;transition:color .2s ease;" style-hover="color:#fff">Контакт</button>
       </nav>
 
       <button class="desk-tg-btn" onClick="{{ contact }}" style="display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.18);border-radius:8px;cursor:pointer;color:#fff;font-family:'Fragment Mono',monospace;font-size:12px;letter-spacing:0.04em;padding:9px 14px;transition:border-color .2s ease,background .2s ease;" style-hover="border-color:#EF5130;background:rgba(239,81,48,0.12)">
-        <span style="width:6px;height:6px;border-radius:99px;background:#EF5130;display:inline-block;"></span>@d4nelss ↗
+        <span class="live-dot" style="width:6px;height:6px;border-radius:99px;background:#EF5130;display:inline-block;"></span>@d4nelss ↗
       </button>
 
       <button class="mob-menu-btn" onClick="{{ toggleMenu }}" style="align-items:center;gap:9px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.22);border-radius:8px;cursor:pointer;color:#fff;font-family:'Fragment Mono',monospace;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;padding:8px 13px;">
@@ -164,20 +216,20 @@
       <div class="wrap">
         <div class="hero-grid">
           <div>
-            <div class="mono" style="display:inline-flex;align-items:center;gap:10px;font-size:11px;letter-spacing:0.16em;color:rgba(255,255,255,0.68);text-transform:uppercase;margin-bottom:24px;">
+            <div class="mono hero-enter" style="display:inline-flex;align-items:center;gap:10px;font-size:11px;letter-spacing:0.16em;color:rgba(255,255,255,0.68);text-transform:uppercase;margin-bottom:24px;">
               <span style="width:20px;height:1px;background:#EF5130;display:inline-block;"></span>СТУДИЯ РЕКЛАМНОГО И ЦИФРОВОГО ДИЗАЙНА
             </div>
-            <h1 style="margin:0 0 24px;font-size:clamp(40px,5.3vw,72px);font-weight:700;letter-spacing:-0.038em;line-height:1.02;color:#fff;">
+            <h1 class="hero-enter-d1" style="margin:0 0 24px;font-size:clamp(40px,5.3vw,72px);font-weight:700;letter-spacing:-0.038em;line-height:1.02;color:#fff;">
               Дизайн рекламы и сайтов, который <span class="serif-it" style="color:#EF5130;font-size:1.12em;letter-spacing:-0.01em;">невозможно</span> пролистать.
             </h1>
-            <p style="margin:0 0 36px;max-width:520px;font-size:clamp(16px,1.25vw,18px);line-height:1.6;color:rgba(255,255,255,0.70);font-weight:400;">
+            <p class="hero-enter-d2" style="margin:0 0 36px;max-width:520px;font-size:clamp(16px,1.25vw,18px);line-height:1.6;color:rgba(255,255,255,0.70);font-weight:400;">
               Делаем статичные креативы, продающие сайты и визуальную упаковку для брендов, экспертов и трафик-команд. Без воды, за 2–5 дней.
             </p>
-            <div class="hero-cta-row" style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+            <div class="hero-cta-row hero-enter-d3" style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
               <button onClick="{{ contact }}" style="display:inline-flex;align-items:center;gap:10px;background:#EF5130;border:1px solid #EF5130;border-radius:10px;cursor:pointer;color:#0d0d0d;font-weight:700;font-size:15px;padding:15px 26px;transition:transform .2s ease,background .2s ease;" style-hover="transform:translateY(-2px);background:#ff6242">Обсудить проект в Telegram ↗</button>
               <button onClick="{{ navPortfolio }}" style="display:inline-flex;align-items:center;gap:8px;background:transparent;border:1px solid rgba(255,255,255,0.22);border-radius:10px;cursor:pointer;color:#fff;font-weight:600;font-size:15px;padding:15px 24px;transition:border-color .2s ease,background .2s ease;" style-hover="border-color:rgba(255,255,255,0.55);background:rgba(255,255,255,0.05)">Смотреть работы ↓</button>
             </div>
-            <div class="mono" style="margin-top:42px;padding-top:22px;border-top:1px solid var(--line-dark);display:flex;flex-wrap:wrap;gap:24px;font-size:11px;letter-spacing:0.08em;color:rgba(255,255,255,0.50);text-transform:uppercase;">
+            <div class="mono hero-enter-d3" style="margin-top:42px;padding-top:22px;border-top:1px solid var(--line-dark);display:flex;flex-wrap:wrap;gap:24px;font-size:11px;letter-spacing:0.08em;color:rgba(255,255,255,0.50);text-transform:uppercase;">
               <span>Срок: 2–5 дней</span>
               <span>Предоплата: 50%</span>
               <span>Формат: Креативы + Web</span>
@@ -185,10 +237,10 @@
           </div>
 
           <!-- LIVE PROOF OF CRAFT ABOVE THE FOLD -->
-          <div class="hero-stack">
-            <div class="hero-card-sm" onClick="{{ openHeroPoster2 }}" style="width:54%;aspect-ratio:3/4;right:0;top:12px;transform:rotate(4deg);background:#07251c url('assets/portfolio/ad-roastery.jpg') center/cover no-repeat;z-index:1;" style-hover="transform:rotate(4deg) translateY(-6px);border-color:#EF5130"></div>
-            <div class="hero-card-sm" onClick="{{ openHeroPoster3 }}" style="width:54%;aspect-ratio:3/4;left:0;bottom:10px;transform:rotate(-5deg);background:#07251c url('assets/portfolio/ad-blackoak.jpg') center/cover no-repeat;z-index:2;" style-hover="transform:rotate(-5deg) translateY(-6px);border-color:#EF5130"></div>
-            <div class="hero-card-sm" onClick="{{ openHeroPoster1 }}" style="width:60%;aspect-ratio:3/4;left:50%;top:50%;transform:translate(-50%,-50%);background:#07251c url('assets/portfolio/ad-nordform.jpg') center/cover no-repeat;z-index:3;border-color:rgba(255,255,255,0.22);" style-hover="transform:translate(-50%,-52%);border-color:#EF5130"></div>
+          <div class="hero-stack hero-enter-d2">
+            <div class="hero-card-sm hero-card-b" onClick="{{ openHeroPoster2 }}" style="width:54%;aspect-ratio:3/4;right:0;top:12px;transform:rotate(4deg);background:#07251c url('assets/portfolio/ad-roastery.jpg') center/cover no-repeat;z-index:1;"></div>
+            <div class="hero-card-sm hero-card-c" onClick="{{ openHeroPoster3 }}" style="width:54%;aspect-ratio:3/4;left:0;bottom:10px;transform:rotate(-5deg);background:#07251c url('assets/portfolio/ad-blackoak.jpg') center/cover no-repeat;z-index:2;"></div>
+            <div class="hero-card-sm hero-card-a" onClick="{{ openHeroPoster1 }}" style="width:60%;aspect-ratio:3/4;left:50%;top:50%;transform:translate(-50%,-50%);background:#07251c url('assets/portfolio/ad-nordform.jpg') center/cover no-repeat;z-index:3;border-color:rgba(255,255,255,0.22);"></div>
           </div>
         </div>
       </div>
@@ -211,7 +263,7 @@
           </sc-for>
         </div>
 
-        <!-- SYNCED ACTIVE CARD CAPTION + CONTROLS -->
+        <!-- SYNCED ACTIVE CARD CAPTION + INTERACTIVE CONTROLS -->
         <div style="margin-top:28px;display:flex;flex-direction:column;align-items:center;gap:14px;">
           <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center;">
             <span class="mono" style="font-size:11px;letter-spacing:0.12em;color:#EF5130;text-transform:uppercase;">{{ activePosterNiche }}</span>
@@ -220,10 +272,14 @@
             <span style="color:rgba(255,255,255,0.25);">·</span>
             <span style="font-size:14px;color:rgba(255,255,255,0.62);">{{ activePosterHook }}</span>
           </div>
-          <div style="display:flex;gap:8px;align-items:center;justify-content:center;">
-            <sc-for list="{{ dots }}" as="dot" hint-placeholder-count="5">
-              <button onClick="{{ dot.onClick }}" style="{{ dot.style }}"></button>
-            </sc-for>
+          <div style="display:flex;gap:14px;align-items:center;justify-content:center;">
+            <button onClick="{{ prevCard }}" aria-label="Предыдущий макет" style="width:34px;height:34px;border-radius:8px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.16);color:#fff;cursor:pointer;font-family:'Fragment Mono',monospace;font-size:14px;transition:all .2s ease;" style-hover="border-color:#EF5130;color:#EF5130">←</button>
+            <div style="display:flex;gap:8px;align-items:center;justify-content:center;">
+              <sc-for list="{{ dots }}" as="dot" hint-placeholder-count="5">
+                <button onClick="{{ dot.onClick }}" style="{{ dot.style }}"></button>
+              </sc-for>
+            </div>
+            <button onClick="{{ nextCard }}" aria-label="Следующий макет" style="width:34px;height:34px;border-radius:8px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.16);color:#fff;cursor:pointer;font-family:'Fragment Mono',monospace;font-size:14px;transition:all .2s ease;" style-hover="border-color:#EF5130;color:#EF5130">→</button>
           </div>
         </div>
 
@@ -265,11 +321,11 @@
         </div>
 
         <!-- 2-COLUMN CLEAN GALLERY -->
-        <div class="portfolio-grid">
+        <div class="portfolio-grid reveal">
           <sc-for list="{{ filteredCases }}" as="item" hint-placeholder-count="4">
-            <div onClick="{{ item.onClick }}" style="cursor:pointer;display:flex;flex-direction:column;gap:16px;group:true;">
+            <div class="case-card" onClick="{{ item.onClick }}">
               <div style="position:relative;aspect-ratio:16/10;width:100%;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,0.12);background:#07251c;">
-                <div style="{{ item.imgStyle }}" style-hover="transform:scale(1.03)"></div>
+                <div class="case-media" style="{{ item.imgStyle }}"></div>
               </div>
               <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding-bottom:18px;border-bottom:1px solid var(--line-dark);">
                 <div style="flex:1;min-width:0;">
@@ -277,22 +333,22 @@
                   <h3 style="margin:0 0 8px;font-size:22px;font-weight:700;letter-spacing:-0.02em;color:#fff;line-height:1.2;">{{ item.title }}</h3>
                   <p style="margin:0;font-size:14px;line-height:1.55;color:rgba(255,255,255,0.66);">{{ item.desc }}</p>
                 </div>
-                <span class="mono" style="flex:none;margin-top:2px;width:36px;height:36px;border-radius:8px;border:1px solid rgba(255,255,255,0.18);display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:14px;transition:border-color .2s ease,color .2s ease;" style-hover="border-color:#EF5130;color:#EF5130">↗</span>
+                <span class="mono case-arrow" style="flex:none;margin-top:2px;width:36px;height:36px;border-radius:8px;border:1px solid rgba(255,255,255,0.18);display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:14px;">↗</span>
               </div>
             </div>
           </sc-for>
         </div>
 
         <!-- 4 CLEAN POSTERS STRIP -->
-        <div style="margin-top:64px;">
+        <div class="reveal" style="margin-top:64px;">
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:10px;">
             <span class="mono" style="font-size:11px;letter-spacing:0.14em;color:rgba(255,255,255,0.54);text-transform:uppercase;">Рекламные макеты · Stories / Reels / Таргет</span>
           </div>
           <div class="poster-strip">
             <sc-for list="{{ posters }}" as="p" hint-placeholder-count="4">
-              <div onClick="{{ p.onClick }}" style="cursor:pointer;display:flex;flex-direction:column;gap:10px;">
-                <div style="border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,0.10);background:#07251c;">
-                  <div style="{{ p.imgStyle }}" style-hover="transform:scale(1.03)"></div>
+              <div class="poster-tile" onClick="{{ p.onClick }}">
+                <div class="poster-frame" style="border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,0.10);background:#07251c;transition:border-color .25s ease;">
+                  <div class="poster-img" style="{{ p.imgStyle }}"></div>
                 </div>
                 <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;">
                   <span style="font-size:14px;font-weight:600;color:#fff;">{{ p.title }}</span>
@@ -318,7 +374,7 @@
           <p style="margin:0;font-size:16px;line-height:1.6;color:rgba(255,255,255,0.70);">Сегодня человек видит сотни объявлений и сайтов в день. Побеждает не тот, у кого громче скидка — а тот, кто умеет остановить взгляд и удержать внимание до заявки.</p>
         </div>
 
-        <div class="logic-grid">
+        <div class="logic-grid reveal">
           <div class="logic-cell">
             <span class="mono" style="font-size:11px;letter-spacing:0.14em;color:#EF5130;text-transform:uppercase;">01 / ОСТАНОВКА СКРОЛЛА</span>
             <h3 style="margin:0;font-size:24px;font-weight:700;letter-spacing:-0.025em;color:#fff;line-height:1.2;">Сначала покупают глазами, а не смыслом</h3>
@@ -356,7 +412,7 @@
         <p style="margin:0;font-size:16px;line-height:1.6;color:rgba(20,25,22,0.72);">Фиксированная стоимость и чёткие сроки. Выбираете формат, скидываете задачу в Telegram — стартуем в тот же день.</p>
       </div>
 
-      <div class="pricing-sheet">
+      <div class="pricing-sheet reveal">
         <!-- PACK 1 -->
         <div class="price-col" style="background:transparent;">
           <div>
@@ -475,10 +531,11 @@
 
           <!-- TACTILE SIGNATURE STUDIO PASS -->
           <div style="display:flex;justify-content:center;">
-            <div style="position:relative;display:flex;flex-direction:column;align-items:center;transform:rotate(-2.5deg);">
+            <div class="pass-wrap" onClick="{{ contact }}" style="cursor:pointer;">
               <div style="width:42px;height:96px;background:#EF5130;writing-mode:vertical-rl;text-orientation:mixed;display:flex;align-items:center;justify-content:center;color:#0d0d0d;font-family:'Fragment Mono',monospace;font-size:10px;font-weight:700;letter-spacing:0.28em;text-transform:uppercase;mask-image:linear-gradient(180deg,transparent 0%,#000 42%);-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 42%);">peach.lab</div>
               <div style="width:24px;height:28px;background:linear-gradient(180deg,#3a3f3d 0%,#1a1d1c 100%);border:1px solid rgba(255,255,255,0.2);border-radius:5px;margin-top:-6px;margin-bottom:-10px;position:relative;z-index:5;"></div>
-              <div style="position:relative;width:288px;border-radius:16px;background:linear-gradient(155deg,#0c382a 0%,#052017 100%);border:1px solid rgba(255,255,255,0.16);padding:26px 18px 18px;box-shadow:0 32px 72px rgba(0,0,0,0.62),inset 0 1px 0 rgba(255,255,255,0.14);z-index:4;overflow:hidden;">
+              <div class="pass-card" style="position:relative;width:288px;border-radius:16px;background:linear-gradient(155deg,#0c382a 0%,#052017 100%);border:1px solid rgba(255,255,255,0.16);padding:26px 18px 18px;box-shadow:0 32px 72px rgba(0,0,0,0.62),inset 0 1px 0 rgba(255,255,255,0.14);z-index:4;overflow:hidden;">
+                <div class="pass-sheen"></div>
                 <div style="position:absolute;top:0;left:0;right:0;height:55%;background:linear-gradient(160deg,rgba(255,255,255,0.06) 0%,transparent 55%);pointer-events:none;"></div>
                 <div style="position:absolute;top:11px;left:50%;transform:translateX(-50%);width:44px;height:8px;border-radius:9px;background:#031812;border:1px solid rgba(255,255,255,0.14);"></div>
                 <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;position:relative;">
@@ -573,6 +630,7 @@ class Component extends DCLogic {
     hover: false,
     menuOpen: false,
     filter: 'all',
+    scrollPct: 0,
     modalOpen: false,
     modalImg: '',
     modalTitle: '',
@@ -581,8 +639,38 @@ class Component extends DCLogic {
     modalLink: ''
   };
 
-  componentDidMount() { this.schedule(); }
-  componentWillUnmount() { this.stop(); }
+  componentDidMount() {
+    this.schedule();
+    this._onScroll = () => {
+      const doc = document.documentElement;
+      const max = Math.max(1, doc.scrollHeight - window.innerHeight);
+      const pct = Math.min(100, Math.max(0, (window.scrollY / max) * 100));
+      this.setState({ scrollPct: Math.round(pct) });
+    };
+    window.addEventListener('scroll', this._onScroll, { passive: true });
+    if (typeof IntersectionObserver !== 'undefined') {
+      this._io = new IntersectionObserver((entries) => {
+        entries.forEach((en) => {
+          if (en.isIntersecting) {
+            en.target.classList.add('is-in');
+            this._io.unobserve(en.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      setTimeout(() => {
+        document.querySelectorAll('.reveal').forEach((el) => this._io && this._io.observe(el));
+      }, 60);
+    } else {
+      setTimeout(() => {
+        document.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-in'));
+      }, 60);
+    }
+  }
+  componentWillUnmount() {
+    this.stop();
+    if (this._onScroll) window.removeEventListener('scroll', this._onScroll);
+    if (this._io) this._io.disconnect();
+  }
   secs() { const p = this.props || {}; return Math.max(2, p.intervalSec ?? 4); }
   schedule() { this.stop(); this._t = setTimeout(() => this.tick(), this.secs() * 1000); }
   tick() {
@@ -743,9 +831,12 @@ class Component extends DCLogic {
 
     return {
       cards, dots, filterTabs, filteredCases, posters, modalImgStyle,
+      scrollBarStyle: `width:${this.state.scrollPct}%;`,
       activePosterNiche: activeItem.niche,
       activePosterTitle: activeItem.title,
       activePosterHook: activeItem.hook,
+      prevCard: () => this.setState(s => ({ active: (s.active + 4) % 5 })),
+      nextCard: () => this.setState(s => ({ active: (s.active + 1) % 5 })),
       menuOpen: this.state.menuOpen,
       modalOpen: this.state.modalOpen,
       modalTitle: this.state.modalTitle,
@@ -764,6 +855,7 @@ class Component extends DCLogic {
       onLeave: () => this.setState({ hover: false }),
       navHome: () => this.scrollToId('top'),
       navPortfolio: () => this.scrollToId('portfolio'),
+      navLogic: () => this.scrollToId('logic'),
       navPricing: () => this.scrollToId('pricing'),
       navProcess: () => this.scrollToId('process'),
       navContact: () => this.scrollToId('contact'),
