@@ -177,9 +177,9 @@
 
           <!-- LIVE PROOF OF CRAFT ABOVE THE FOLD -->
           <div class="hero-stack">
-            <div class="hero-card-sm" onClick="{{ openHeroPoster2 }}" style="width:56%;aspect-ratio:4/5;right:0;top:16px;transform:rotate(4deg);background:#07251c url('assets/poster-roastery.png') center/cover no-repeat;z-index:1;" style-hover="transform:rotate(4deg) translateY(-6px);border-color:#EF5130"></div>
-            <div class="hero-card-sm" onClick="{{ openHeroPoster3 }}" style="width:56%;aspect-ratio:4/5;left:0;bottom:14px;transform:rotate(-5deg);background:#07251c url('assets/poster-blackoak.png') center/cover no-repeat;z-index:2;" style-hover="transform:rotate(-5deg) translateY(-6px);border-color:#EF5130"></div>
-            <div class="hero-card-sm" onClick="{{ openHeroPoster1 }}" style="width:62%;aspect-ratio:4/5;left:50%;top:50%;transform:translate(-50%,-50%);background:#07251c url('assets/poster-nordform.png') center/cover no-repeat;z-index:3;border-color:rgba(255,255,255,0.22);" style-hover="transform:translate(-50%,-52%);border-color:#EF5130"></div>
+            <div class="hero-card-sm" onClick="{{ openHeroPoster2 }}" style="width:54%;aspect-ratio:3/4;right:0;top:12px;transform:rotate(4deg);background:#07251c url('assets/portfolio/ad-roastery.jpg') center/cover no-repeat;z-index:1;" style-hover="transform:rotate(4deg) translateY(-6px);border-color:#EF5130"></div>
+            <div class="hero-card-sm" onClick="{{ openHeroPoster3 }}" style="width:54%;aspect-ratio:3/4;left:0;bottom:10px;transform:rotate(-5deg);background:#07251c url('assets/portfolio/ad-blackoak.jpg') center/cover no-repeat;z-index:2;" style-hover="transform:rotate(-5deg) translateY(-6px);border-color:#EF5130"></div>
+            <div class="hero-card-sm" onClick="{{ openHeroPoster1 }}" style="width:60%;aspect-ratio:3/4;left:50%;top:50%;transform:translate(-50%,-50%);background:#07251c url('assets/portfolio/ad-nordform.jpg') center/cover no-repeat;z-index:3;border-color:rgba(255,255,255,0.22);" style-hover="transform:translate(-50%,-52%);border-color:#EF5130"></div>
           </div>
         </div>
       </div>
@@ -576,11 +576,11 @@ class Component extends DCLogic {
 
   renderVals() {
     const carouselItems = [
-      { img: 'assets/poster-forno.png', title: 'Forno Bianco', niche: 'ДОСТАВКА ЕДЫ', hook: '«Ты не обязан готовить сегодня»' },
-      { img: 'assets/poster-blackoak.png', title: 'Black Oak', niche: 'БАРБЕРШОП', hook: '«Стрижка, которая работает до первой фразы»' },
-      { img: 'assets/poster-nordform.png', title: 'Nord Form', niche: 'STREETWEAR', hook: '«Твой образ не должен сливаться с лентой»' },
-      { img: 'assets/poster-skinlab.png', title: 'Skin Lab Été', niche: 'БЬЮТИ / УХОД', hook: '«Кожа без фильтров»' },
-      { img: 'assets/poster-roastery.png', title: 'Roastery 17', niche: 'КОФЕЙНЯ', hook: '«Фисташковый сезон закроется раньше»' }
+      { img: 'assets/portfolio/ad-forno.jpg', title: 'Forno Bianco', niche: 'ДОСТАВКА ЕДЫ', hook: '«Ты не обязан готовить сегодня»' },
+      { img: 'assets/portfolio/ad-blackoak.jpg', title: 'Black Oak', niche: 'БАРБЕРШОП', hook: '«Когда последний раз на тебя смотрели дольше секунды?»' },
+      { img: 'assets/portfolio/ad-nordform.jpg', title: 'Nord Form', niche: 'STREETWEAR', hook: '«Твой образ не должен сливаться с лентой»' },
+      { img: 'assets/portfolio/ad-skinlab.jpg', title: 'Skin Lab Été', niche: 'БЬЮТИ / УХОД', hook: '«Без фильтра. Без сомнений»' },
+      { img: 'assets/portfolio/ad-roastery.jpg', title: 'Roastery 17', niche: 'КОФЕЙНЯ', hook: '«Фисташковый сезон закроется раньше»' }
     ];
 
     const tf = {
@@ -590,7 +590,7 @@ class Component extends DCLogic {
       '1':  'translateX(178px) translateY(44px) scale(0.82) rotate(7deg)',
       '2':  'translateX(350px) translateY(96px) scale(0.74) rotate(14deg)'
     };
-    const base = 'position:absolute;left:50%;top:50%;width:380px;height:475px;margin-left:-190px;margin-top:-238px;border-radius:14px;border:1px solid rgba(255,255,255,0.16);overflow:hidden;cursor:pointer;box-shadow:0 24px 56px rgba(0,0,0,0.55);transition:transform 0.6s cubic-bezier(.22,.61,.36,1),opacity 0.6s ease;';
+    const base = 'position:absolute;left:50%;top:50%;width:366px;height:488px;margin-left:-183px;margin-top:-244px;border-radius:14px;border:1px solid rgba(255,255,255,0.16);overflow:hidden;cursor:pointer;box-shadow:0 24px 56px rgba(0,0,0,0.55);transition:transform 0.6s cubic-bezier(.22,.61,.36,1),opacity 0.6s ease;';
     const active = this.state.active;
 
     const cards = carouselItems.map((item, i) => {
@@ -621,10 +621,10 @@ class Component extends DCLogic {
     const allCases = [
       {
         cat: 'ads',
-        tag: 'РЕКЛАМНЫЙ ДИЗАЙН · 10 МАКЕТОВ',
-        title: 'Коллекция рекламных креативов PE/ACH',
-        desc: '10 вертикальных креативов для Stories и Reels под разные ниши: кофейня, доставка, streetwear, бьюти и спортпит.',
-        img: 'assets/portfolio/peach-creatives-grid.jpg'
+        tag: 'РЕКЛАМНЫЙ ДИЗАЙН · КОЛЛЕКЦИЯ',
+        title: 'Серия рекламных макетов PE/ACH',
+        desc: 'Концептуальная коллекция рекламного дизайна для брендов: одежда, гастрономия, кофе, барбершоп и уход за кожей.',
+        img: 'assets/portfolio/ad-collection-board.jpg'
       },
       {
         cat: 'web',
@@ -677,15 +677,15 @@ class Component extends DCLogic {
       }));
 
     const rawPosters = [
-      { title: 'Nord Form', niche: 'Streetwear', img: 'assets/poster-nordform.png', desc: 'Рекламный макет для бренда одежды с акцентом на выделение в ленте.' },
-      { title: 'Forno Bianco', niche: 'Доставка', img: 'assets/poster-forno.png', desc: 'Аппетитный рекламный креатив для локального ресторана и доставки.' },
-      { title: 'Black Oak', niche: 'Барбершоп', img: 'assets/poster-blackoak.png', desc: 'Контрастный креатив для мужского бренда с цепляющим оффером.' },
-      { title: 'Roastery 17', niche: 'Кофейня', img: 'assets/poster-roastery.png', desc: 'Сезонный рекламный макет с ограниченным предложением для кофейни.' }
+      { title: 'Nord Form', niche: 'Streetwear', img: 'assets/portfolio/ad-nordform.jpg', desc: 'Твой образ не должен сливаться с лентой. Капсула для тех, кого замечают первым.' },
+      { title: 'Forno Bianco', niche: 'Доставка', img: 'assets/portfolio/ad-forno.jpg', desc: 'Ты не обязан готовить сегодня. Доставка за 30 минут — без компромиссов на вкус.' },
+      { title: 'Black Oak', niche: 'Барбершоп', img: 'assets/portfolio/ad-blackoak.jpg', desc: 'Когда последний раз на тебя смотрели дольше секунды? 30 минут — и зеркало на твоей стороне.' },
+      { title: 'Roastery 17', niche: 'Кофейня', img: 'assets/portfolio/ad-roastery.jpg', desc: 'Фисташковый сезон закроется раньше, чем ты успеешь попробовать.' }
     ];
 
     const posters = rawPosters.map(p => ({
       ...p,
-      imgStyle: `width:100%;aspect-ratio:4/5;background:#07251c url('${p.img}') center/cover no-repeat;transition:transform .45s cubic-bezier(.22,.61,.36,1);`,
+      imgStyle: `width:100%;aspect-ratio:3/4;background:#07251c url('${p.img}') center/cover no-repeat;transition:transform .45s cubic-bezier(.22,.61,.36,1);`,
       onClick: () => this.openCaseModal({ img: p.img, title: p.title, tag: 'РЕКЛАМНЫЙ МАКЕТ · ' + p.niche.toUpperCase(), desc: p.desc })
     }));
 
@@ -709,9 +709,9 @@ class Component extends DCLogic {
       closeModal: () => this.setState({ modalOpen: false }),
       stopProp: (e) => { if (e && e.stopPropagation) e.stopPropagation(); },
       openModalLink: () => { if (this.state.modalLink) window.open(this.state.modalLink, '_blank', 'noopener,noreferrer'); },
-      openHeroPoster1: () => this.openCaseModal({ img: 'assets/poster-nordform.png', title: 'Nord Form', tag: 'РЕКЛАМНЫЙ МАКЕТ · STREETWEAR', desc: 'Твой образ не должен сливаться с лентой.' }),
-      openHeroPoster2: () => this.openCaseModal({ img: 'assets/poster-roastery.png', title: 'Roastery 17', tag: 'РЕКЛАМНЫЙ МАКЕТ · КОФЕЙНЯ', desc: 'Фисташковый сезон закроется раньше, чем ты успеешь попробовать.' }),
-      openHeroPoster3: () => this.openCaseModal({ img: 'assets/poster-blackoak.png', title: 'Black Oak', tag: 'РЕКЛАМНЫЙ МАКЕТ · БАРБЕРШОП', desc: 'Стрижка, которая работает до первой фразы.' }),
+      openHeroPoster1: () => this.openCaseModal({ img: 'assets/portfolio/ad-nordform.jpg', title: 'Nord Form', tag: 'РЕКЛАМНЫЙ МАКЕТ · STREETWEAR', desc: 'Твой образ не должен сливаться с лентой.' }),
+      openHeroPoster2: () => this.openCaseModal({ img: 'assets/portfolio/ad-roastery.jpg', title: 'Roastery 17', tag: 'РЕКЛАМНЫЙ МАКЕТ · КОФЕЙНЯ', desc: 'Фисташковый сезон закроется раньше, чем ты успеешь попробовать.' }),
+      openHeroPoster3: () => this.openCaseModal({ img: 'assets/portfolio/ad-blackoak.jpg', title: 'Black Oak', tag: 'РЕКЛАМНЫЙ МАКЕТ · БАРБЕРШОП', desc: 'Когда последний раз на тебя смотрели дольше секунды?' }),
       onEnter: () => this.setState({ hover: true }),
       onLeave: () => this.setState({ hover: false }),
       navHome: () => this.scrollToId('top'),
