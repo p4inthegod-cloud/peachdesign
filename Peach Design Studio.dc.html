@@ -117,9 +117,11 @@
     .price-col:hover{background:rgba(20,25,22,0.03);}
     .price-col:last-child{border-right:none;}
 
-    /* Process */
-    .proc-row{display:grid;grid-template-columns:92px 1fr 1.35fr;gap:28px;align-items:baseline;padding:34px 12px;border-top:1px solid var(--line-dark);transition:background .28s ease,padding-left .28s ease;}
-    .proc-row:hover{background:rgba(255,255,255,0.028);padding-left:20px;}
+    /* Process 3-column schematic grid */
+    .proc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line-dark);border-bottom:1px solid var(--line-dark);}
+    .proc-cell{padding:40px 30px;display:flex;flex-direction:column;justify-content:space-between;gap:24px;border-right:1px solid var(--line-dark);transition:background .3s ease;}
+    .proc-cell:hover{background:rgba(239,81,48,0.05);}
+    .proc-cell:last-child{border-right:none;}
 
     /* Pass card tactile animations */
     .pass-wrap{position:relative;display:flex;flex-direction:column;align-items:center;animation:passSway 6.5s ease-in-out infinite;will-change:transform;}
@@ -163,7 +165,9 @@
       .logic-grid{grid-template-columns:1fr !important;}
       .logic-cell{padding:28px 0 !important;border-right:none !important;border-bottom:1px solid var(--line-dark) !important;}
       .logic-cell:last-child{border-bottom:none !important;}
-      .proc-row{grid-template-columns:1fr !important;gap:10px !important;padding:26px 0 !important;}
+      .proc-grid{grid-template-columns:1fr !important;}
+      .proc-cell{padding:28px 0 !important;border-right:none !important;border-bottom:1px solid var(--line-dark) !important;}
+      .proc-cell:last-child{border-bottom:none !important;}
       .hero-cta-row{flex-direction:column !important;align-items:stretch !important;}
       .hero-cta-row button{width:100% !important;justify-content:center !important;}
     }
@@ -284,22 +288,46 @@
           </div>
         </div>
 
-        <!-- ARCHITECTURAL HAIRLINE SERVICES ROW -->
-        <div class="svc-row">
+        <!-- ARCHITECTURAL HAIRLINE SERVICES ROW WITH SCHEMATICS -->
+        <div class="svc-row reveal">
           <div class="svc-col">
-            <span class="mono" style="font-size:11px;letter-spacing:0.14em;color:#EF5130;">01 / ADS</span>
-            <h3 style="margin:0;font-size:22px;font-weight:700;letter-spacing:-0.02em;color:#fff;line-height:1.2;">Рекламные креативы</h3>
-            <p style="margin:0;font-size:15px;line-height:1.58;color:rgba(255,255,255,0.66);">Статика для Stories, Reels, Telegram и таргета с точными психологическими хуками под вашу ЦА.</p>
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+              <span class="mono" style="font-size:11px;letter-spacing:0.14em;color:#EF5130;">01 / ADS</span>
+              <svg width="46" height="36" viewBox="0 0 46 36" fill="none" aria-hidden="true">
+                <rect x="4" y="4" width="16" height="28" rx="3" stroke="rgba(255,255,255,0.28)" stroke-width="1.2"/>
+                <rect x="24" y="4" width="18" height="28" rx="3" fill="rgba(239,81,48,0.14)" stroke="#EF5130" stroke-width="1.4"/>
+                <line x1="28" y1="24" x2="38" y2="24" stroke="#EF5130" stroke-width="1.6" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3 style="margin:0;font-size:24px;font-weight:700;letter-spacing:-0.025em;color:#fff;line-height:1.15;">Рекламные креативы</h3>
+            <p style="margin:0;font-size:15px;line-height:1.5;color:rgba(255,255,255,0.68);">Stories, Reels, Telegram и таргет с точными хуками.</p>
           </div>
           <div class="svc-col">
-            <span class="mono" style="font-size:11px;letter-spacing:0.14em;color:#EF5130;">02 / WEB &amp; UI</span>
-            <h3 style="margin:0;font-size:22px;font-weight:700;letter-spacing:-0.02em;color:#fff;line-height:1.2;">Продающие сайты</h3>
-            <p style="margin:0;font-size:15px;line-height:1.58;color:rgba(255,255,255,0.66);">Одностраничники под трафик, личные бренды и сложные веб-интерфейсы, которые доводят до заявки.</p>
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+              <span class="mono" style="font-size:11px;letter-spacing:0.14em;color:#EF5130;">02 / WEB &amp; UI</span>
+              <svg width="46" height="36" viewBox="0 0 46 36" fill="none" aria-hidden="true">
+                <rect x="3" y="5" width="40" height="26" rx="4" stroke="rgba(255,255,255,0.35)" stroke-width="1.3"/>
+                <line x1="3" y1="12" x2="43" y2="12" stroke="rgba(255,255,255,0.2)" stroke-width="1.1"/>
+                <rect x="8" y="16" width="16" height="10" rx="2" fill="rgba(239,81,48,0.18)" stroke="#EF5130" stroke-width="1.2"/>
+                <rect x="28" y="16" width="10" height="4" rx="1.5" fill="#EF5130"/>
+                <line x1="28" y1="24" x2="38" y2="24" stroke="rgba(255,255,255,0.35)" stroke-width="1.2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3 style="margin:0;font-size:24px;font-weight:700;letter-spacing:-0.025em;color:#fff;line-height:1.15;">Продающие сайты</h3>
+            <p style="margin:0;font-size:15px;line-height:1.5;color:rgba(255,255,255,0.68);">Лендинги под трафик и сложные веб-интерфейсы.</p>
           </div>
           <div class="svc-col">
-            <span class="mono" style="font-size:11px;letter-spacing:0.14em;color:#EF5130;">03 / BRAND</span>
-            <h3 style="margin:0;font-size:22px;font-weight:700;letter-spacing:-0.02em;color:#fff;line-height:1.2;">Упаковка бренда</h3>
-            <p style="margin:0;font-size:15px;line-height:1.58;color:rgba(255,255,255,0.66);">Фирменный стиль, логотип, меню, носители и единая система, чтобы бренд выглядел дороже конкурентов.</p>
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+              <span class="mono" style="font-size:11px;letter-spacing:0.14em;color:#EF5130;">03 / BRAND</span>
+              <svg width="46" height="36" viewBox="0 0 46 36" fill="none" aria-hidden="true">
+                <circle cx="15" cy="18" r="9" stroke="rgba(255,255,255,0.38)" stroke-width="1.3"/>
+                <path d="M15 11 L20 18 L15 25 L10 18 Z" stroke="#EF5130" stroke-width="1.3" fill="rgba(239,81,48,0.16)"/>
+                <rect x="30" y="10" width="10" height="6" rx="1.5" fill="rgba(255,255,255,0.22)"/>
+                <rect x="30" y="20" width="10" height="6" rx="1.5" fill="#EF5130"/>
+              </svg>
+            </div>
+            <h3 style="margin:0;font-size:24px;font-weight:700;letter-spacing:-0.025em;color:#fff;line-height:1.15;">Упаковка бренда</h3>
+            <p style="margin:0;font-size:15px;line-height:1.5;color:rgba(255,255,255,0.68);">Логотип, стиль и носители — бренд выглядит дороже.</p>
           </div>
         </div>
       </div>
@@ -481,17 +509,22 @@
         <!-- PACK 1 -->
         <div class="price-col" style="background:transparent;">
           <div>
-            <div style="display:flex;align-items:center;justify-content:space-between;min-height:24px;margin-bottom:20px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;min-height:32px;margin-bottom:18px;">
               <span class="mono" style="font-size:11px;letter-spacing:0.12em;color:rgba(20,25,22,0.55);text-transform:uppercase;">01 · 2 ДНЯ</span>
+              <svg width="46" height="26" viewBox="0 0 46 26" fill="none" aria-hidden="true">
+                <rect x="2" y="4" width="10" height="18" rx="2" stroke="rgba(20,25,22,0.35)" stroke-width="1.2"/>
+                <rect x="15" y="4" width="10" height="18" rx="2" stroke="rgba(20,25,22,0.55)" stroke-width="1.2"/>
+                <rect x="28" y="4" width="12" height="18" rx="2" fill="#EF5130"/>
+              </svg>
             </div>
-            <h3 style="margin:0 0 10px;font-size:24px;font-weight:700;letter-spacing:-0.025em;color:#141916;line-height:1.15;">Тест-пак креативов</h3>
-            <p style="margin:0 0 28px;min-height:46px;font-size:14px;line-height:1.55;color:rgba(20,25,22,0.68);">Быстрый вход, чтобы протестировать свежий визуал в рекламе и снизить цену клика.</p>
-            <div style="font-size:38px;font-weight:800;letter-spacing:-0.035em;color:#141916;line-height:1;margin-bottom:26px;">12 000 ₽</div>
-            <div style="border-top:1px solid var(--line-light);padding-top:20px;display:flex;flex-direction:column;gap:11px;font-size:14px;color:rgba(20,25,22,0.82);line-height:1.45;">
-              <div>— 5 статичных рекламных креативов</div>
-              <div>— Разные психологические хуки под ЦА</div>
-              <div>— Форматы Stories / Reels / Telegram</div>
-              <div>— Правки до финального согласования</div>
+            <h3 style="margin:0 0 8px;font-size:26px;font-weight:700;letter-spacing:-0.025em;color:#141916;line-height:1.12;">Тест-пак креативов</h3>
+            <p style="margin:0 0 24px;min-height:42px;font-size:14px;line-height:1.5;color:rgba(20,25,22,0.68);">Быстрый тест свежего визуала для снижения цены клика.</p>
+            <div style="font-size:40px;font-weight:800;letter-spacing:-0.035em;color:#141916;line-height:1;margin-bottom:24px;">12 000 ₽</div>
+            <div style="border-top:1px solid var(--line-light);padding-top:18px;display:flex;flex-direction:column;gap:10px;font-size:14px;color:rgba(20,25,22,0.84);line-height:1.4;">
+              <div>— 5 рекламных креативов</div>
+              <div>— Разные хуки под вашу ЦА</div>
+              <div>— Stories / Reels / Telegram</div>
+              <div>— Правки до финала</div>
             </div>
           </div>
           <button onClick="{{ orderPack1 }}" style="width:100%;background:transparent;border:1px solid #141916;border-radius:10px;cursor:pointer;color:#141916;font-weight:600;font-size:14px;padding:15px 20px;transition:all .2s ease;" style-hover="background:#141916;color:#F5EFE6">Выбрать тест-пак →</button>
@@ -500,17 +533,27 @@
         <!-- PACK 2 (Quiet Luxury Emphasis) -->
         <div class="price-col" style="background:var(--cream-elev);">
           <div>
-            <div style="display:flex;align-items:center;justify-content:space-between;min-height:24px;margin-bottom:20px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;min-height:32px;margin-bottom:18px;">
               <span class="mono" style="font-size:11px;letter-spacing:0.12em;color:#EF5130;font-weight:700;text-transform:uppercase;">02 · 3–4 ДНЯ · ОСНОВНОЙ</span>
+              <svg width="46" height="26" viewBox="0 0 46 26" fill="none" aria-hidden="true">
+                <rect x="2" y="3" width="9" height="9" rx="1.5" fill="rgba(20,25,22,0.22)"/>
+                <rect x="13" y="3" width="9" height="9" rx="1.5" fill="rgba(20,25,22,0.4)"/>
+                <rect x="24" y="3" width="9" height="9" rx="1.5" fill="#EF5130"/>
+                <rect x="35" y="3" width="9" height="9" rx="1.5" fill="rgba(20,25,22,0.22)"/>
+                <rect x="2" y="14" width="9" height="9" rx="1.5" fill="rgba(20,25,22,0.4)"/>
+                <rect x="13" y="14" width="9" height="9" rx="1.5" fill="#EF5130"/>
+                <rect x="24" y="14" width="9" height="9" rx="1.5" fill="rgba(20,25,22,0.22)"/>
+                <rect x="35" y="14" width="9" height="9" rx="1.5" fill="#EF5130"/>
+              </svg>
             </div>
-            <h3 style="margin:0 0 10px;font-size:24px;font-weight:700;letter-spacing:-0.025em;color:#141916;line-height:1.15;">Пакет под трафик</h3>
-            <p style="margin:0 0 28px;min-height:46px;font-size:14px;line-height:1.55;color:rgba(20,25,22,0.74);">Полноценная сетка креативов для селлеров, экспертов и таргетологов под масштаб.</p>
-            <div style="font-size:38px;font-weight:800;letter-spacing:-0.035em;color:#141916;line-height:1;margin-bottom:26px;">20 000 ₽</div>
-            <div style="border-top:1px solid rgba(20,25,22,0.16);padding-top:20px;display:flex;flex-direction:column;gap:11px;font-size:14px;color:#141916;line-height:1.45;">
+            <h3 style="margin:0 0 8px;font-size:26px;font-weight:700;letter-spacing:-0.025em;color:#141916;line-height:1.12;">Пакет под трафик</h3>
+            <p style="margin:0 0 24px;min-height:42px;font-size:14px;line-height:1.5;color:rgba(20,25,22,0.74);">Сетка из 10 креативов под масштаб для экспертов и таргетологов.</p>
+            <div style="font-size:40px;font-weight:800;letter-spacing:-0.035em;color:#141916;line-height:1;margin-bottom:24px;">20 000 ₽</div>
+            <div style="border-top:1px solid rgba(20,25,22,0.16);padding-top:18px;display:flex;flex-direction:column;gap:10px;font-size:14px;color:#141916;line-height:1.4;">
               <div>— 10 креативов под разные гипотезы</div>
-              <div>— Разбор слабых мест текущей рекламы</div>
-              <div>— Цельный дорогой стиль, заметный в ленте</div>
-              <div>— Адаптация под несколько площадок</div>
+              <div>— Разбор текущей рекламы</div>
+              <div>— Единый дорогой стиль бренда</div>
+              <div>— Адаптация под площадки</div>
             </div>
           </div>
           <button onClick="{{ orderPack2 }}" style="width:100%;background:#EF5130;border:1px solid #EF5130;border-radius:10px;cursor:pointer;color:#0d0d0d;font-weight:700;font-size:14px;padding:15px 20px;transition:transform .2s ease,background .2s ease;" style-hover="transform:translateY(-2px);background:#ff6242">Заказать пакет →</button>
@@ -519,17 +562,23 @@
         <!-- PACK 3 -->
         <div class="price-col" style="background:transparent;">
           <div>
-            <div style="display:flex;align-items:center;justify-content:space-between;min-height:24px;margin-bottom:20px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;min-height:32px;margin-bottom:18px;">
               <span class="mono" style="font-size:11px;letter-spacing:0.12em;color:rgba(20,25,22,0.55);text-transform:uppercase;">03 · 4–5 ДНЕЙ</span>
+              <svg width="46" height="26" viewBox="0 0 46 26" fill="none" aria-hidden="true">
+                <rect x="2" y="3" width="26" height="20" rx="3" stroke="#141916" stroke-width="1.3"/>
+                <line x1="2" y1="9" x2="28" y2="9" stroke="rgba(20,25,22,0.28)" stroke-width="1.1"/>
+                <rect x="6" y="13" width="12" height="5" rx="1.5" fill="#EF5130"/>
+                <rect x="32" y="4" width="12" height="18" rx="2.5" fill="rgba(239,81,48,0.16)" stroke="#EF5130" stroke-width="1.3"/>
+              </svg>
             </div>
-            <h3 style="margin:0 0 10px;font-size:24px;font-weight:700;letter-spacing:-0.025em;color:#141916;line-height:1.15;">Сайт + Креативы</h3>
-            <p style="margin:0 0 28px;min-height:46px;font-size:14px;line-height:1.55;color:rgba(20,25,22,0.68);">Готовая связка под ключ, чтобы сразу лить трафик на красивый сайт и собирать заявки.</p>
-            <div style="font-size:38px;font-weight:800;letter-spacing:-0.035em;color:#141916;line-height:1;margin-bottom:26px;">35 000 ₽</div>
-            <div style="border-top:1px solid var(--line-light);padding-top:20px;display:flex;flex-direction:column;gap:11px;font-size:14px;color:rgba(20,25,22,0.82);line-height:1.45;">
-              <div>— Продающий одностраничный сайт под ключ</div>
-              <div>— 5–10 рекламных креативов в едином стиле</div>
-              <div>— Сильный оффер, структура и адаптив</div>
-              <div>— Подключение заявок в Telegram и деплой</div>
+            <h3 style="margin:0 0 8px;font-size:26px;font-weight:700;letter-spacing:-0.025em;color:#141916;line-height:1.12;">Сайт + Креативы</h3>
+            <p style="margin:0 0 24px;min-height:42px;font-size:14px;line-height:1.5;color:rgba(20,25,22,0.68);">Готовая связка под ключ: сайт + реклама для приёма заявок.</p>
+            <div style="font-size:40px;font-weight:800;letter-spacing:-0.035em;color:#141916;line-height:1;margin-bottom:24px;">35 000 ₽</div>
+            <div style="border-top:1px solid var(--line-light);padding-top:18px;display:flex;flex-direction:column;gap:10px;font-size:14px;color:rgba(20,25,22,0.84);line-height:1.4;">
+              <div>— Продающий одностраничник</div>
+              <div>— 5–10 креативов в одном стиле</div>
+              <div>— Сильный оффер и адаптив</div>
+              <div>— Заявки в Telegram + деплой</div>
             </div>
           </div>
           <button onClick="{{ orderPack3 }}" style="width:100%;background:transparent;border:1px solid #141916;border-radius:10px;cursor:pointer;color:#141916;font-weight:600;font-size:14px;padding:15px 20px;transition:all .2s ease;" style-hover="background:#141916;color:#F5EFE6">Заказать связку →</button>
@@ -543,32 +592,69 @@
   <!-- DARK ZONE 2: PROCESS + CONTACT + STUDIO FOOTER -->
   <div class="dark-zone">
 
-    <!-- SEC 04: PROCESS -->
+    <!-- SEC 05: SCHEMATIC 3-STEP PROCESS -->
     <section id="process" data-screen-label="Процесс" style="padding:104px 0 96px;">
       <div class="wrap">
-        <div class="sec-head" style="margin-bottom:44px;">
+        <div class="sec-head" style="margin-bottom:36px;">
           <div>
             <div class="mono" style="font-size:11px;letter-spacing:0.16em;color:#EF5130;text-transform:uppercase;margin-bottom:14px;">05 / ПРОЦЕСС</div>
-            <h2 style="margin:0;font-size:clamp(32px,4vw,52px);font-weight:700;letter-spacing:-0.032em;line-height:1.06;color:#fff;">Три шага до запуска</h2>
+            <h2 style="margin:0;font-size:clamp(34px,4.2vw,54px);font-weight:700;letter-spacing:-0.032em;line-height:1.05;color:#fff;">Три шага до запуска</h2>
           </div>
-          <p style="margin:0;font-size:16px;line-height:1.6;color:rgba(255,255,255,0.68);">Никаких созвонов на два часа и размытых сроков. Вся коммуникация в одном чате в Telegram.</p>
+          <p style="margin:0;font-size:17px;line-height:1.5;color:rgba(255,255,255,0.70);">Без созвонов на два часа. Всё решается в одном чате в Telegram.</p>
         </div>
 
-        <div>
-          <div class="proc-row">
-            <span class="mono" style="font-size:13px;color:#EF5130;letter-spacing:0.12em;">ШАГ 01</span>
-            <h3 style="margin:0;font-size:24px;font-weight:700;letter-spacing:-0.02em;color:#fff;">Короткий бриф в Telegram</h3>
-            <p style="margin:0;font-size:15px;line-height:1.6;color:rgba(255,255,255,0.68);">Вы скидываете ссылку на продукт или текущую рекламу. Разбираем аудиторию, фиксируем пакет, срок и предоплату 50%.</p>
+        <div class="proc-grid reveal">
+          <div class="proc-cell">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+              <span style="font-size:clamp(34px,3.6vw,46px);font-weight:800;letter-spacing:-0.04em;line-height:1;color:#EF5130;">15 мин</span>
+              <svg width="64" height="40" viewBox="0 0 64 40" fill="none" aria-hidden="true">
+                <rect x="4" y="6" width="40" height="22" rx="6" stroke="rgba(255,255,255,0.35)" stroke-width="1.3"/>
+                <line x1="12" y1="14" x2="34" y2="14" stroke="rgba(255,255,255,0.45)" stroke-width="1.4" stroke-linecap="round"/>
+                <line x1="12" y1="20" x2="26" y2="20" stroke="rgba(255,255,255,0.25)" stroke-width="1.4" stroke-linecap="round"/>
+                <circle cx="52" cy="28" r="7" fill="#EF5130"/>
+                <path d="M49 28 L51.2 30.2 L55.5 26" stroke="#031812" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div>
+              <div class="mono" style="font-size:11px;letter-spacing:0.12em;color:rgba(255,255,255,0.45);margin-bottom:8px;">ШАГ 01</div>
+              <h3 style="margin:0 0 8px;font-size:24px;font-weight:700;letter-spacing:-0.025em;color:#fff;">Короткий бриф</h3>
+              <p style="margin:0;font-size:15px;line-height:1.5;color:rgba(255,255,255,0.68);">Скидываете ссылку на продукт — фиксируем задачу, срок и предоплату 50%.</p>
+            </div>
           </div>
-          <div class="proc-row">
-            <span class="mono" style="font-size:13px;color:#EF5130;letter-spacing:0.12em;">ШАГ 02</span>
-            <h3 style="margin:0;font-size:24px;font-weight:700;letter-spacing:-0.02em;color:#fff;">Сборка за 2–4 дня</h3>
-            <p style="margin:0;font-size:15px;line-height:1.6;color:rgba(255,255,255,0.68);">Формулируем цепляющие заголовки, собираем визуал и сайт, показываем промежуточный результат и докручиваем детали.</p>
+
+          <div class="proc-cell">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+              <span style="font-size:clamp(34px,3.6vw,46px);font-weight:800;letter-spacing:-0.04em;line-height:1;color:#fff;">2–4 дня</span>
+              <svg width="64" height="40" viewBox="0 0 64 40" fill="none" aria-hidden="true">
+                <rect x="6" y="14" width="28" height="20" rx="4" stroke="rgba(255,255,255,0.25)" stroke-width="1.2"/>
+                <rect x="16" y="9" width="28" height="20" rx="4" fill="#07251c" stroke="rgba(255,255,255,0.45)" stroke-width="1.3"/>
+                <rect x="26" y="4" width="30" height="22" rx="4" fill="rgba(239,81,48,0.16)" stroke="#EF5130" stroke-width="1.5"/>
+                <line x1="33" y1="12" x2="49" y2="12" stroke="#EF5130" stroke-width="1.5" stroke-linecap="round"/>
+                <line x1="33" y1="18" x2="43" y2="18" stroke="rgba(255,255,255,0.5)" stroke-width="1.3" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div>
+              <div class="mono" style="font-size:11px;letter-spacing:0.12em;color:rgba(255,255,255,0.45);margin-bottom:8px;">ШАГ 02</div>
+              <h3 style="margin:0 0 8px;font-size:24px;font-weight:700;letter-spacing:-0.025em;color:#fff;">Быстрая сборка</h3>
+              <p style="margin:0;font-size:15px;line-height:1.5;color:rgba(255,255,255,0.68);">Делаем сильные хуки, дизайн и сайт, согласовываем детали по ходу.</p>
+            </div>
           </div>
-          <div class="proc-row" style="border-bottom:1px solid var(--line-dark);">
-            <span class="mono" style="font-size:13px;color:#EF5130;letter-spacing:0.12em;">ШАГ 03</span>
-            <h3 style="margin:0;font-size:24px;font-weight:700;letter-spacing:-0.02em;color:#fff;">Передача файлов к запуску</h3>
-            <p style="margin:0;font-size:15px;line-height:1.6;color:rgba(255,255,255,0.68);">Отдаём готовые креативы в нужных форматах под рекламный кабинет и публикуем сайт — вы сразу запускаете трафик.</p>
+
+          <div class="proc-cell">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+              <span style="font-size:clamp(34px,3.6vw,46px);font-weight:800;letter-spacing:-0.04em;line-height:1;color:#EF5130;">Старт ↗</span>
+              <svg width="64" height="40" viewBox="0 0 64 40" fill="none" aria-hidden="true">
+                <rect x="6" y="8" width="26" height="24" rx="4" stroke="rgba(255,255,255,0.35)" stroke-width="1.3"/>
+                <path d="M14 20 H24 M20 16 L24 20 L20 24" stroke="rgba(255,255,255,0.5)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="48" cy="20" r="10" fill="rgba(239,81,48,0.16)" stroke="#EF5130" stroke-width="1.5"/>
+                <path d="M44 24 L52 16 M46 16 H52 V22" stroke="#EF5130" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div>
+              <div class="mono" style="font-size:11px;letter-spacing:0.12em;color:rgba(255,255,255,0.45);margin-bottom:8px;">ШАГ 03</div>
+              <h3 style="margin:0 0 8px;font-size:24px;font-weight:700;letter-spacing:-0.025em;color:#fff;">Готово к трафику</h3>
+              <p style="margin:0;font-size:15px;line-height:1.5;color:rgba(255,255,255,0.68);">Отдаём файлы под рекламный кабинет и публикуем сайт — сразу в работу.</p>
+            </div>
           </div>
         </div>
       </div>
