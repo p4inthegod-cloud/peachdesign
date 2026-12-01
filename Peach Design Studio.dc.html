@@ -104,9 +104,10 @@
     .poster-tile:hover .poster-frame{border-color:rgba(239,81,48,0.55) !important;}
 
     /* Logic 2x2 architectural grid */
+    .logic-flow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 24px;border:1px solid var(--line-dark);border-radius:12px;background:rgba(7,37,28,0.55);margin-bottom:28px;flex-wrap:wrap;}
     .logic-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line-dark);border-bottom:1px solid var(--line-dark);}
-    .logic-cell{padding:38px 34px;display:flex;flex-direction:column;gap:14px;border-right:1px solid var(--line-dark);border-bottom:1px solid var(--line-dark);transition:background .35s ease;}
-    .logic-cell:hover{background:rgba(239,81,48,0.045);}
+    .logic-cell{padding:44px 36px;display:flex;flex-direction:column;justify-content:space-between;gap:22px;border-right:1px solid var(--line-dark);border-bottom:1px solid var(--line-dark);transition:background .35s ease;}
+    .logic-cell:hover{background:rgba(239,81,48,0.055);}
     .logic-cell:nth-child(2n){border-right:none;}
     .logic-cell:nth-child(n+3){border-bottom:none;}
 
@@ -361,39 +362,103 @@
       </div>
     </section>
 
-    <!-- SEC 03: WHY AD DESIGN WORKS (THE LOGIC) -->
+    <!-- SEC 03: WHY AD DESIGN WORKS (VISUAL & SCANNABLE) -->
     <section id="logic" data-screen-label="Логика" style="padding:96px 0 108px;border-top:1px solid var(--line-dark);background:radial-gradient(50% 42% at 84% 28%,rgba(239,81,48,0.09) 0%,transparent 70%);">
       <div class="wrap">
-        <div class="sec-head" style="margin-bottom:52px;">
+        <div class="sec-head" style="margin-bottom:36px;">
           <div>
             <div class="mono" style="font-size:11px;letter-spacing:0.16em;color:#EF5130;text-transform:uppercase;margin-bottom:14px;">03 / ЗАЧЕМ ЭТО НУЖНО</div>
-            <h2 style="margin:0;font-size:clamp(32px,4vw,52px);font-weight:700;letter-spacing:-0.032em;line-height:1.06;color:#fff;">
-              Почему рекламный дизайн нужен <span class="serif-it" style="color:#EF5130;font-size:1.1em;">каждому</span> бизнесу
+            <h2 style="margin:0;font-size:clamp(34px,4.2vw,54px);font-weight:700;letter-spacing:-0.032em;line-height:1.05;color:#fff;">
+              Как дизайн превращает взгляд <span class="serif-it" style="color:#EF5130;font-size:1.1em;">в&nbsp;заявку</span>
             </h2>
           </div>
-          <p style="margin:0;font-size:16px;line-height:1.6;color:rgba(255,255,255,0.70);">Сегодня человек видит сотни объявлений и сайтов в день. Побеждает не тот, у кого громче скидка — а тот, кто умеет остановить взгляд и удержать внимание до заявки.</p>
+          <p style="margin:0;font-size:17px;line-height:1.5;color:rgba(255,255,255,0.72);">Без лишних слов — вся механика в четырёх шагах, которую человек считывает за секунду.</p>
+        </div>
+
+        <!-- 1-SECOND VISUAL PIPELINE -->
+        <div class="logic-flow reveal">
+          <div style="display:flex;align-items:center;gap:10px;"><span class="mono" style="font-size:11px;color:#EF5130;">01</span><span style="font-size:15px;font-weight:600;color:#fff;">Стоп-скролл</span></div>
+          <span class="mono" style="color:rgba(255,255,255,0.28);">→</span>
+          <div style="display:flex;align-items:center;gap:10px;"><span class="mono" style="font-size:11px;color:#EF5130;">02</span><span style="font-size:15px;font-weight:600;color:#fff;">Удержание</span></div>
+          <span class="mono" style="color:rgba(255,255,255,0.28);">→</span>
+          <div style="display:flex;align-items:center;gap:10px;"><span class="mono" style="font-size:11px;color:#EF5130;">03</span><span style="font-size:15px;font-weight:600;color:#fff;">Доверие</span></div>
+          <span class="mono" style="color:rgba(255,255,255,0.28);">→</span>
+          <div style="display:flex;align-items:center;gap:10px;"><span class="mono" style="font-size:11px;color:#EF5130;">04</span><span style="font-size:15px;font-weight:700;color:#EF5130;">Дешёвая заявка</span></div>
         </div>
 
         <div class="logic-grid reveal">
+          <!-- CARD 1: SCROLL STOP SCHEMATIC -->
           <div class="logic-cell">
-            <span class="mono" style="font-size:11px;letter-spacing:0.14em;color:#EF5130;text-transform:uppercase;">01 / ОСТАНОВКА СКРОЛЛА</span>
-            <h3 style="margin:0;font-size:24px;font-weight:700;letter-spacing:-0.025em;color:#fff;line-height:1.2;">Сначала покупают глазами, а не смыслом</h3>
-            <p style="margin:0;font-size:15px;line-height:1.62;color:rgba(255,255,255,0.70);">У вас есть полсекунды, пока человек листает ленту. Если макет выглядит шаблонно, мозг даже не дочитает ваш оффер — он пролистает дальше. Сильный визуал и точный заголовок физически тормозят палец.</p>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+              <span style="font-size:clamp(38px,4.2vw,52px);font-weight:800;letter-spacing:-0.04em;line-height:1;color:#EF5130;">0,5 сек</span>
+              <svg width="112" height="54" viewBox="0 0 112 54" fill="none" aria-hidden="true">
+                <rect x="2" y="10" width="24" height="34" rx="4" stroke="rgba(255,255,255,0.2)" stroke-width="1.2" stroke-dasharray="3 2"/>
+                <rect x="34" y="6" width="32" height="42" rx="5" fill="rgba(239,81,48,0.14)" stroke="#EF5130" stroke-width="1.6"/>
+                <circle cx="50" cy="27" r="6" stroke="#EF5130" stroke-width="1.5"/>
+                <circle cx="50" cy="27" r="2" fill="#EF5130"/>
+                <rect x="74" y="10" width="24" height="34" rx="4" stroke="rgba(255,255,255,0.2)" stroke-width="1.2" stroke-dasharray="3 2"/>
+                <path d="M104 18 L108 27 L104 36" stroke="rgba(255,255,255,0.3)" stroke-width="1.2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div>
+              <h3 style="margin:0 0 8px;font-size:clamp(24px,2.4vw,30px);font-weight:700;letter-spacing:-0.028em;color:#fff;line-height:1.12;">Останавливает палец</h3>
+              <p style="margin:0;font-size:16px;line-height:1.45;color:rgba(255,255,255,0.68);">Сначала цепляет картинка. Без неё ваш оффер просто пролистают.</p>
+            </div>
           </div>
+
+          <!-- CARD 2: EYE-PATH SCHEMATIC -->
           <div class="logic-cell">
-            <span class="mono" style="font-size:11px;letter-spacing:0.14em;color:#EF5130;text-transform:uppercase;">02 / УДЕРЖАНИЕ ВНИМАНИЯ</span>
-            <h3 style="margin:0;font-size:24px;font-weight:700;letter-spacing:-0.025em;color:#fff;line-height:1.2;">Дизайн ведёт взгляд от боли к кнопке</h3>
-            <p style="margin:0;font-size:15px;line-height:1.62;color:rgba(255,255,255,0.70);">Правильная композиция, ритм и иерархия текста удерживают человека внутри макета и сайта. Ему не приходится напрягаться и гадать, что вы продаёте — взгляд сам доходит до целевого действия.</p>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+              <span style="font-size:clamp(38px,4.2vw,52px);font-weight:800;letter-spacing:-0.04em;line-height:1;color:#fff;">А <span style="color:#EF5130;">→</span> Б</span>
+              <svg width="116" height="54" viewBox="0 0 116 54" fill="none" aria-hidden="true">
+                <circle cx="14" cy="14" r="5" stroke="rgba(255,255,255,0.55)" stroke-width="1.4"/>
+                <path d="M21 14 H50 C56 14 58 27 64 27 H86" stroke="rgba(255,255,255,0.32)" stroke-width="1.3" stroke-dasharray="3 3"/>
+                <circle cx="56" cy="22" r="4" fill="rgba(255,255,255,0.25)"/>
+                <rect x="86" y="17" width="26" height="20" rx="5" fill="#EF5130"/>
+                <path d="M96 27 H102 M100 24 L103 27 L100 30" stroke="#031812" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M14 40 H72" stroke="rgba(255,255,255,0.14)" stroke-width="1.2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div>
+              <h3 style="margin:0 0 8px;font-size:clamp(24px,2.4vw,30px);font-weight:700;letter-spacing:-0.028em;color:#fff;line-height:1.12;">Удерживает и ведёт</h3>
+              <p style="margin:0;font-size:16px;line-height:1.45;color:rgba(255,255,255,0.68);">Ритм и акценты сами доводят взгляд от заголовка к кнопке.</p>
+            </div>
           </div>
+
+          <!-- CARD 3: VALUE / TRUST LIFT SCHEMATIC -->
           <div class="logic-cell">
-            <span class="mono" style="font-size:11px;letter-spacing:0.14em;color:#EF5130;text-transform:uppercase;">03 / ДОВЕРИЕ И ЧЕК</span>
-            <h3 style="margin:0;font-size:24px;font-weight:700;letter-spacing:-0.025em;color:#fff;line-height:1.2;">Дорогой визуал снимает страх оплаты</h3>
-            <p style="margin:0;font-size:15px;line-height:1.62;color:rgba(255,255,255,0.70);">Люди бессознательно переносят качество рекламы и сайта на качество вашего продукта. Когда бренд выглядит цельно и уверенно, клиент доверяет с первого касания и реже торгуется за цену.</p>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+              <span style="font-size:clamp(38px,4.2vw,52px);font-weight:800;letter-spacing:-0.04em;line-height:1;color:#fff;">Чек <span style="color:#EF5130;">↑</span></span>
+              <svg width="112" height="54" viewBox="0 0 112 54" fill="none" aria-hidden="true">
+                <line x1="6" y1="48" x2="106" y2="48" stroke="rgba(255,255,255,0.18)" stroke-width="1.2"/>
+                <rect x="16" y="32" width="20" height="16" rx="3" fill="rgba(255,255,255,0.12)"/>
+                <rect x="46" y="22" width="20" height="26" rx="3" fill="rgba(255,255,255,0.22)"/>
+                <rect x="76" y="8" width="22" height="40" rx="3" fill="#EF5130"/>
+                <path d="M18 26 L56 16 L88 4" stroke="rgba(255,255,255,0.55)" stroke-width="1.2" stroke-dasharray="2 2"/>
+              </svg>
+            </div>
+            <div>
+              <h3 style="margin:0 0 8px;font-size:clamp(24px,2.4vw,30px);font-weight:700;letter-spacing:-0.028em;color:#fff;line-height:1.12;">Снимает страх оплаты</h3>
+              <p style="margin:0;font-size:16px;line-height:1.45;color:rgba(255,255,255,0.68);">Дорогой визуал = дорогой продукт в голове клиента. Меньше торга.</p>
+            </div>
           </div>
+
+          <!-- CARD 4: CPA EFFICIENCY SCHEMATIC -->
           <div class="logic-cell">
-            <span class="mono" style="font-size:11px;letter-spacing:0.14em;color:#EF5130;text-transform:uppercase;">04 / ЭКОНОМИКА ТРАФИКА</span>
-            <h3 style="margin:0;font-size:24px;font-weight:700;letter-spacing:-0.025em;color:#fff;line-height:1.2;">Вы перестаёте сливать бюджет впустую</h3>
-            <p style="margin:0;font-size:15px;line-height:1.62;color:rgba(255,255,255,0.70);">Один и тот же бюджет в рекламе со слабыми баннерами и с сильным дизайном даёт кратно разную цену заявки. Рекламный дизайн — это не трата на «красоту», а инструмент, который снижает стоимость клиента.</p>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+              <span style="font-size:clamp(38px,4.2vw,52px);font-weight:800;letter-spacing:-0.04em;line-height:1;color:#EF5130;">Лид ↓</span>
+              <svg width="112" height="54" viewBox="0 0 112 54" fill="none" aria-hidden="true">
+                <line x1="6" y1="48" x2="106" y2="48" stroke="rgba(255,255,255,0.18)" stroke-width="1.2"/>
+                <path d="M12 12 C34 12, 46 28, 66 34 C80 38, 90 40, 100 40" stroke="#EF5130" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="12" cy="12" r="3.5" fill="rgba(255,255,255,0.45)"/>
+                <circle cx="100" cy="40" r="5" fill="#EF5130"/>
+                <circle cx="100" cy="40" r="9" stroke="rgba(239,81,48,0.35)" stroke-width="1.2"/>
+              </svg>
+            </div>
+            <div>
+              <h3 style="margin:0 0 8px;font-size:clamp(24px,2.4vw,30px);font-weight:700;letter-spacing:-0.028em;color:#fff;line-height:1.12;">Экономит на рекламе</h3>
+              <p style="margin:0;font-size:16px;line-height:1.45;color:rgba(255,255,255,0.68);">Тот же бюджет приносит больше кликов и заявок, а не сливается.</p>
+            </div>
           </div>
         </div>
       </div>
