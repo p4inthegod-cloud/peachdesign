@@ -8,764 +8,597 @@
 <body>
 <x-dc>
 <helmet>
-  <title>PE/ACH — студия рекламного и цифрового дизайна</title>
-  <meta name="description" content="Студия рекламного и цифрового дизайна PE/ACH. Рекламные креативы, продающие сайты, UI/UX-интерфейсы и упаковка брендов.">
+  <title>PE/ACH — Студия рекламного и цифрового дизайна</title>
+  <meta name="description" content="Студия рекламного и цифрового дизайна PE/ACH. Рекламные креативы, продающие сайты, интерфейсы и упаковка брендов.">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <meta property="og:title" content="PE/ACH — студия рекламного и цифрового дизайна">
-  <meta property="og:description" content="Дизайн рекламы, сайтов и интерфейсов, который невозможно пролистать.">
+  <meta property="og:title" content="PE/ACH — Студия рекламного и цифрового дизайна">
+  <meta property="og:description" content="Дизайн рекламы и сайтов, который невозможно пролистать.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,600;1,500;1,600&family=Fragment+Mono&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
   <script src="image-slot.js"></script>
   <style>
     :root{
-      --bg:#031812;
-      --bg-elev:#07251c;
-      --cream:#F5EFE6;
-      --cream-elev:#EBE3D5;
-      --ink:#141916;
-      --accent:#EF5130;
-      --line-dark:rgba(255,255,255,0.10);
-      --line-light:rgba(20,25,22,0.12);
+      --bg:#000000;
+      --bg-alt:#09090b;
+      --card:#121215;
+      --card-hover:#17171c;
+      --light-bg:#f5f5f7;
+      --light-card:#ffffff;
+      --ink:#1d1d1f;
+      --ink-muted:#6e6e73;
+      --txt:#f5f5f7;
+      --txt-muted:#86868b;
+      --txt-soft:#a1a1a6;
+      --line:rgba(255,255,255,0.08);
+      --line-strong:rgba(255,255,255,0.14);
+      --line-light:rgba(0,0,0,0.07);
+      --sf:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter","Helvetica Neue",Arial,sans-serif;
     }
-    html,body{margin:0;padding:0;background:var(--bg);color:#fff;font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;}
+    html,body{
+      margin:0;padding:0;background:var(--bg);color:var(--txt);
+      font-family:var(--sf);
+      font-optical-sizing:auto;
+      font-feature-settings:"cv11","ss01";
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
     html{scroll-behavior:smooth;}
-    *{box-sizing:border-box;-webkit-font-smoothing:antialiased;}
-    ::selection{background:var(--accent);color:#fff;}
+    *{box-sizing:border-box;}
+    ::selection{background:#f5f5f7;color:#000;}
 
-    .wrap{width:100%;max-width:1200px;margin:0 auto;padding:0 clamp(18px,4vw,44px);}
-    .mono{font-family:'Fragment Mono',monospace;}
-    .serif-it{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:600;}
+    .wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 clamp(20px,4vw,40px);}
 
-    /* Lightweight GPU animations */
-    @keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
-    @keyframes floatA{0%,100%{transform:translate(-50%,-50%) translateY(0px)}50%{transform:translate(-50%,-50%) translateY(-8px)}}
-    @keyframes floatB{0%,100%{transform:rotate(4deg) translateY(0px)}50%{transform:rotate(4.6deg) translateY(-7px)}}
-    @keyframes floatC{0%,100%{transform:rotate(-5deg) translateY(0px)}50%{transform:rotate(-5.6deg) translateY(7px)}}
-    @keyframes passSway{0%,100%{transform:rotate(-2.5deg) translateY(0px)}50%{transform:rotate(-1.2deg) translateY(-6px)}}
-    @keyframes pulseDot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.45;transform:scale(1.35)}}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+    .enter-1{animation:fadeUp .7s cubic-bezier(.22,.61,.36,1) both;}
+    .enter-2{animation:fadeUp .7s cubic-bezier(.22,.61,.36,1) .08s both;}
+    .enter-3{animation:fadeUp .7s cubic-bezier(.22,.61,.36,1) .16s both;}
+    .enter-4{animation:fadeUp .7s cubic-bezier(.22,.61,.36,1) .24s both;}
 
-    .hero-enter{animation:fadeUp .75s cubic-bezier(.22,.61,.36,1) both;}
-    .hero-enter-d1{animation:fadeUp .75s cubic-bezier(.22,.61,.36,1) .1s both;}
-    .hero-enter-d2{animation:fadeUp .75s cubic-bezier(.22,.61,.36,1) .2s both;}
-    .hero-enter-d3{animation:fadeUp .75s cubic-bezier(.22,.61,.36,1) .3s both;}
-    .live-dot{animation:pulseDot 2.4s ease-in-out infinite;}
-
-    .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.22,.61,.36,1),transform .7s cubic-bezier(.22,.61,.36,1);will-change:opacity,transform;}
+    .reveal{opacity:0;transform:translateY(20px);transition:opacity .7s cubic-bezier(.22,.61,.36,1),transform .7s cubic-bezier(.22,.61,.36,1);will-change:opacity,transform;}
     .reveal.is-in{opacity:1;transform:translateY(0);}
 
-    /* Scroll progress hairline */
-    .scroll-bar{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,#EF5130 0%,#FF8B64 100%);z-index:85;pointer-events:none;transition:width .1s linear;}
-
-    /* Subtle film grain on dark zones */
-    .dark-zone{position:relative;background:var(--bg);isolation:isolate;overflow:hidden;}
-    .dark-zone::before{
-      content:'';position:absolute;inset:0;pointer-events:none;z-index:0;opacity:0.038;
-      background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    /* Apple Glass Navbar */
+    .topbar{
+      position:fixed;top:0;left:0;right:0;z-index:70;height:52px;
+      background:rgba(0,0,0,0.76);
+      backdrop-filter:saturate(180%) blur(20px);
+      -webkit-backdrop-filter:saturate(180%) blur(20px);
+      border-bottom:1px solid var(--line);
     }
-    .dark-zone > *{position:relative;z-index:1;}
-
-    /* Header */
-    .topbar{position:fixed;top:0;left:0;right:0;z-index:70;background:rgba(3,24,18,0.90);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line-dark);}
-    .topbar-in{max-width:1200px;margin:0 auto;padding:15px clamp(18px,4vw,44px);display:flex;align-items:center;justify-content:space-between;gap:20px;}
-    .nav-links{display:flex;align-items:center;gap:30px;}
+    .topbar-in{
+      max-width:1120px;height:100%;margin:0 auto;padding:0 clamp(20px,4vw,40px);
+      display:flex;align-items:center;justify-content:space-between;gap:24px;
+    }
+    .nav-links{display:flex;align-items:center;gap:32px;}
     .mob-menu-btn{display:none;}
 
-    /* Hero */
-    .hero-grid{display:grid;grid-template-columns:1.15fr 0.85fr;gap:48px;align-items:center;min-height:calc(100dvh - 64px);padding:112px 0 76px;}
-    .hero-stack{position:relative;height:520px;width:100%;}
-    .hero-card-sm{position:absolute;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,0.14);box-shadow:0 28px 60px rgba(0,0,0,0.52);cursor:pointer;transition:transform .4s cubic-bezier(.22,.61,.36,1),border-color .3s ease,box-shadow .35s ease;will-change:transform;}
-    .hero-card-a{animation:floatA 7s ease-in-out infinite;}
-    .hero-card-b{animation:floatB 8.2s ease-in-out infinite;}
-    .hero-card-c{animation:floatC 7.6s ease-in-out infinite;}
-    .hero-card-sm:hover{animation-play-state:paused;z-index:6 !important;border-color:#EF5130 !important;box-shadow:0 34px 74px rgba(0,0,0,0.68);}
+    /* Typography helpers */
+    .title-grad{
+      background:linear-gradient(180deg,#ffffff 0%,#b8b8bf 100%);
+      -webkit-background-clip:text;background-clip:text;color:transparent;
+    }
+    .eyebrow{font-size:13px;font-weight:500;letter-spacing:-0.005em;color:var(--txt-muted);margin:0 0 12px;}
+    .sec-title{margin:0;font-size:clamp(32px,4.2vw,48px);font-weight:600;letter-spacing:-0.028em;line-height:1.08;color:var(--txt);}
+    .sec-sub{margin:14px 0 0;max-width:560px;font-size:17px;font-weight:400;line-height:1.5;color:var(--txt-muted);letter-spacing:-0.01em;}
 
-    /* Editorial split headers */
-    .sec-head{display:grid;grid-template-columns:1.1fr 0.9fr;gap:32px;align-items:end;margin-bottom:56px;}
-    .sec-head-flex{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:44px;}
+    /* Buttons (Apple Pill, zero arrows) */
+    .btn-primary{
+      display:inline-flex;align-items:center;justify-content:center;
+      background:#f5f5f7;color:#000;border:none;border-radius:980px;
+      font-family:var(--sf);font-size:15px;font-weight:500;letter-spacing:-0.01em;
+      padding:13px 26px;cursor:pointer;
+      transition:background .2s ease,transform .2s ease;
+    }
+    .btn-primary:hover{background:#ffffff;transform:scale(1.015);}
+    .btn-secondary{
+      display:inline-flex;align-items:center;justify-content:center;
+      background:rgba(255,255,255,0.08);color:#f5f5f7;
+      border:1px solid rgba(255,255,255,0.14);border-radius:980px;
+      font-family:var(--sf);font-size:15px;font-weight:500;letter-spacing:-0.01em;
+      padding:13px 26px;cursor:pointer;
+      transition:background .2s ease,border-color .2s ease;
+    }
+    .btn-secondary:hover{background:rgba(255,255,255,0.13);border-color:rgba(255,255,255,0.24);}
 
-    /* Services hairline row */
-    .svc-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--line-dark);border-bottom:1px solid var(--line-dark);margin-top:64px;}
-    .svc-col{padding:32px 28px 34px 0;border-right:1px solid var(--line-dark);display:flex;flex-direction:column;gap:12px;transition:background .3s ease;}
-    .svc-col:nth-child(2){padding-left:28px;}
-    .svc-col:last-child{padding-left:28px;padding-right:0;border-right:none;}
+    /* Hero Stage */
+    .hero-stage{
+      display:grid;grid-template-columns:0.9fr 1.08fr 0.9fr;gap:20px;align-items:end;
+      max-width:980px;margin:56px auto 0;
+    }
+    .stage-card{
+      border-radius:20px;overflow:hidden;background:var(--card);
+      border:1px solid var(--line-strong);
+      box-shadow:0 30px 70px rgba(0,0,0,0.75);
+      cursor:pointer;transition:transform .45s cubic-bezier(.22,.61,.36,1),border-color .3s ease;
+    }
+    .stage-card:hover{transform:translateY(-6px);border-color:rgba(255,255,255,0.32);}
 
-    /* Portfolio clean gallery */
-    .portfolio-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;}
-    .case-card{cursor:pointer;display:flex;flex-direction:column;gap:16px;}
-    .case-card .case-media{transition:transform .55s cubic-bezier(.22,.61,.36,1);}
-    .case-card:hover .case-media{transform:scale(1.035);}
-    .case-card .case-arrow{transition:transform .25s ease,border-color .25s ease,color .25s ease,background .25s ease;}
-    .case-card:hover .case-arrow{border-color:#EF5130;color:#0d0d0d;background:#EF5130;transform:translate(2px,-2px);}
-    .poster-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;}
+    /* Bento Grids */
+    .bento-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;}
+    .bento-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;}
+    .bento-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;}
+    .bento-card{
+      background:var(--card);border:1px solid var(--line);border-radius:24px;
+      box-shadow:inset 0 1px 0 rgba(255,255,255,0.04);
+      transition:background .3s ease,border-color .3s ease,transform .35s cubic-bezier(.22,.61,.36,1);
+    }
+    .bento-card:hover{background:var(--card-hover);border-color:var(--line-strong);}
+
+    /* Portfolio cards */
+    .case-card{cursor:pointer;overflow:hidden;display:flex;flex-direction:column;}
+    .case-card:hover{transform:translateY(-4px);}
+    .case-media{transition:transform .55s cubic-bezier(.22,.61,.36,1);}
+    .case-card:hover .case-media{transform:scale(1.028);}
     .poster-tile{cursor:pointer;display:flex;flex-direction:column;gap:10px;}
     .poster-tile .poster-img{transition:transform .45s cubic-bezier(.22,.61,.36,1);}
-    .poster-tile:hover .poster-img{transform:scale(1.04);}
-    .poster-tile:hover .poster-frame{border-color:rgba(239,81,48,0.55) !important;}
+    .poster-tile:hover .poster-img{transform:scale(1.03);}
 
-    /* Logic 2x2 architectural grid */
-    .logic-flow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 24px;border:1px solid var(--line-dark);border-radius:12px;background:rgba(7,37,28,0.55);margin-bottom:28px;flex-wrap:wrap;}
-    .logic-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line-dark);border-bottom:1px solid var(--line-dark);}
-    .logic-cell{padding:44px 36px;display:flex;flex-direction:column;justify-content:space-between;gap:22px;border-right:1px solid var(--line-dark);border-bottom:1px solid var(--line-dark);transition:background .35s ease;}
-    .logic-cell:hover{background:rgba(239,81,48,0.055);}
-    .logic-cell:nth-child(2n){border-right:none;}
-    .logic-cell:nth-child(n+3){border-bottom:none;}
-
-    /* Pricing Swiss cream sheet */
-    .pricing-sheet{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line-light);border-bottom:1px solid var(--line-light);}
-    .price-col{padding:38px 30px;display:flex;flex-direction:column;justify-content:space-between;gap:32px;border-right:1px solid var(--line-light);transition:background .3s ease,transform .3s ease;}
-    .price-col:hover{background:rgba(20,25,22,0.03);}
-    .price-col:last-child{border-right:none;}
-
-    /* Process 3-column schematic grid */
-    .proc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line-dark);border-bottom:1px solid var(--line-dark);}
-    .proc-cell{padding:40px 30px;display:flex;flex-direction:column;justify-content:space-between;gap:24px;border-right:1px solid var(--line-dark);transition:background .3s ease;}
-    .proc-cell:hover{background:rgba(239,81,48,0.05);}
-    .proc-cell:last-child{border-right:none;}
-
-    /* Pass card tactile animations */
-    .pass-wrap{position:relative;display:flex;flex-direction:column;align-items:center;animation:passSway 6.5s ease-in-out infinite;will-change:transform;}
-    .pass-wrap:hover{animation-play-state:paused;}
-    .pass-card{transition:transform .4s cubic-bezier(.22,.61,.36,1),box-shadow .4s ease,border-color .35s ease;}
-    .pass-wrap:hover .pass-card{transform:translateY(-6px) rotate(1.5deg);border-color:rgba(239,81,48,0.5) !important;box-shadow:0 40px 84px rgba(0,0,0,0.72) !important;}
-    .pass-sheen{position:absolute;inset:-20% -60%;background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,0.12) 50%,transparent 62%);transform:translateX(-45%);transition:transform .85s cubic-bezier(.22,.61,.36,1);pointer-events:none;}
-    .pass-wrap:hover .pass-sheen{transform:translateX(45%);}
-
-    /* Contact + Footer */
-    .contact-grid{display:grid;grid-template-columns:1.15fr 0.85fr;gap:56px;align-items:center;}
-    .footer-cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px;padding-bottom:48px;border-bottom:1px solid var(--line-dark);}
-
-    @media (prefers-reduced-motion:reduce){
-      .hero-enter,.hero-enter-d1,.hero-enter-d2,.hero-enter-d3,.hero-card-a,.hero-card-b,.hero-card-c,.pass-wrap,.live-dot{animation:none !important;}
-      .reveal{opacity:1 !important;transform:none !important;transition:none !important;}
+    /* Light Pricing Cards */
+    .light-card{
+      background:var(--light-card);border:1px solid var(--line-light);border-radius:24px;
+      padding:36px 32px;display:flex;flex-direction:column;justify-content:space-between;gap:28px;
+      box-shadow:0 8px 30px rgba(0,0,0,0.03);
+      transition:transform .35s cubic-bezier(.22,.61,.36,1),box-shadow .35s ease;
     }
+    .light-card:hover{transform:translateY(-4px);box-shadow:0 16px 44px rgba(0,0,0,0.07);}
+    .light-card-featured{
+      background:#1d1d1f;color:#f5f5f7;border:1px solid #1d1d1f;
+      box-shadow:0 20px 50px rgba(0,0,0,0.14);
+    }
+    .light-card-featured:hover{box-shadow:0 26px 60px rgba(0,0,0,0.2);}
 
-    @media (max-width:960px){
-      .hero-grid{grid-template-columns:1fr !important;min-height:auto !important;padding:102px 0 56px !important;gap:40px !important;}
-      .hero-stack{height:400px !important;max-width:440px !important;margin:0 auto !important;}
-      .sec-head{grid-template-columns:1fr !important;gap:16px !important;margin-bottom:40px !important;}
-      .svc-row{grid-template-columns:1fr !important;}
-      .svc-col{padding:26px 0 !important;border-right:none !important;border-bottom:1px solid var(--line-dark);}
-      .svc-col:last-child{border-bottom:none !important;}
-      .pricing-sheet{grid-template-columns:1fr !important;border-top:none !important;border-bottom:none !important;gap:16px !important;}
-      .price-col{border:1px solid var(--line-light) !important;border-radius:12px !important;padding:28px 22px !important;}
-      .contact-grid{grid-template-columns:1fr !important;gap:48px !important;}
+    .footer-cols{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:32px;padding-bottom:40px;border-bottom:1px solid var(--line);}
+
+    @media (max-width:920px){
+      .bento-3{grid-template-columns:1fr !important;max-width:540px;margin-left:auto;margin-right:auto;}
       .footer-cols{grid-template-columns:1fr !important;gap:28px !important;}
     }
 
-    @media (max-width:860px){
+    @media (max-width:820px){
       .nav-links,.desk-tg-btn{display:none !important;}
       .mob-menu-btn{display:inline-flex !important;}
     }
 
     @media (max-width:720px){
-      .carousel-wrap{transform:scale(0.54) !important;height:310px !important;margin-top:12px !important;}
-      .portfolio-grid{grid-template-columns:1fr !important;gap:28px !important;}
-      .poster-strip{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:14px !important;}
-      .logic-grid{grid-template-columns:1fr !important;}
-      .logic-cell{padding:28px 0 !important;border-right:none !important;border-bottom:1px solid var(--line-dark) !important;}
-      .logic-cell:last-child{border-bottom:none !important;}
-      .proc-grid{grid-template-columns:1fr !important;}
-      .proc-cell{padding:28px 0 !important;border-right:none !important;border-bottom:1px solid var(--line-dark) !important;}
-      .proc-cell:last-child{border-bottom:none !important;}
-      .hero-cta-row{flex-direction:column !important;align-items:stretch !important;}
-      .hero-cta-row button{width:100% !important;justify-content:center !important;}
+      .hero-stage{grid-template-columns:1fr !important;max-width:340px !important;gap:14px !important;margin-top:40px !important;}
+      .stage-side{display:none !important;}
+      .carousel-wrap{transform:scale(0.56) !important;height:310px !important;margin-top:10px !important;}
+      .bento-2{grid-template-columns:1fr !important;}
+      .bento-4{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:12px !important;}
+      .hero-btns{flex-direction:column !important;width:100% !important;max-width:320px;margin-left:auto;margin-right:auto;}
+      .hero-btns button{width:100% !important;}
+    }
+
+    @media (prefers-reduced-motion:reduce){
+      .enter-1,.enter-2,.enter-3,.enter-4{animation:none !important;}
+      .reveal{opacity:1 !important;transform:none !important;transition:none !important;}
     }
   </style>
 </helmet>
-<div style="background:#031812;min-height:100vh;width:100%;overflow-x:hidden;">
+<div style="background:#000000;min-height:100vh;width:100%;overflow-x:hidden;">
 
-  <!-- SCROLL PROGRESS HAIRLINE -->
-  <div class="scroll-bar" style="{{ scrollBarStyle }}"></div>
-
-  <!-- STICKY HEADER (No duplicate menu button on desktop) -->
+  <!-- APPLE GLASS TOPBAR (Clean, no username, no arrows) -->
   <header class="topbar" data-screen-label="Header">
     <div class="topbar-in">
-      <button onClick="{{ navHome }}" style="background:none;border:none;cursor:pointer;color:#fff;font-family:'Inter',sans-serif;font-weight:800;font-size:18px;letter-spacing:0.24em;padding:0;white-space:nowrap;">PE<span style="color:#EF5130;">/</span>ACH</button>
+      <button onClick="{{ navHome }}" style="background:none;border:none;cursor:pointer;color:#f5f5f7;font-family:var(--sf);font-weight:600;font-size:16px;letter-spacing:0.14em;padding:0;white-space:nowrap;">PE/ACH</button>
 
       <nav class="nav-links">
-        <button onClick="{{ navPortfolio }}" style="background:none;border:none;cursor:pointer;color:rgba(255,255,255,0.74);font-size:13px;font-weight:500;padding:0;transition:color .2s ease;" style-hover="color:#fff">Работы</button>
-        <button onClick="{{ navLogic }}" style="background:none;border:none;cursor:pointer;color:rgba(255,255,255,0.74);font-size:13px;font-weight:500;padding:0;transition:color .2s ease;" style-hover="color:#fff">Зачем дизайн</button>
-        <button onClick="{{ navPricing }}" style="background:none;border:none;cursor:pointer;color:rgba(255,255,255,0.74);font-size:13px;font-weight:500;padding:0;transition:color .2s ease;" style-hover="color:#fff">Форматы и цены</button>
-        <button onClick="{{ navProcess }}" style="background:none;border:none;cursor:pointer;color:rgba(255,255,255,0.74);font-size:13px;font-weight:500;padding:0;transition:color .2s ease;" style-hover="color:#fff">Процесс</button>
+        <button onClick="{{ navPortfolio }}" style="background:none;border:none;cursor:pointer;color:var(--txt-soft);font-family:var(--sf);font-size:13px;font-weight:400;padding:0;transition:color .2s ease;" style-hover="color:#ffffff">Работы</button>
+        <button onClick="{{ navLogic }}" style="background:none;border:none;cursor:pointer;color:var(--txt-soft);font-family:var(--sf);font-size:13px;font-weight:400;padding:0;transition:color .2s ease;" style-hover="color:#ffffff">Подход</button>
+        <button onClick="{{ navPricing }}" style="background:none;border:none;cursor:pointer;color:var(--txt-soft);font-family:var(--sf);font-size:13px;font-weight:400;padding:0;transition:color .2s ease;" style-hover="color:#ffffff">Форматы</button>
+        <button onClick="{{ navProcess }}" style="background:none;border:none;cursor:pointer;color:var(--txt-soft);font-family:var(--sf);font-size:13px;font-weight:400;padding:0;transition:color .2s ease;" style-hover="color:#ffffff">Процесс</button>
       </nav>
 
-      <button class="desk-tg-btn" onClick="{{ contact }}" style="display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.18);border-radius:8px;cursor:pointer;color:#fff;font-family:'Fragment Mono',monospace;font-size:12px;letter-spacing:0.04em;padding:9px 14px;transition:border-color .2s ease,background .2s ease;" style-hover="border-color:#EF5130;background:rgba(239,81,48,0.12)">
-        <span class="live-dot" style="width:6px;height:6px;border-radius:99px;background:#EF5130;display:inline-block;"></span>@d4nelss ↗
-      </button>
+      <button class="desk-tg-btn" onClick="{{ contact }}" style="background:#f5f5f7;color:#000;border:none;border-radius:980px;cursor:pointer;font-family:var(--sf);font-size:13px;font-weight:500;padding:7px 16px;transition:background .2s ease;" style-hover="background:#ffffff">Telegram</button>
 
-      <button class="mob-menu-btn" onClick="{{ toggleMenu }}" style="align-items:center;gap:9px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.22);border-radius:8px;cursor:pointer;color:#fff;font-family:'Fragment Mono',monospace;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;padding:8px 13px;">
-        <span style="display:flex;flex-direction:column;gap:4px;"><span style="width:14px;height:1.5px;background:currentColor;display:block;"></span><span style="width:14px;height:1.5px;background:currentColor;display:block;"></span></span>Меню
-      </button>
+      <button class="mob-menu-btn" onClick="{{ toggleMenu }}" style="align-items:center;gap:8px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.14);border-radius:980px;cursor:pointer;color:#f5f5f7;font-family:var(--sf);font-size:13px;font-weight:500;padding:6px 14px;">Меню</button>
     </div>
   </header>
 
-  <!-- MOBILE MENU OVERLAY -->
+  <!-- MOBILE MENU -->
   <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
-    <div style="position:fixed;inset:0;z-index:90;background:rgba(3,24,18,0.98);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:32px;gap:14px;">
-      <button onClick="{{ closeMenu }}" style="position:absolute;top:16px;right:20px;background:none;border:none;cursor:pointer;color:#fff;font-size:34px;line-height:1;padding:4px;">×</button>
-      <span class="mono" style="font-size:11px;letter-spacing:0.16em;color:#EF5130;text-transform:uppercase;margin-bottom:8px;">НАВИГАЦИЯ</span>
-      <button onClick="{{ navHome }}" style="background:none;border:none;cursor:pointer;color:#fff;font-size:34px;font-weight:700;letter-spacing:-0.03em;padding:4px 0;">Главная</button>
-      <button onClick="{{ navPortfolio }}" style="background:none;border:none;cursor:pointer;color:#fff;font-size:34px;font-weight:700;letter-spacing:-0.03em;padding:4px 0;">Витрина работ</button>
-      <button onClick="{{ navPricing }}" style="background:none;border:none;cursor:pointer;color:#fff;font-size:34px;font-weight:700;letter-spacing:-0.03em;padding:4px 0;">Форматы и цены</button>
-      <button onClick="{{ navProcess }}" style="background:none;border:none;cursor:pointer;color:#fff;font-size:34px;font-weight:700;letter-spacing:-0.03em;padding:4px 0;">Процесс</button>
-      <button onClick="{{ contact }}" style="margin-top:24px;width:100%;background:#EF5130;border:none;cursor:pointer;color:#0d0d0d;font-weight:700;font-size:15px;padding:16px 24px;border-radius:10px;">Написать в Telegram (@d4nelss) ↗</button>
+    <div style="position:fixed;inset:0;z-index:90;background:rgba(0,0,0,0.96);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:36px;gap:18px;">
+      <button onClick="{{ closeMenu }}" aria-label="Закрыть" style="position:absolute;top:14px;right:20px;background:rgba(255,255,255,0.08);border:none;width:36px;height:36px;border-radius:99px;cursor:pointer;color:#f5f5f7;font-size:22px;line-height:1;">×</button>
+      <button onClick="{{ navHome }}" style="background:none;border:none;cursor:pointer;color:#f5f5f7;font-family:var(--sf);font-size:28px;font-weight:600;letter-spacing:-0.02em;padding:4px 0;">Главная</button>
+      <button onClick="{{ navPortfolio }}" style="background:none;border:none;cursor:pointer;color:#f5f5f7;font-family:var(--sf);font-size:28px;font-weight:600;letter-spacing:-0.02em;padding:4px 0;">Работы</button>
+      <button onClick="{{ navLogic }}" style="background:none;border:none;cursor:pointer;color:#f5f5f7;font-family:var(--sf);font-size:28px;font-weight:600;letter-spacing:-0.02em;padding:4px 0;">Подход</button>
+      <button onClick="{{ navPricing }}" style="background:none;border:none;cursor:pointer;color:#f5f5f7;font-family:var(--sf);font-size:28px;font-weight:600;letter-spacing:-0.02em;padding:4px 0;">Форматы и цены</button>
+      <button onClick="{{ navProcess }}" style="background:none;border:none;cursor:pointer;color:#f5f5f7;font-family:var(--sf);font-size:28px;font-weight:600;letter-spacing:-0.02em;padding:4px 0;">Процесс</button>
+      <button onClick="{{ contact }}" class="btn-primary" style="margin-top:20px;width:100%;">Написать в Telegram</button>
     </div>
   </sc-if>
 
-  <!-- DARK ZONE 1: HERO + CAROUSEL + PORTFOLIO -->
-  <div class="dark-zone">
-
-    <!-- HERO: Editorial Asymmetric Studio Entrance -->
-    <section id="top" data-screen-label="Hero" style="background:radial-gradient(52% 48% at 76% 42%,rgba(16,120,88,0.22) 0%,transparent 72%),radial-gradient(38% 36% at 18% 22%,rgba(239,81,48,0.08) 0%,transparent 70%);">
-      <div class="wrap">
-        <div class="hero-grid">
-          <div>
-            <div class="mono hero-enter" style="display:inline-flex;align-items:center;gap:10px;font-size:11px;letter-spacing:0.16em;color:rgba(255,255,255,0.68);text-transform:uppercase;margin-bottom:24px;">
-              <span style="width:20px;height:1px;background:#EF5130;display:inline-block;"></span>СТУДИЯ РЕКЛАМНОГО И ЦИФРОВОГО ДИЗАЙНА
-            </div>
-            <h1 class="hero-enter-d1" style="margin:0 0 24px;font-size:clamp(40px,5.3vw,72px);font-weight:700;letter-spacing:-0.038em;line-height:1.02;color:#fff;">
-              Дизайн рекламы и сайтов, который <span class="serif-it" style="color:#EF5130;font-size:1.12em;letter-spacing:-0.01em;">невозможно</span> пролистать.
-            </h1>
-            <p class="hero-enter-d2" style="margin:0 0 36px;max-width:520px;font-size:clamp(16px,1.25vw,18px);line-height:1.6;color:rgba(255,255,255,0.70);font-weight:400;">
-              Делаем статичные креативы, продающие сайты и визуальную упаковку для брендов, экспертов и трафик-команд. Без воды, за 2–5 дней.
-            </p>
-            <div class="hero-cta-row hero-enter-d3" style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
-              <button onClick="{{ contact }}" style="display:inline-flex;align-items:center;gap:10px;background:#EF5130;border:1px solid #EF5130;border-radius:10px;cursor:pointer;color:#0d0d0d;font-weight:700;font-size:15px;padding:15px 26px;transition:transform .2s ease,background .2s ease;" style-hover="transform:translateY(-2px);background:#ff6242">Обсудить проект в Telegram ↗</button>
-              <button onClick="{{ navPortfolio }}" style="display:inline-flex;align-items:center;gap:8px;background:transparent;border:1px solid rgba(255,255,255,0.22);border-radius:10px;cursor:pointer;color:#fff;font-weight:600;font-size:15px;padding:15px 24px;transition:border-color .2s ease,background .2s ease;" style-hover="border-color:rgba(255,255,255,0.55);background:rgba(255,255,255,0.05)">Смотреть работы ↓</button>
-            </div>
-            <div class="mono hero-enter-d3" style="margin-top:42px;padding-top:22px;border-top:1px solid var(--line-dark);display:flex;flex-wrap:wrap;gap:24px;font-size:11px;letter-spacing:0.08em;color:rgba(255,255,255,0.50);text-transform:uppercase;">
-              <span>Срок: 2–5 дней</span>
-              <span>Предоплата: 50%</span>
-              <span>Формат: Креативы + Web</span>
-            </div>
-          </div>
-
-          <!-- LIVE PROOF OF CRAFT ABOVE THE FOLD -->
-          <div class="hero-stack hero-enter-d2">
-            <div class="hero-card-sm hero-card-b" onClick="{{ openHeroPoster2 }}" style="width:54%;aspect-ratio:3/4;right:0;top:12px;transform:rotate(4deg);background:#07251c url('assets/portfolio/ad-roastery.jpg') center/cover no-repeat;z-index:1;"></div>
-            <div class="hero-card-sm hero-card-c" onClick="{{ openHeroPoster3 }}" style="width:54%;aspect-ratio:3/4;left:0;bottom:10px;transform:rotate(-5deg);background:#07251c url('assets/portfolio/ad-blackoak.jpg') center/cover no-repeat;z-index:2;"></div>
-            <div class="hero-card-sm hero-card-a" onClick="{{ openHeroPoster1 }}" style="width:60%;aspect-ratio:3/4;left:50%;top:50%;transform:translate(-50%,-50%);background:#07251c url('assets/portfolio/ad-nordform.jpg') center/cover no-repeat;z-index:3;border-color:rgba(255,255,255,0.22);"></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SEC 01: INTERACTIVE AD CAROUSEL + 3 DIRECTIONS -->
-    <section id="creative" data-screen-label="Креативы" style="padding:96px 0 104px;border-top:1px solid var(--line-dark);">
-      <div class="wrap">
-        <div class="sec-head">
-          <div>
-            <div class="mono" style="font-size:11px;letter-spacing:0.16em;color:#EF5130;text-transform:uppercase;margin-bottom:14px;">01 / РЕКЛАМНЫЙ ДИЗАЙН</div>
-            <h2 style="margin:0;font-size:clamp(32px,4vw,52px);font-weight:700;letter-spacing:-0.032em;line-height:1.06;color:#fff;">Креатив, который тормозит скролл</h2>
-          </div>
-          <p style="margin:0;font-size:16px;line-height:1.6;color:rgba(255,255,255,0.68);">Большинство объявлений сливается с лентой за полсекунды. Мы собираем визуал и заголовки на стыке психологии внимания и сильной типографики.</p>
-        </div>
-
-        <div class="carousel-wrap" onMouseEnter="{{ onEnter }}" onMouseLeave="{{ onLeave }}" style="position:relative;width:100%;height:530px;margin:24px auto 0;transform-origin:center center;display:flex;align-items:center;justify-content:center;overflow:visible;">
-          <sc-for list="{{ cards }}" as="card" hint-placeholder-count="5">
-            <div onClick="{{ card.onClick }}" style="{{ card.style }}"></div>
-          </sc-for>
-        </div>
-
-        <!-- SYNCED ACTIVE CARD CAPTION + INTERACTIVE CONTROLS -->
-        <div style="margin-top:28px;display:flex;flex-direction:column;align-items:center;gap:14px;">
-          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center;">
-            <span class="mono" style="font-size:11px;letter-spacing:0.12em;color:#EF5130;text-transform:uppercase;">{{ activePosterNiche }}</span>
-            <span style="color:rgba(255,255,255,0.25);">·</span>
-            <span style="font-size:15px;font-weight:600;color:#fff;">{{ activePosterTitle }}</span>
-            <span style="color:rgba(255,255,255,0.25);">·</span>
-            <span style="font-size:14px;color:rgba(255,255,255,0.62);">{{ activePosterHook }}</span>
-          </div>
-          <div style="display:flex;gap:14px;align-items:center;justify-content:center;">
-            <button onClick="{{ prevCard }}" aria-label="Предыдущий макет" style="width:34px;height:34px;border-radius:8px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.16);color:#fff;cursor:pointer;font-family:'Fragment Mono',monospace;font-size:14px;transition:all .2s ease;" style-hover="border-color:#EF5130;color:#EF5130">←</button>
-            <div style="display:flex;gap:8px;align-items:center;justify-content:center;">
-              <sc-for list="{{ dots }}" as="dot" hint-placeholder-count="5">
-                <button onClick="{{ dot.onClick }}" style="{{ dot.style }}"></button>
-              </sc-for>
-            </div>
-            <button onClick="{{ nextCard }}" aria-label="Следующий макет" style="width:34px;height:34px;border-radius:8px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.16);color:#fff;cursor:pointer;font-family:'Fragment Mono',monospace;font-size:14px;transition:all .2s ease;" style-hover="border-color:#EF5130;color:#EF5130">→</button>
-          </div>
-        </div>
-
-        <!-- ARCHITECTURAL HAIRLINE SERVICES ROW WITH SCHEMATICS -->
-        <div class="svc-row reveal">
-          <div class="svc-col">
-            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
-              <span class="mono" style="font-size:11px;letter-spacing:0.14em;color:#EF5130;">01 / ADS</span>
-              <svg width="46" height="36" viewBox="0 0 46 36" fill="none" aria-hidden="true">
-                <rect x="4" y="4" width="16" height="28" rx="3" stroke="rgba(255,255,255,0.28)" stroke-width="1.2"/>
-                <rect x="24" y="4" width="18" height="28" rx="3" fill="rgba(239,81,48,0.14)" stroke="#EF5130" stroke-width="1.4"/>
-                <line x1="28" y1="24" x2="38" y2="24" stroke="#EF5130" stroke-width="1.6" stroke-linecap="round"/>
-              </svg>
-            </div>
-            <h3 style="margin:0;font-size:24px;font-weight:700;letter-spacing:-0.025em;color:#fff;line-height:1.15;">Рекламные креативы</h3>
-            <p style="margin:0;font-size:15px;line-height:1.5;color:rgba(255,255,255,0.68);">Stories, Reels, Telegram и таргет с точными хуками.</p>
-          </div>
-          <div class="svc-col">
-            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
-              <span class="mono" style="font-size:11px;letter-spacing:0.14em;color:#EF5130;">02 / WEB &amp; UI</span>
-              <svg width="46" height="36" viewBox="0 0 46 36" fill="none" aria-hidden="true">
-                <rect x="3" y="5" width="40" height="26" rx="4" stroke="rgba(255,255,255,0.35)" stroke-width="1.3"/>
-                <line x1="3" y1="12" x2="43" y2="12" stroke="rgba(255,255,255,0.2)" stroke-width="1.1"/>
-                <rect x="8" y="16" width="16" height="10" rx="2" fill="rgba(239,81,48,0.18)" stroke="#EF5130" stroke-width="1.2"/>
-                <rect x="28" y="16" width="10" height="4" rx="1.5" fill="#EF5130"/>
-                <line x1="28" y1="24" x2="38" y2="24" stroke="rgba(255,255,255,0.35)" stroke-width="1.2" stroke-linecap="round"/>
-              </svg>
-            </div>
-            <h3 style="margin:0;font-size:24px;font-weight:700;letter-spacing:-0.025em;color:#fff;line-height:1.15;">Продающие сайты</h3>
-            <p style="margin:0;font-size:15px;line-height:1.5;color:rgba(255,255,255,0.68);">Лендинги под трафик и сложные веб-интерфейсы.</p>
-          </div>
-          <div class="svc-col">
-            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
-              <span class="mono" style="font-size:11px;letter-spacing:0.14em;color:#EF5130;">03 / BRAND</span>
-              <svg width="46" height="36" viewBox="0 0 46 36" fill="none" aria-hidden="true">
-                <circle cx="15" cy="18" r="9" stroke="rgba(255,255,255,0.38)" stroke-width="1.3"/>
-                <path d="M15 11 L20 18 L15 25 L10 18 Z" stroke="#EF5130" stroke-width="1.3" fill="rgba(239,81,48,0.16)"/>
-                <rect x="30" y="10" width="10" height="6" rx="1.5" fill="rgba(255,255,255,0.22)"/>
-                <rect x="30" y="20" width="10" height="6" rx="1.5" fill="#EF5130"/>
-              </svg>
-            </div>
-            <h3 style="margin:0;font-size:24px;font-weight:700;letter-spacing:-0.025em;color:#fff;line-height:1.15;">Упаковка бренда</h3>
-            <p style="margin:0;font-size:15px;line-height:1.5;color:rgba(255,255,255,0.68);">Логотип, стиль и носители — бренд выглядит дороже.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SEC 02: CLEAN EDITORIAL PORTFOLIO GALLERY (Zero pills over screenshots!) -->
-    <section id="portfolio" data-screen-label="Портфолио" style="padding:96px 0 112px;border-top:1px solid var(--line-dark);">
-      <div class="wrap">
-        <div class="sec-head-flex">
-          <div>
-            <div class="mono" style="font-size:11px;letter-spacing:0.16em;color:#EF5130;text-transform:uppercase;margin-bottom:14px;">02 / ВИТРИНА РАБОТ</div>
-            <h2 style="margin:0;font-size:clamp(32px,4vw,52px);font-weight:700;letter-spacing:-0.032em;line-height:1.06;color:#fff;">Избранные проекты</h2>
-          </div>
-
-          <div style="display:flex;flex-wrap:wrap;gap:8px;">
-            <sc-for list="{{ filterTabs }}" as="tab" hint-placeholder-count="4">
-              <button onClick="{{ tab.onClick }}" style="{{ tab.style }}">{{ tab.label }}</button>
-            </sc-for>
-          </div>
-        </div>
-
-        <!-- 2-COLUMN CLEAN GALLERY -->
-        <div class="portfolio-grid reveal">
-          <sc-for list="{{ filteredCases }}" as="item" hint-placeholder-count="4">
-            <div class="case-card" onClick="{{ item.onClick }}">
-              <div style="position:relative;aspect-ratio:16/10;width:100%;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,0.12);background:#07251c;">
-                <div class="case-media" style="{{ item.imgStyle }}"></div>
-              </div>
-              <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding-bottom:18px;border-bottom:1px solid var(--line-dark);">
-                <div style="flex:1;min-width:0;">
-                  <div class="mono" style="font-size:11px;letter-spacing:0.12em;color:#EF5130;text-transform:uppercase;margin-bottom:6px;">{{ item.tag }}</div>
-                  <h3 style="margin:0 0 8px;font-size:22px;font-weight:700;letter-spacing:-0.02em;color:#fff;line-height:1.2;">{{ item.title }}</h3>
-                  <p style="margin:0;font-size:14px;line-height:1.55;color:rgba(255,255,255,0.66);">{{ item.desc }}</p>
-                </div>
-                <span class="mono case-arrow" style="flex:none;margin-top:2px;width:36px;height:36px;border-radius:8px;border:1px solid rgba(255,255,255,0.18);display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:14px;">↗</span>
-              </div>
-            </div>
-          </sc-for>
-        </div>
-
-        <!-- 4 CLEAN POSTERS STRIP -->
-        <div class="reveal" style="margin-top:64px;">
-          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:10px;">
-            <span class="mono" style="font-size:11px;letter-spacing:0.14em;color:rgba(255,255,255,0.54);text-transform:uppercase;">Рекламные макеты · Stories / Reels / Таргет</span>
-          </div>
-          <div class="poster-strip">
-            <sc-for list="{{ posters }}" as="p" hint-placeholder-count="4">
-              <div class="poster-tile" onClick="{{ p.onClick }}">
-                <div class="poster-frame" style="border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,0.10);background:#07251c;transition:border-color .25s ease;">
-                  <div class="poster-img" style="{{ p.imgStyle }}"></div>
-                </div>
-                <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;">
-                  <span style="font-size:14px;font-weight:600;color:#fff;">{{ p.title }}</span>
-                  <span class="mono" style="font-size:10px;letter-spacing:0.1em;color:rgba(255,255,255,0.48);text-transform:uppercase;">{{ p.niche }}</span>
-                </div>
-              </div>
-            </sc-for>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SEC 03: WHY AD DESIGN WORKS (VISUAL & SCANNABLE) -->
-    <section id="logic" data-screen-label="Логика" style="padding:96px 0 108px;border-top:1px solid var(--line-dark);background:radial-gradient(50% 42% at 84% 28%,rgba(239,81,48,0.09) 0%,transparent 70%);">
-      <div class="wrap">
-        <div class="sec-head" style="margin-bottom:36px;">
-          <div>
-            <div class="mono" style="font-size:11px;letter-spacing:0.16em;color:#EF5130;text-transform:uppercase;margin-bottom:14px;">03 / ЗАЧЕМ ЭТО НУЖНО</div>
-            <h2 style="margin:0;font-size:clamp(34px,4.2vw,54px);font-weight:700;letter-spacing:-0.032em;line-height:1.05;color:#fff;">
-              Как дизайн превращает взгляд <span class="serif-it" style="color:#EF5130;font-size:1.1em;">в&nbsp;заявку</span>
-            </h2>
-          </div>
-          <p style="margin:0;font-size:17px;line-height:1.5;color:rgba(255,255,255,0.72);">Без лишних слов — вся механика в четырёх шагах, которую человек считывает за секунду.</p>
-        </div>
-
-        <!-- 1-SECOND VISUAL PIPELINE -->
-        <div class="logic-flow reveal">
-          <div style="display:flex;align-items:center;gap:10px;"><span class="mono" style="font-size:11px;color:#EF5130;">01</span><span style="font-size:15px;font-weight:600;color:#fff;">Стоп-скролл</span></div>
-          <span class="mono" style="color:rgba(255,255,255,0.28);">→</span>
-          <div style="display:flex;align-items:center;gap:10px;"><span class="mono" style="font-size:11px;color:#EF5130;">02</span><span style="font-size:15px;font-weight:600;color:#fff;">Удержание</span></div>
-          <span class="mono" style="color:rgba(255,255,255,0.28);">→</span>
-          <div style="display:flex;align-items:center;gap:10px;"><span class="mono" style="font-size:11px;color:#EF5130;">03</span><span style="font-size:15px;font-weight:600;color:#fff;">Доверие</span></div>
-          <span class="mono" style="color:rgba(255,255,255,0.28);">→</span>
-          <div style="display:flex;align-items:center;gap:10px;"><span class="mono" style="font-size:11px;color:#EF5130;">04</span><span style="font-size:15px;font-weight:700;color:#EF5130;">Дешёвая заявка</span></div>
-        </div>
-
-        <div class="logic-grid reveal">
-          <!-- CARD 1: SCROLL STOP SCHEMATIC -->
-          <div class="logic-cell">
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
-              <span style="font-size:clamp(38px,4.2vw,52px);font-weight:800;letter-spacing:-0.04em;line-height:1;color:#EF5130;">0,5 сек</span>
-              <svg width="112" height="54" viewBox="0 0 112 54" fill="none" aria-hidden="true">
-                <rect x="2" y="10" width="24" height="34" rx="4" stroke="rgba(255,255,255,0.2)" stroke-width="1.2" stroke-dasharray="3 2"/>
-                <rect x="34" y="6" width="32" height="42" rx="5" fill="rgba(239,81,48,0.14)" stroke="#EF5130" stroke-width="1.6"/>
-                <circle cx="50" cy="27" r="6" stroke="#EF5130" stroke-width="1.5"/>
-                <circle cx="50" cy="27" r="2" fill="#EF5130"/>
-                <rect x="74" y="10" width="24" height="34" rx="4" stroke="rgba(255,255,255,0.2)" stroke-width="1.2" stroke-dasharray="3 2"/>
-                <path d="M104 18 L108 27 L104 36" stroke="rgba(255,255,255,0.3)" stroke-width="1.2" stroke-linecap="round"/>
-              </svg>
-            </div>
-            <div>
-              <h3 style="margin:0 0 8px;font-size:clamp(24px,2.4vw,30px);font-weight:700;letter-spacing:-0.028em;color:#fff;line-height:1.12;">Останавливает палец</h3>
-              <p style="margin:0;font-size:16px;line-height:1.45;color:rgba(255,255,255,0.68);">Сначала цепляет картинка. Без неё ваш оффер просто пролистают.</p>
-            </div>
-          </div>
-
-          <!-- CARD 2: EYE-PATH SCHEMATIC -->
-          <div class="logic-cell">
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
-              <span style="font-size:clamp(38px,4.2vw,52px);font-weight:800;letter-spacing:-0.04em;line-height:1;color:#fff;">А <span style="color:#EF5130;">→</span> Б</span>
-              <svg width="116" height="54" viewBox="0 0 116 54" fill="none" aria-hidden="true">
-                <circle cx="14" cy="14" r="5" stroke="rgba(255,255,255,0.55)" stroke-width="1.4"/>
-                <path d="M21 14 H50 C56 14 58 27 64 27 H86" stroke="rgba(255,255,255,0.32)" stroke-width="1.3" stroke-dasharray="3 3"/>
-                <circle cx="56" cy="22" r="4" fill="rgba(255,255,255,0.25)"/>
-                <rect x="86" y="17" width="26" height="20" rx="5" fill="#EF5130"/>
-                <path d="M96 27 H102 M100 24 L103 27 L100 30" stroke="#031812" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M14 40 H72" stroke="rgba(255,255,255,0.14)" stroke-width="1.2" stroke-linecap="round"/>
-              </svg>
-            </div>
-            <div>
-              <h3 style="margin:0 0 8px;font-size:clamp(24px,2.4vw,30px);font-weight:700;letter-spacing:-0.028em;color:#fff;line-height:1.12;">Удерживает и ведёт</h3>
-              <p style="margin:0;font-size:16px;line-height:1.45;color:rgba(255,255,255,0.68);">Ритм и акценты сами доводят взгляд от заголовка к кнопке.</p>
-            </div>
-          </div>
-
-          <!-- CARD 3: VALUE / TRUST LIFT SCHEMATIC -->
-          <div class="logic-cell">
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
-              <span style="font-size:clamp(38px,4.2vw,52px);font-weight:800;letter-spacing:-0.04em;line-height:1;color:#fff;">Чек <span style="color:#EF5130;">↑</span></span>
-              <svg width="112" height="54" viewBox="0 0 112 54" fill="none" aria-hidden="true">
-                <line x1="6" y1="48" x2="106" y2="48" stroke="rgba(255,255,255,0.18)" stroke-width="1.2"/>
-                <rect x="16" y="32" width="20" height="16" rx="3" fill="rgba(255,255,255,0.12)"/>
-                <rect x="46" y="22" width="20" height="26" rx="3" fill="rgba(255,255,255,0.22)"/>
-                <rect x="76" y="8" width="22" height="40" rx="3" fill="#EF5130"/>
-                <path d="M18 26 L56 16 L88 4" stroke="rgba(255,255,255,0.55)" stroke-width="1.2" stroke-dasharray="2 2"/>
-              </svg>
-            </div>
-            <div>
-              <h3 style="margin:0 0 8px;font-size:clamp(24px,2.4vw,30px);font-weight:700;letter-spacing:-0.028em;color:#fff;line-height:1.12;">Снимает страх оплаты</h3>
-              <p style="margin:0;font-size:16px;line-height:1.45;color:rgba(255,255,255,0.68);">Дорогой визуал = дорогой продукт в голове клиента. Меньше торга.</p>
-            </div>
-          </div>
-
-          <!-- CARD 4: CPA EFFICIENCY SCHEMATIC -->
-          <div class="logic-cell">
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
-              <span style="font-size:clamp(38px,4.2vw,52px);font-weight:800;letter-spacing:-0.04em;line-height:1;color:#EF5130;">Лид ↓</span>
-              <svg width="112" height="54" viewBox="0 0 112 54" fill="none" aria-hidden="true">
-                <line x1="6" y1="48" x2="106" y2="48" stroke="rgba(255,255,255,0.18)" stroke-width="1.2"/>
-                <path d="M12 12 C34 12, 46 28, 66 34 C80 38, 90 40, 100 40" stroke="#EF5130" stroke-width="2" stroke-linecap="round"/>
-                <circle cx="12" cy="12" r="3.5" fill="rgba(255,255,255,0.45)"/>
-                <circle cx="100" cy="40" r="5" fill="#EF5130"/>
-                <circle cx="100" cy="40" r="9" stroke="rgba(239,81,48,0.35)" stroke-width="1.2"/>
-              </svg>
-            </div>
-            <div>
-              <h3 style="margin:0 0 8px;font-size:clamp(24px,2.4vw,30px);font-weight:700;letter-spacing:-0.028em;color:#fff;line-height:1.12;">Экономит на рекламе</h3>
-              <p style="margin:0;font-size:16px;line-height:1.45;color:rgba(255,255,255,0.68);">Тот же бюджет приносит больше кликов и заявок, а не сливается.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-  </div><!-- /dark-zone 1 -->
-
-  <!-- HIGH-CONTRAST WARM EDITORIAL CREAM BAND: SEC 04 PRICING -->
-  <section id="pricing" data-screen-label="Форматы и цены" style="background:var(--cream);color:var(--ink);padding:108px 0;">
-    <div class="wrap">
-      <div class="sec-head" style="margin-bottom:52px;">
-        <div>
-          <div class="mono" style="font-size:11px;letter-spacing:0.16em;color:#EF5130;text-transform:uppercase;margin-bottom:14px;">04 / ФОРМАТЫ И ЦЕНЫ</div>
-          <h2 style="margin:0;font-size:clamp(32px,4vw,52px);font-weight:700;letter-spacing:-0.032em;line-height:1.06;color:#141916;">Понятные пакеты без скрытых доплат</h2>
-        </div>
-        <p style="margin:0;font-size:16px;line-height:1.6;color:rgba(20,25,22,0.72);">Фиксированная стоимость и чёткие сроки. Выбираете формат, скидываете задачу в Telegram — стартуем в тот же день.</p>
+  <!-- HERO: Centered Apple Pro Keynote Stage -->
+  <section id="top" data-screen-label="Hero" style="padding:128px 0 96px;background:radial-gradient(60% 45% at 50% 18%,rgba(255,255,255,0.06) 0%,rgba(0,0,0,0) 75%);">
+    <div class="wrap" style="text-align:center;">
+      <p class="eyebrow enter-1">Студия рекламного и цифрового дизайна</p>
+      <h1 class="title-grad enter-2" style="margin:0 auto 22px;max-width:840px;font-size:clamp(38px,5.5vw,66px);font-weight:600;letter-spacing:-0.032em;line-height:1.05;">
+        Дизайн рекламы и сайтов,<br>который невозможно пролистать.
+      </h1>
+      <p class="enter-3" style="margin:0 auto 34px;max-width:580px;font-size:clamp(16px,1.3vw,19px);line-height:1.48;color:var(--txt-muted);font-weight:400;letter-spacing:-0.01em;">
+        Создаём рекламные креативы, продающие сайты и упаковку брендов. Запуск за 2–5 дней с фокусом на конверсию.
+      </p>
+      <div class="hero-btns enter-3" style="display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;">
+        <button class="btn-primary" onClick="{{ contact }}">Написать в Telegram</button>
+        <button class="btn-secondary" onClick="{{ navPortfolio }}">Смотреть работы</button>
       </div>
 
-      <div class="pricing-sheet reveal">
-        <!-- PACK 1 -->
-        <div class="price-col" style="background:transparent;">
-          <div>
-            <div style="display:flex;align-items:center;justify-content:space-between;min-height:32px;margin-bottom:18px;">
-              <span class="mono" style="font-size:11px;letter-spacing:0.12em;color:rgba(20,25,22,0.55);text-transform:uppercase;">01 · 2 ДНЯ</span>
-              <svg width="46" height="26" viewBox="0 0 46 26" fill="none" aria-hidden="true">
-                <rect x="2" y="4" width="10" height="18" rx="2" stroke="rgba(20,25,22,0.35)" stroke-width="1.2"/>
-                <rect x="15" y="4" width="10" height="18" rx="2" stroke="rgba(20,25,22,0.55)" stroke-width="1.2"/>
-                <rect x="28" y="4" width="12" height="18" rx="2" fill="#EF5130"/>
-              </svg>
-            </div>
-            <h3 style="margin:0 0 8px;font-size:26px;font-weight:700;letter-spacing:-0.025em;color:#141916;line-height:1.12;">Тест-пак креативов</h3>
-            <p style="margin:0 0 24px;min-height:42px;font-size:14px;line-height:1.5;color:rgba(20,25,22,0.68);">Быстрый тест свежего визуала для снижения цены клика.</p>
-            <div style="font-size:40px;font-weight:800;letter-spacing:-0.035em;color:#141916;line-height:1;margin-bottom:24px;">12 000 ₽</div>
-            <div style="border-top:1px solid var(--line-light);padding-top:18px;display:flex;flex-direction:column;gap:10px;font-size:14px;color:rgba(20,25,22,0.84);line-height:1.4;">
-              <div>— 5 рекламных креативов</div>
-              <div>— Разные хуки под вашу ЦА</div>
-              <div>— Stories / Reels / Telegram</div>
-              <div>— Правки до финала</div>
-            </div>
-          </div>
-          <button onClick="{{ orderPack1 }}" style="width:100%;background:transparent;border:1px solid #141916;border-radius:10px;cursor:pointer;color:#141916;font-weight:600;font-size:14px;padding:15px 20px;transition:all .2s ease;" style-hover="background:#141916;color:#F5EFE6">Выбрать тест-пак →</button>
-        </div>
-
-        <!-- PACK 2 (Quiet Luxury Emphasis) -->
-        <div class="price-col" style="background:var(--cream-elev);">
-          <div>
-            <div style="display:flex;align-items:center;justify-content:space-between;min-height:32px;margin-bottom:18px;">
-              <span class="mono" style="font-size:11px;letter-spacing:0.12em;color:#EF5130;font-weight:700;text-transform:uppercase;">02 · 3–4 ДНЯ · ОСНОВНОЙ</span>
-              <svg width="46" height="26" viewBox="0 0 46 26" fill="none" aria-hidden="true">
-                <rect x="2" y="3" width="9" height="9" rx="1.5" fill="rgba(20,25,22,0.22)"/>
-                <rect x="13" y="3" width="9" height="9" rx="1.5" fill="rgba(20,25,22,0.4)"/>
-                <rect x="24" y="3" width="9" height="9" rx="1.5" fill="#EF5130"/>
-                <rect x="35" y="3" width="9" height="9" rx="1.5" fill="rgba(20,25,22,0.22)"/>
-                <rect x="2" y="14" width="9" height="9" rx="1.5" fill="rgba(20,25,22,0.4)"/>
-                <rect x="13" y="14" width="9" height="9" rx="1.5" fill="#EF5130"/>
-                <rect x="24" y="14" width="9" height="9" rx="1.5" fill="rgba(20,25,22,0.22)"/>
-                <rect x="35" y="14" width="9" height="9" rx="1.5" fill="#EF5130"/>
-              </svg>
-            </div>
-            <h3 style="margin:0 0 8px;font-size:26px;font-weight:700;letter-spacing:-0.025em;color:#141916;line-height:1.12;">Пакет под трафик</h3>
-            <p style="margin:0 0 24px;min-height:42px;font-size:14px;line-height:1.5;color:rgba(20,25,22,0.74);">Сетка из 10 креативов под масштаб для экспертов и таргетологов.</p>
-            <div style="font-size:40px;font-weight:800;letter-spacing:-0.035em;color:#141916;line-height:1;margin-bottom:24px;">20 000 ₽</div>
-            <div style="border-top:1px solid rgba(20,25,22,0.16);padding-top:18px;display:flex;flex-direction:column;gap:10px;font-size:14px;color:#141916;line-height:1.4;">
-              <div>— 10 креативов под разные гипотезы</div>
-              <div>— Разбор текущей рекламы</div>
-              <div>— Единый дорогой стиль бренда</div>
-              <div>— Адаптация под площадки</div>
-            </div>
-          </div>
-          <button onClick="{{ orderPack2 }}" style="width:100%;background:#EF5130;border:1px solid #EF5130;border-radius:10px;cursor:pointer;color:#0d0d0d;font-weight:700;font-size:14px;padding:15px 20px;transition:transform .2s ease,background .2s ease;" style-hover="transform:translateY(-2px);background:#ff6242">Заказать пакет →</button>
-        </div>
-
-        <!-- PACK 3 -->
-        <div class="price-col" style="background:transparent;">
-          <div>
-            <div style="display:flex;align-items:center;justify-content:space-between;min-height:32px;margin-bottom:18px;">
-              <span class="mono" style="font-size:11px;letter-spacing:0.12em;color:rgba(20,25,22,0.55);text-transform:uppercase;">03 · 4–5 ДНЕЙ</span>
-              <svg width="46" height="26" viewBox="0 0 46 26" fill="none" aria-hidden="true">
-                <rect x="2" y="3" width="26" height="20" rx="3" stroke="#141916" stroke-width="1.3"/>
-                <line x1="2" y1="9" x2="28" y2="9" stroke="rgba(20,25,22,0.28)" stroke-width="1.1"/>
-                <rect x="6" y="13" width="12" height="5" rx="1.5" fill="#EF5130"/>
-                <rect x="32" y="4" width="12" height="18" rx="2.5" fill="rgba(239,81,48,0.16)" stroke="#EF5130" stroke-width="1.3"/>
-              </svg>
-            </div>
-            <h3 style="margin:0 0 8px;font-size:26px;font-weight:700;letter-spacing:-0.025em;color:#141916;line-height:1.12;">Сайт + Креативы</h3>
-            <p style="margin:0 0 24px;min-height:42px;font-size:14px;line-height:1.5;color:rgba(20,25,22,0.68);">Готовая связка под ключ: сайт + реклама для приёма заявок.</p>
-            <div style="font-size:40px;font-weight:800;letter-spacing:-0.035em;color:#141916;line-height:1;margin-bottom:24px;">35 000 ₽</div>
-            <div style="border-top:1px solid var(--line-light);padding-top:18px;display:flex;flex-direction:column;gap:10px;font-size:14px;color:rgba(20,25,22,0.84);line-height:1.4;">
-              <div>— Продающий одностраничник</div>
-              <div>— 5–10 креативов в одном стиле</div>
-              <div>— Сильный оффер и адаптив</div>
-              <div>— Заявки в Telegram + деплой</div>
-            </div>
-          </div>
-          <button onClick="{{ orderPack3 }}" style="width:100%;background:transparent;border:1px solid #141916;border-radius:10px;cursor:pointer;color:#141916;font-weight:600;font-size:14px;padding:15px 20px;transition:all .2s ease;" style-hover="background:#141916;color:#F5EFE6">Заказать связку →</button>
-        </div>
+      <!-- UPRIGHT ARCHITECTURAL 3-POSTER STAGE -->
+      <div class="hero-stage enter-4">
+        <div class="stage-card stage-side" onClick="{{ openHeroPoster2 }}" style="aspect-ratio:3/4;background:#121215 url('assets/portfolio/ad-roastery.jpg') center/cover no-repeat;opacity:0.9;"></div>
+        <div class="stage-card" onClick="{{ openHeroPoster1 }}" style="aspect-ratio:3/4;background:#121215 url('assets/portfolio/ad-nordform.jpg') center/cover no-repeat;"></div>
+        <div class="stage-card stage-side" onClick="{{ openHeroPoster3 }}" style="aspect-ratio:3/4;background:#121215 url('assets/portfolio/ad-blackoak.jpg') center/cover no-repeat;opacity:0.9;"></div>
       </div>
-
-      <p class="mono" style="margin:28px 0 0;font-size:11px;line-height:1.65;color:rgba(20,25,22,0.58);">Предоплата 50% до старта · Бесплатных тестовых макетов не делаем — весь уровень открыт в витрине выше · Для таргетологов и агентств действуют партнёрские условия.</p>
     </div>
   </section>
 
-  <!-- DARK ZONE 2: PROCESS + CONTACT + STUDIO FOOTER -->
-  <div class="dark-zone">
-
-    <!-- SEC 05: SCHEMATIC 3-STEP PROCESS -->
-    <section id="process" data-screen-label="Процесс" style="padding:104px 0 96px;">
-      <div class="wrap">
-        <div class="sec-head" style="margin-bottom:36px;">
-          <div>
-            <div class="mono" style="font-size:11px;letter-spacing:0.16em;color:#EF5130;text-transform:uppercase;margin-bottom:14px;">05 / ПРОЦЕСС</div>
-            <h2 style="margin:0;font-size:clamp(34px,4.2vw,54px);font-weight:700;letter-spacing:-0.032em;line-height:1.05;color:#fff;">Три шага до запуска</h2>
-          </div>
-          <p style="margin:0;font-size:17px;line-height:1.5;color:rgba(255,255,255,0.70);">Без созвонов на два часа. Всё решается в одном чате в Telegram.</p>
+  <!-- SEC 01: PORTFOLIO GALLERY -->
+  <section id="portfolio" data-screen-label="Работы" style="padding:96px 0 104px;background:var(--bg-alt);border-top:1px solid var(--line);">
+    <div class="wrap">
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:44px;">
+        <div>
+          <p class="eyebrow">Портфолио</p>
+          <h2 class="sec-title">Избранные проекты</h2>
         </div>
 
-        <div class="proc-grid reveal">
-          <div class="proc-cell">
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
-              <span style="font-size:clamp(34px,3.6vw,46px);font-weight:800;letter-spacing:-0.04em;line-height:1;color:#EF5130;">15 мин</span>
-              <svg width="64" height="40" viewBox="0 0 64 40" fill="none" aria-hidden="true">
-                <rect x="4" y="6" width="40" height="22" rx="6" stroke="rgba(255,255,255,0.35)" stroke-width="1.3"/>
-                <line x1="12" y1="14" x2="34" y2="14" stroke="rgba(255,255,255,0.45)" stroke-width="1.4" stroke-linecap="round"/>
-                <line x1="12" y1="20" x2="26" y2="20" stroke="rgba(255,255,255,0.25)" stroke-width="1.4" stroke-linecap="round"/>
-                <circle cx="52" cy="28" r="7" fill="#EF5130"/>
-                <path d="M49 28 L51.2 30.2 L55.5 26" stroke="#031812" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <div>
-              <div class="mono" style="font-size:11px;letter-spacing:0.12em;color:rgba(255,255,255,0.45);margin-bottom:8px;">ШАГ 01</div>
-              <h3 style="margin:0 0 8px;font-size:24px;font-weight:700;letter-spacing:-0.025em;color:#fff;">Короткий бриф</h3>
-              <p style="margin:0;font-size:15px;line-height:1.5;color:rgba(255,255,255,0.68);">Скидываете ссылку на продукт — фиксируем задачу, срок и предоплату 50%.</p>
-            </div>
-          </div>
-
-          <div class="proc-cell">
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
-              <span style="font-size:clamp(34px,3.6vw,46px);font-weight:800;letter-spacing:-0.04em;line-height:1;color:#fff;">2–4 дня</span>
-              <svg width="64" height="40" viewBox="0 0 64 40" fill="none" aria-hidden="true">
-                <rect x="6" y="14" width="28" height="20" rx="4" stroke="rgba(255,255,255,0.25)" stroke-width="1.2"/>
-                <rect x="16" y="9" width="28" height="20" rx="4" fill="#07251c" stroke="rgba(255,255,255,0.45)" stroke-width="1.3"/>
-                <rect x="26" y="4" width="30" height="22" rx="4" fill="rgba(239,81,48,0.16)" stroke="#EF5130" stroke-width="1.5"/>
-                <line x1="33" y1="12" x2="49" y2="12" stroke="#EF5130" stroke-width="1.5" stroke-linecap="round"/>
-                <line x1="33" y1="18" x2="43" y2="18" stroke="rgba(255,255,255,0.5)" stroke-width="1.3" stroke-linecap="round"/>
-              </svg>
-            </div>
-            <div>
-              <div class="mono" style="font-size:11px;letter-spacing:0.12em;color:rgba(255,255,255,0.45);margin-bottom:8px;">ШАГ 02</div>
-              <h3 style="margin:0 0 8px;font-size:24px;font-weight:700;letter-spacing:-0.025em;color:#fff;">Быстрая сборка</h3>
-              <p style="margin:0;font-size:15px;line-height:1.5;color:rgba(255,255,255,0.68);">Делаем сильные хуки, дизайн и сайт, согласовываем детали по ходу.</p>
-            </div>
-          </div>
-
-          <div class="proc-cell">
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
-              <span style="font-size:clamp(34px,3.6vw,46px);font-weight:800;letter-spacing:-0.04em;line-height:1;color:#EF5130;">Старт ↗</span>
-              <svg width="64" height="40" viewBox="0 0 64 40" fill="none" aria-hidden="true">
-                <rect x="6" y="8" width="26" height="24" rx="4" stroke="rgba(255,255,255,0.35)" stroke-width="1.3"/>
-                <path d="M14 20 H24 M20 16 L24 20 L20 24" stroke="rgba(255,255,255,0.5)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
-                <circle cx="48" cy="20" r="10" fill="rgba(239,81,48,0.16)" stroke="#EF5130" stroke-width="1.5"/>
-                <path d="M44 24 L52 16 M46 16 H52 V22" stroke="#EF5130" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <div>
-              <div class="mono" style="font-size:11px;letter-spacing:0.12em;color:rgba(255,255,255,0.45);margin-bottom:8px;">ШАГ 03</div>
-              <h3 style="margin:0 0 8px;font-size:24px;font-weight:700;letter-spacing:-0.025em;color:#fff;">Готово к трафику</h3>
-              <p style="margin:0;font-size:15px;line-height:1.5;color:rgba(255,255,255,0.68);">Отдаём файлы под рекламный кабинет и публикуем сайт — сразу в работу.</p>
-            </div>
-          </div>
+        <!-- Apple Segmented Filter Pills -->
+        <div style="display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;background:#141418;border:1px solid var(--line);border-radius:980px;">
+          <sc-for list="{{ filterTabs }}" as="tab" hint-placeholder-count="4">
+            <button onClick="{{ tab.onClick }}" style="{{ tab.style }}">{{ tab.label }}</button>
+          </sc-for>
         </div>
       </div>
-    </section>
 
-    <!-- SEC 05: CONTACT + SIGNATURE TACTILE PASS -->
-    <section id="contact" data-screen-label="Контакт" style="padding:88px 0 112px;border-top:1px solid var(--line-dark);background:radial-gradient(48% 55% at 78% 50%,rgba(239,81,48,0.11) 0%,transparent 70%);">
-      <div class="wrap">
-        <div class="contact-grid">
-          <div>
-            <div class="mono" style="font-size:11px;letter-spacing:0.16em;color:#EF5130;text-transform:uppercase;margin-bottom:18px;">06 / КОНТАКТ</div>
-            <h2 style="margin:0 0 20px;font-size:clamp(34px,4.5vw,58px);font-weight:700;letter-spacing:-0.035em;line-height:1.04;color:#fff;">
-              Сделаем визуал, который <span class="serif-it" style="color:#EF5130;font-size:1.1em;">продает</span> с первого взгляда.
-            </h2>
-            <p style="margin:0 0 32px;max-width:480px;font-size:16px;line-height:1.6;color:rgba(255,255,255,0.72);">Напиши в Telegram и коротко опиши задачу — отвечу лично, подскажу лучший формат и сориентирую по срокам.</p>
+      <!-- 2x2 BENTO PORTFOLIO -->
+      <div class="bento-2 reveal">
+        <sc-for list="{{ filteredCases }}" as="item" hint-placeholder-count="4">
+          <div class="bento-card case-card" onClick="{{ item.onClick }}">
+            <div style="position:relative;aspect-ratio:16/10;width:100%;overflow:hidden;background:#0c0c0f;border-bottom:1px solid var(--line);">
+              <div class="case-media" style="{{ item.imgStyle }}"></div>
+            </div>
+            <div style="padding:24px 28px 28px;">
+              <div style="font-size:12px;font-weight:500;color:var(--txt-muted);margin-bottom:6px;">{{ item.tag }}</div>
+              <h3 style="margin:0 0 8px;font-size:21px;font-weight:600;letter-spacing:-0.018em;color:var(--txt);line-height:1.2;">{{ item.title }}</h3>
+              <p style="margin:0;font-size:15px;line-height:1.5;color:var(--txt-muted);">{{ item.desc }}</p>
+            </div>
+          </div>
+        </sc-for>
+      </div>
 
-            <div style="display:flex;flex-direction:column;align-items:flex-start;gap:18px;">
-              <button onClick="{{ contact }}" style="display:inline-flex;align-items:center;gap:10px;background:#EF5130;border:1px solid #EF5130;border-radius:10px;cursor:pointer;color:#0d0d0d;font-weight:700;font-size:15px;padding:16px 32px;transition:transform .2s ease,background .2s ease;" style-hover="transform:translateY(-2px);background:#ff6242">Написать в Telegram (@d4nelss) ↗</button>
-              <div class="mono" style="display:flex;flex-wrap:wrap;gap:18px;font-size:12px;color:rgba(255,255,255,0.72);">
-                <a href="mailto:hello@peachdesign.art" style="color:rgba(255,255,255,0.78);text-decoration:none;border-bottom:1px solid rgba(255,255,255,0.24);padding-bottom:2px;">hello@peachdesign.art</a>
-                <span style="color:rgba(255,255,255,0.45);">Ответ обычно в течение часа</span>
+      <!-- 4 INDIVIDUAL POSTERS -->
+      <div class="reveal" style="margin-top:56px;">
+        <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:20px;">
+          <span style="font-size:14px;font-weight:500;color:var(--txt-muted);">Рекламные макеты для Stories, Reels и таргета</span>
+        </div>
+        <div class="bento-4">
+          <sc-for list="{{ posters }}" as="p" hint-placeholder-count="4">
+            <div class="poster-tile" onClick="{{ p.onClick }}">
+              <div style="border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#121215;">
+                <div class="poster-img" style="{{ p.imgStyle }}"></div>
+              </div>
+              <div style="padding:2px 4px;display:flex;align-items:baseline;justify-content:space-between;gap:8px;">
+                <span style="font-size:14px;font-weight:500;color:var(--txt);">{{ p.title }}</span>
+                <span style="font-size:12px;color:var(--txt-muted);">{{ p.niche }}</span>
               </div>
             </div>
-          </div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+  </section>
 
-          <!-- TACTILE SIGNATURE STUDIO PASS -->
-          <div style="display:flex;justify-content:center;">
-            <div class="pass-wrap" onClick="{{ contact }}" style="cursor:pointer;">
-              <div style="width:42px;height:96px;background:#EF5130;writing-mode:vertical-rl;text-orientation:mixed;display:flex;align-items:center;justify-content:center;color:#0d0d0d;font-family:'Fragment Mono',monospace;font-size:10px;font-weight:700;letter-spacing:0.28em;text-transform:uppercase;mask-image:linear-gradient(180deg,transparent 0%,#000 42%);-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 42%);">peach.lab</div>
-              <div style="width:24px;height:28px;background:linear-gradient(180deg,#3a3f3d 0%,#1a1d1c 100%);border:1px solid rgba(255,255,255,0.2);border-radius:5px;margin-top:-6px;margin-bottom:-10px;position:relative;z-index:5;"></div>
-              <div class="pass-card" style="position:relative;width:288px;border-radius:16px;background:linear-gradient(155deg,#0c382a 0%,#052017 100%);border:1px solid rgba(255,255,255,0.16);padding:26px 18px 18px;box-shadow:0 32px 72px rgba(0,0,0,0.62),inset 0 1px 0 rgba(255,255,255,0.14);z-index:4;overflow:hidden;">
-                <div class="pass-sheen"></div>
-                <div style="position:absolute;top:0;left:0;right:0;height:55%;background:linear-gradient(160deg,rgba(255,255,255,0.06) 0%,transparent 55%);pointer-events:none;"></div>
-                <div style="position:absolute;top:11px;left:50%;transform:translateX(-50%);width:44px;height:8px;border-radius:9px;background:#031812;border:1px solid rgba(255,255,255,0.14);"></div>
-                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;position:relative;">
-                  <span style="color:#fff;font-weight:700;font-size:16px;letter-spacing:-0.01em;">peach<span style="color:#EF5130;">.lab</span></span>
-                  <span class="mono" style="font-size:10px;color:rgba(255,255,255,0.55);letter-spacing:0.12em;">PASS · 2026</span>
-                </div>
-                <div style="position:relative;aspect-ratio:1/0.92;border-radius:10px;overflow:hidden;background:radial-gradient(circle at 50% 42%,#105741 0%,#031a13 100%);border:1px solid rgba(255,255,255,0.12);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;text-align:center;">
-                  <div style="font-weight:800;font-size:38px;letter-spacing:0.16em;color:#fff;line-height:1;">PE<span style="color:#EF5130;">/</span>ACH</div>
-                  <div style="width:36px;height:1.5px;background:#EF5130;"></div>
-                  <div class="mono" style="font-size:9px;letter-spacing:0.22em;color:rgba(255,255,255,0.72);text-transform:uppercase;">AD &amp; DIGITAL STUDIO</div>
-                </div>
-                <div style="background:#F5EFE6;border-radius:8px;margin-top:14px;padding:11px 12px;display:flex;gap:10px;align-items:center;">
-                  <div style="flex:1;min-width:0;">
-                    <p class="mono" style="margin:0 0 6px;font-size:10px;font-weight:700;letter-spacing:0.05em;color:#141916;text-transform:uppercase;">Direct Contact</p>
-                    <div style="display:flex;gap:14px;margin-bottom:7px;">
-                      <div><div class="mono" style="font-size:7px;letter-spacing:0.1em;color:#7a746c;text-transform:uppercase;">Telegram</div><div class="mono" style="font-size:10px;font-weight:700;color:#141916;">@d4nelss</div></div>
-                      <div><div class="mono" style="font-size:7px;letter-spacing:0.1em;color:#7a746c;text-transform:uppercase;">Status</div><div class="mono" style="font-size:10px;font-weight:700;color:#EF5130;">OPEN</div></div>
-                    </div>
-                    <div style="height:16px;background:repeating-linear-gradient(90deg,#141916 0 1px,transparent 1px 3px,#141916 3px 5px,transparent 5px 6px,#141916 6px 8px,transparent 8px 11px);"></div>
-                  </div>
-                  <div style="position:relative;width:48px;height:48px;background:#fff;flex:none;padding:3px;border-radius:4px;">
-                    <div style="width:100%;height:100%;background-image:repeating-conic-gradient(#141916 0% 25%,#fff 0% 50%);background-size:6px 6px;"></div>
-                  </div>
-                </div>
-              </div>
+  <!-- SEC 02: INTERACTIVE CAROUSEL + 3 DIRECTIONS BENTO -->
+  <section id="creative" data-screen-label="Направления" style="padding:104px 0;background:var(--bg);border-top:1px solid var(--line);">
+    <div class="wrap">
+      <div style="text-align:center;max-width:680px;margin:0 auto 44px;">
+        <p class="eyebrow">Что мы делаем</p>
+        <h2 class="sec-title">Три направления в одной системе</h2>
+        <p class="sec-sub" style="margin-left:auto;margin-right:auto;">От отдельного рекламного макета до полноценного сайта и визуала бренда.</p>
+      </div>
+
+      <div class="carousel-wrap" onMouseEnter="{{ onEnter }}" onMouseLeave="{{ onLeave }}" style="position:relative;width:100%;height:500px;margin:12px auto 0;transform-origin:center center;display:flex;align-items:center;justify-content:center;overflow:visible;">
+        <sc-for list="{{ cards }}" as="card" hint-placeholder-count="5">
+          <div onClick="{{ card.onClick }}" style="{{ card.style }}"></div>
+        </sc-for>
+      </div>
+
+      <!-- CLEAN APPLE CAROUSEL CONTROLS (SVG chevrons, no text arrows) -->
+      <div style="margin-top:26px;display:flex;flex-direction:column;align-items:center;gap:14px;">
+        <div style="font-size:14px;color:var(--txt-muted);">
+          <span style="color:var(--txt);font-weight:500;">{{ activePosterTitle }}</span> · {{ activePosterHook }}
+        </div>
+        <div style="display:flex;gap:12px;align-items:center;">
+          <button onClick="{{ prevCard }}" aria-label="Назад" style="width:36px;height:36px;border-radius:99px;background:#16161a;border:1px solid var(--line-strong);color:#f5f5f7;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:background .2s ease;" style-hover="background:#242429">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M8.5 3L4.5 7L8.5 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div style="display:flex;gap:6px;align-items:center;padding:0 6px;">
+            <sc-for list="{{ dots }}" as="dot" hint-placeholder-count="5">
+              <button onClick="{{ dot.onClick }}" style="{{ dot.style }}"></button>
+            </sc-for>
+          </div>
+          <button onClick="{{ nextCard }}" aria-label="Вперёд" style="width:36px;height:36px;border-radius:99px;background:#16161a;border:1px solid var(--line-strong);color:#f5f5f7;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:background .2s ease;" style-hover="background:#242429">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M5.5 3L9.5 7L5.5 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- 3 APPLE BENTO SERVICE CARDS -->
+      <div class="bento-3 reveal" style="margin-top:64px;">
+        <div class="bento-card" style="padding:30px;">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" style="margin-bottom:20px;">
+            <rect x="4" y="3" width="20" height="22" rx="4" stroke="#f5f5f7" stroke-width="1.5"/>
+            <line x1="8" y1="18" x2="17" y2="18" stroke="#f5f5f7" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="8" y1="21.5" x2="14" y2="21.5" stroke="rgba(255,255,255,0.45)" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <h3 style="margin:0 0 8px;font-size:20px;font-weight:600;letter-spacing:-0.018em;color:var(--txt);">Рекламные креативы</h3>
+          <p style="margin:0;font-size:15px;line-height:1.5;color:var(--txt-muted);">Статика для Stories, Reels, Telegram и таргета с точными смысловыми акцентами.</p>
+        </div>
+
+        <div class="bento-card" style="padding:30px;">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" style="margin-bottom:20px;">
+            <rect x="2.5" y="4.5" width="23" height="19" rx="4" stroke="#f5f5f7" stroke-width="1.5"/>
+            <line x1="2.5" y1="9.5" x2="25.5" y2="9.5" stroke="rgba(255,255,255,0.35)" stroke-width="1.3"/>
+            <rect x="6.5" y="13" width="9" height="6.5" rx="1.5" stroke="#f5f5f7" stroke-width="1.3"/>
+          </svg>
+          <h3 style="margin:0 0 8px;font-size:20px;font-weight:600;letter-spacing:-0.018em;color:var(--txt);">Продающие сайты</h3>
+          <p style="margin:0;font-size:15px;line-height:1.5;color:var(--txt-muted);">Лаконичные лендинги под трафик и продуманные веб-интерфейсы.</p>
+        </div>
+
+        <div class="bento-card" style="padding:30px;">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" style="margin-bottom:20px;">
+            <circle cx="14" cy="14" r="9.5" stroke="#f5f5f7" stroke-width="1.5"/>
+            <path d="M14 7.5L18.5 14L14 20.5L9.5 14Z" stroke="rgba(255,255,255,0.55)" stroke-width="1.4"/>
+          </svg>
+          <h3 style="margin:0 0 8px;font-size:20px;font-weight:600;letter-spacing:-0.018em;color:var(--txt);">Упаковка бренда</h3>
+          <p style="margin:0;font-size:15px;line-height:1.5;color:var(--txt-muted);">Логотип, палитра, носители и единый стиль, повышающий ценность продукта.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEC 03: WHY IT WORKS (Apple Bento Scannable Grid) -->
+  <section id="logic" data-screen-label="Подход" style="padding:104px 0;background:var(--bg-alt);border-top:1px solid var(--line);">
+    <div class="wrap">
+      <div style="max-width:640px;margin-bottom:48px;">
+        <p class="eyebrow">Зачем нужен сильный дизайн</p>
+        <h2 class="sec-title">Четыре причины, почему визуал решает исход рекламы</h2>
+      </div>
+
+      <div class="bento-2 reveal">
+        <div class="bento-card" style="padding:36px 34px;display:flex;flex-direction:column;justify-content:space-between;gap:26px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;">
+            <span class="title-grad" style="font-size:clamp(36px,4vw,48px);font-weight:600;letter-spacing:-0.035em;line-height:1;">0,5 сек</span>
+            <svg width="88" height="44" viewBox="0 0 88 44" fill="none" aria-hidden="true">
+              <rect x="4" y="8" width="20" height="28" rx="4" stroke="rgba(255,255,255,0.18)" stroke-width="1.2"/>
+              <rect x="31" y="4" width="26" height="36" rx="5" fill="rgba(255,255,255,0.08)" stroke="#f5f5f7" stroke-width="1.5"/>
+              <circle cx="44" cy="22" r="4.5" stroke="#f5f5f7" stroke-width="1.4"/>
+              <rect x="64" y="8" width="20" height="28" rx="4" stroke="rgba(255,255,255,0.18)" stroke-width="1.2"/>
+            </svg>
+          </div>
+          <div>
+            <h3 style="margin:0 0 6px;font-size:22px;font-weight:600;letter-spacing:-0.02em;color:var(--txt);">Останавливает взгляд</h3>
+            <p style="margin:0;font-size:15px;line-height:1.5;color:var(--txt-muted);">Сначала считывают картинку. Без сильного визуала любой оффер пролистывают.</p>
+          </div>
+        </div>
+
+        <div class="bento-card" style="padding:36px 34px;display:flex;flex-direction:column;justify-content:space-between;gap:26px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;">
+            <span class="title-grad" style="font-size:clamp(36px,4vw,48px);font-weight:600;letter-spacing:-0.035em;line-height:1;">Фокус</span>
+            <svg width="88" height="44" viewBox="0 0 88 44" fill="none" aria-hidden="true">
+              <circle cx="12" cy="14" r="4" stroke="rgba(255,255,255,0.45)" stroke-width="1.4"/>
+              <path d="M18 14H42C48 14 48 26 54 26H62" stroke="rgba(255,255,255,0.35)" stroke-width="1.3" stroke-dasharray="3 3"/>
+              <rect x="62" y="18" width="22" height="16" rx="8" fill="#f5f5f7"/>
+            </svg>
+          </div>
+          <div>
+            <h3 style="margin:0 0 6px;font-size:22px;font-weight:600;letter-spacing:-0.02em;color:var(--txt);">Удерживает и ведёт</h3>
+            <p style="margin:0;font-size:15px;line-height:1.5;color:var(--txt-muted);">Чистая иерархия спокойно ведёт человека от заголовка прямо к целевому действию.</p>
+          </div>
+        </div>
+
+        <div class="bento-card" style="padding:36px 34px;display:flex;flex-direction:column;justify-content:space-between;gap:26px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;">
+            <span class="title-grad" style="font-size:clamp(36px,4vw,48px);font-weight:600;letter-spacing:-0.035em;line-height:1;">Доверие</span>
+            <svg width="88" height="44" viewBox="0 0 88 44" fill="none" aria-hidden="true">
+              <rect x="14" y="26" width="16" height="12" rx="3" fill="rgba(255,255,255,0.14)"/>
+              <rect x="36" y="18" width="16" height="20" rx="3" fill="rgba(255,255,255,0.28)"/>
+              <rect x="58" y="8" width="16" height="30" rx="3" fill="#f5f5f7"/>
+            </svg>
+          </div>
+          <div>
+            <h3 style="margin:0 0 6px;font-size:22px;font-weight:600;letter-spacing:-0.02em;color:var(--txt);">Оправдывает ваш чек</h3>
+            <p style="margin:0;font-size:15px;line-height:1.5;color:var(--txt-muted);">Люди переносят качество упаковки на сам продукт — меньше сомнений перед оплатой.</p>
+          </div>
+        </div>
+
+        <div class="bento-card" style="padding:36px 34px;display:flex;flex-direction:column;justify-content:space-between;gap:26px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;">
+            <span class="title-grad" style="font-size:clamp(36px,4vw,48px);font-weight:600;letter-spacing:-0.035em;line-height:1;">Экономия</span>
+            <svg width="88" height="44" viewBox="0 0 88 44" fill="none" aria-hidden="true">
+              <path d="M10 10C28 10 38 26 56 31C66 34 74 34 80 34" stroke="#f5f5f7" stroke-width="1.8" stroke-linecap="round"/>
+              <circle cx="80" cy="34" r="4" fill="#f5f5f7"/>
+            </svg>
+          </div>
+          <div>
+            <h3 style="margin:0 0 6px;font-size:22px;font-weight:600;letter-spacing:-0.02em;color:var(--txt);">Снижает стоимость заявки</h3>
+            <p style="margin:0;font-size:15px;line-height:1.5;color:var(--txt-muted);">Тот же рекламный бюджет приносит больше кликов и обращений без переплаты.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEC 04: APPLE LIGHT PRICING SECTION (#F5F5F7) -->
+  <section id="pricing" data-screen-label="Форматы и цены" style="background:var(--light-bg);color:var(--ink);padding:108px 0;">
+    <div class="wrap">
+      <div style="text-align:center;max-width:640px;margin:0 auto 52px;">
+        <p style="margin:0 0 10px;font-size:13px;font-weight:500;color:var(--ink-muted);">Форматы работы</p>
+        <h2 style="margin:0;font-size:clamp(32px,4.2vw,48px);font-weight:600;letter-spacing:-0.028em;line-height:1.08;color:var(--ink);">Прозрачные условия и фиксированные сроки</h2>
+      </div>
+
+      <div class="bento-3 reveal">
+        <!-- PACK 1 -->
+        <div class="light-card">
+          <div>
+            <div style="font-size:13px;font-weight:500;color:var(--ink-muted);margin-bottom:14px;">Срок · 2 дня</div>
+            <h3 style="margin:0 0 8px;font-size:24px;font-weight:600;letter-spacing:-0.022em;color:var(--ink);">Тест-пак креативов</h3>
+            <p style="margin:0 0 24px;min-height:44px;font-size:15px;line-height:1.48;color:var(--ink-muted);">Быстрый старт, чтобы обновить подачу в рекламе и снизить цену клика.</p>
+            <div style="font-size:38px;font-weight:600;letter-spacing:-0.03em;color:var(--ink);line-height:1;margin-bottom:24px;">12 000 ₽</div>
+            <div style="border-top:1px solid var(--line-light);padding-top:20px;display:flex;flex-direction:column;gap:11px;font-size:14px;color:var(--ink);line-height:1.45;">
+              <div>5 статичных рекламных макетов</div>
+              <div>Разные смысловые заходы под ЦА</div>
+              <div>Форматы Stories, Reels и Telegram</div>
+              <div>Доработка деталей до согласования</div>
             </div>
           </div>
+          <button onClick="{{ orderPack1 }}" style="width:100%;background:rgba(29,29,31,0.06);border:none;border-radius:980px;cursor:pointer;color:var(--ink);font-family:var(--sf);font-weight:500;font-size:15px;padding:14px 22px;transition:all .2s ease;" style-hover="background:#1d1d1f;color:#ffffff">Выбрать формат</button>
         </div>
-      </div>
-    </section>
 
-    <!-- CONFIDENT STUDIO FOOTER -->
-    <footer style="background:#02120d;border-top:1px solid var(--line-dark);padding:64px 0 36px;">
-      <div class="wrap">
-        <div class="footer-cols">
+        <!-- PACK 2 (Space Black Featured Card) -->
+        <div class="light-card light-card-featured">
           <div>
-            <div style="font-weight:800;font-size:20px;letter-spacing:0.24em;color:#fff;margin-bottom:12px;">PE<span style="color:#EF5130;">/</span>ACH</div>
-            <p style="margin:0;max-width:300px;font-size:14px;line-height:1.6;color:rgba(255,255,255,0.55);">Студия рекламного и цифрового дизайна. Креативы, продающие сайты, UI/UX и упаковка брендов.</p>
+            <div style="font-size:13px;font-weight:500;color:var(--txt-soft);margin-bottom:14px;">Срок · 3–4 дня · Основной</div>
+            <h3 style="margin:0 0 8px;font-size:24px;font-weight:600;letter-spacing:-0.022em;color:#ffffff;">Пакет под трафик</h3>
+            <p style="margin:0 0 24px;min-height:44px;font-size:15px;line-height:1.48;color:var(--txt-soft);">Полноценная серия креативов под тесты гипотез и масштабирование.</p>
+            <div style="font-size:38px;font-weight:600;letter-spacing:-0.03em;color:#ffffff;line-height:1;margin-bottom:24px;">20 000 ₽</div>
+            <div style="border-top:1px solid rgba(255,255,255,0.12);padding-top:20px;display:flex;flex-direction:column;gap:11px;font-size:14px;color:rgba(245,245,247,0.9);line-height:1.45;">
+              <div>10 креативов под разные гипотезы</div>
+              <div>Разбор вашей текущей рекламы</div>
+              <div>Единый узнаваемый стиль бренда</div>
+              <div>Адаптация под нужные площадки</div>
+            </div>
           </div>
-          <div style="display:flex;flex-direction:column;gap:10px;">
-            <span class="mono" style="font-size:11px;letter-spacing:0.14em;color:rgba(255,255,255,0.42);text-transform:uppercase;margin-bottom:4px;">Разделы</span>
-            <button onClick="{{ navPortfolio }}" style="text-align:left;background:none;border:none;cursor:pointer;color:rgba(255,255,255,0.75);font-size:14px;padding:0;" style-hover="color:#EF5130">Витрина работ</button>
-            <button onClick="{{ navPricing }}" style="text-align:left;background:none;border:none;cursor:pointer;color:rgba(255,255,255,0.75);font-size:14px;padding:0;" style-hover="color:#EF5130">Форматы и цены</button>
-            <button onClick="{{ navProcess }}" style="text-align:left;background:none;border:none;cursor:pointer;color:rgba(255,255,255,0.75);font-size:14px;padding:0;" style-hover="color:#EF5130">Как работаем</button>
-          </div>
-          <div style="display:flex;flex-direction:column;gap:10px;">
-            <span class="mono" style="font-size:11px;letter-spacing:0.14em;color:rgba(255,255,255,0.42);text-transform:uppercase;margin-bottom:4px;">Связь</span>
-            <button onClick="{{ contact }}" style="text-align:left;background:none;border:none;cursor:pointer;color:#EF5130;font-size:14px;font-weight:600;padding:0;">Telegram @d4nelss ↗</button>
-            <a href="mailto:hello@peachdesign.art" style="color:rgba(255,255,255,0.75);font-size:14px;text-decoration:none;">hello@peachdesign.art</a>
-          </div>
+          <button onClick="{{ orderPack2 }}" style="width:100%;background:#f5f5f7;border:none;border-radius:980px;cursor:pointer;color:#000000;font-family:var(--sf);font-weight:500;font-size:15px;padding:14px 22px;transition:background .2s ease;" style-hover="background:#ffffff">Выбрать формат</button>
         </div>
-        <div style="padding-top:26px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
-          <span class="mono" style="font-size:11px;color:rgba(255,255,255,0.38);">© PE/ACH Design Studio</span>
-          <span class="mono" style="font-size:11px;color:rgba(255,255,255,0.38);">Рекламный дизайн · Сайты и UI · Брендинг</span>
+
+        <!-- PACK 3 -->
+        <div class="light-card">
+          <div>
+            <div style="font-size:13px;font-weight:500;color:var(--ink-muted);margin-bottom:14px;">Срок · 4–5 дней</div>
+            <h3 style="margin:0 0 8px;font-size:24px;font-weight:600;letter-spacing:-0.022em;color:var(--ink);">Сайт + Креативы</h3>
+            <p style="margin:0 0 24px;min-height:44px;font-size:15px;line-height:1.48;color:var(--ink-muted);">Комплексный запуск: посадочная страница и рекламные макеты в одном стиле.</p>
+            <div style="font-size:38px;font-weight:600;letter-spacing:-0.03em;color:var(--ink);line-height:1;margin-bottom:24px;">35 000 ₽</div>
+            <div style="border-top:1px solid var(--line-light);padding-top:20px;display:flex;flex-direction:column;gap:11px;font-size:14px;color:var(--ink);line-height:1.45;">
+              <div>Продающий одностраничный сайт</div>
+              <div>5–10 креативов в единой системе</div>
+              <div>Структура, тексты и мобильная версия</div>
+              <div>Подключение заявок в Telegram и запуск</div>
+            </div>
+          </div>
+          <button onClick="{{ orderPack3 }}" style="width:100%;background:rgba(29,29,31,0.06);border:none;border-radius:980px;cursor:pointer;color:var(--ink);font-family:var(--sf);font-weight:500;font-size:15px;padding:14px 22px;transition:all .2s ease;" style-hover="background:#1d1d1f;color:#ffffff">Выбрать формат</button>
         </div>
       </div>
-    </footer>
 
-  </div><!-- /dark-zone 2 -->
+      <p style="margin:32px auto 0;max-width:640px;text-align:center;font-size:13px;line-height:1.55;color:var(--ink-muted);">Работа строится по предоплате 50%. Уровень исполнения открыт в портфолио выше. Для таргетологов и агентств предусмотрены партнёрские условия.</p>
+    </div>
+  </section>
 
-  <!-- LIGHTBOX MODAL -->
+  <!-- SEC 05: PROCESS (3 Clean Bento Steps) -->
+  <section id="process" data-screen-label="Процесс" style="padding:104px 0;background:var(--bg);">
+    <div class="wrap">
+      <div style="max-width:620px;margin-bottom:48px;">
+        <p class="eyebrow">Как устроена работа</p>
+        <h2 class="sec-title">Три спокойных шага до запуска</h2>
+      </div>
+
+      <div class="bento-3 reveal">
+        <div class="bento-card" style="padding:32px;display:flex;flex-direction:column;justify-content:space-between;gap:24px;">
+          <span class="title-grad" style="font-size:34px;font-weight:600;letter-spacing:-0.03em;line-height:1;">15 минут</span>
+          <div>
+            <div style="font-size:12px;font-weight:500;color:var(--txt-muted);margin-bottom:6px;">Шаг 1</div>
+            <h3 style="margin:0 0 8px;font-size:20px;font-weight:600;letter-spacing:-0.018em;color:var(--txt);">Короткий бриф</h3>
+            <p style="margin:0;font-size:15px;line-height:1.5;color:var(--txt-muted);">Присылаете ссылку на продукт в Telegram. Фиксируем задачу, сроки и предоплату 50%.</p>
+          </div>
+        </div>
+
+        <div class="bento-card" style="padding:32px;display:flex;flex-direction:column;justify-content:space-between;gap:24px;">
+          <span class="title-grad" style="font-size:34px;font-weight:600;letter-spacing:-0.03em;line-height:1;">2–4 дня</span>
+          <div>
+            <div style="font-size:12px;font-weight:500;color:var(--txt-muted);margin-bottom:6px;">Шаг 2</div>
+            <h3 style="margin:0 0 8px;font-size:20px;font-weight:600;letter-spacing:-0.018em;color:var(--txt);">Дизайн и сборка</h3>
+            <p style="margin:0;font-size:15px;line-height:1.5;color:var(--txt-muted);">Разрабатываем смыслы, визуал и сайт. Показываем ход работы и доводим детали до чистоты.</p>
+          </div>
+        </div>
+
+        <div class="bento-card" style="padding:32px;display:flex;flex-direction:column;justify-content:space-between;gap:24px;">
+          <span class="title-grad" style="font-size:34px;font-weight:600;letter-spacing:-0.03em;line-height:1;">Готово</span>
+          <div>
+            <div style="font-size:12px;font-weight:500;color:var(--txt-muted);margin-bottom:6px;">Шаг 3</div>
+            <h3 style="margin:0 0 8px;font-size:20px;font-weight:600;letter-spacing:-0.018em;color:var(--txt);">Запуск в трафик</h3>
+            <p style="margin:0;font-size:15px;line-height:1.5;color:var(--txt-muted);">Передаём макеты во всех нужных размерах и публикуем сайт на домене.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEC 06: CLEAN STUDIO CONTACT CARD (Zero visible username, zero gimmicks) -->
+  <section id="contact" data-screen-label="Контакт" style="padding:20px 0 112px;background:var(--bg);">
+    <div class="wrap">
+      <div class="reveal" style="border-radius:32px;background:radial-gradient(80% 90% at 50% 0%,rgba(255,255,255,0.07) 0%,rgba(18,18,22,0.95) 65%),#121215;border:1px solid var(--line-strong);padding:clamp(44px,6vw,76px) clamp(24px,5vw,64px);text-align:center;">
+        <p class="eyebrow">Связь со студией</p>
+        <h2 class="title-grad" style="margin:0 auto 18px;max-width:640px;font-size:clamp(32px,4.5vw,52px);font-weight:600;letter-spacing:-0.03em;line-height:1.06;">
+          Обсудим вашу задачу сегодня.
+        </h2>
+        <p style="margin:0 auto 34px;max-width:480px;font-size:17px;line-height:1.5;color:var(--txt-muted);">
+          Напишите в Telegram и коротко расскажите о проекте — ответим в течение часа и предложим оптимальный формат.
+        </p>
+        <div style="display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;">
+          <button class="btn-primary" onClick="{{ contact }}">Написать в Telegram</button>
+          <a href="mailto:hello@peachdesign.art" class="btn-secondary" style="text-decoration:none;">Написать на почту</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MINIMAL APPLE-STYLE FOOTER -->
+  <footer style="background:#000000;border-top:1px solid var(--line);padding:56px 0 36px;">
+    <div class="wrap">
+      <div class="footer-cols">
+        <div>
+          <div style="font-weight:600;font-size:16px;letter-spacing:0.14em;color:#f5f5f7;margin-bottom:10px;">PE/ACH</div>
+          <p style="margin:0;max-width:290px;font-size:13px;line-height:1.6;color:var(--txt-muted);">Студия рекламного и цифрового дизайна. Рекламные креативы, сайты и упаковка брендов.</p>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <span style="font-size:12px;font-weight:500;color:var(--txt-soft);margin-bottom:2px;">Навигация</span>
+          <button onClick="{{ navPortfolio }}" style="text-align:left;background:none;border:none;cursor:pointer;color:var(--txt-muted);font-family:var(--sf);font-size:13px;padding:0;" style-hover="color:#ffffff">Работы</button>
+          <button onClick="{{ navLogic }}" style="text-align:left;background:none;border:none;cursor:pointer;color:var(--txt-muted);font-family:var(--sf);font-size:13px;padding:0;" style-hover="color:#ffffff">Подход</button>
+          <button onClick="{{ navPricing }}" style="text-align:left;background:none;border:none;cursor:pointer;color:var(--txt-muted);font-family:var(--sf);font-size:13px;padding:0;" style-hover="color:#ffffff">Форматы и цены</button>
+          <button onClick="{{ navProcess }}" style="text-align:left;background:none;border:none;cursor:pointer;color:var(--txt-muted);font-family:var(--sf);font-size:13px;padding:0;" style-hover="color:#ffffff">Процесс</button>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <span style="font-size:12px;font-weight:500;color:var(--txt-soft);margin-bottom:2px;">Контакты</span>
+          <button onClick="{{ contact }}" style="text-align:left;background:none;border:none;cursor:pointer;color:var(--txt-muted);font-family:var(--sf);font-size:13px;padding:0;" style-hover="color:#ffffff">Telegram</button>
+          <a href="mailto:hello@peachdesign.art" style="color:var(--txt-muted);font-size:13px;text-decoration:none;" style-hover="color:#ffffff">hello@peachdesign.art</a>
+        </div>
+      </div>
+      <div style="padding-top:24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--txt-muted);">
+        <span>© 2026 PE/ACH Studio</span>
+        <span>Рекламный дизайн · Сайты и интерфейсы · Брендинг</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- LIGHTBOX MODAL (Clean, zero arrows) -->
   <sc-if value="{{ modalOpen }}" hint-placeholder-val="{{ false }}">
-    <div onClick="{{ closeModal }}" style="position:fixed;inset:0;z-index:100;background:rgba(2,14,10,0.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:center;padding:24px;">
-      <div onClick="{{ stopProp }}" style="position:relative;width:100%;max-width:960px;max-height:90dvh;overflow-y:auto;border-radius:16px;background:#07251c;border:1px solid rgba(255,255,255,0.16);padding:22px;box-shadow:0 32px 90px rgba(0,0,0,0.78);">
-        <button onClick="{{ closeModal }}" style="position:absolute;top:14px;right:16px;z-index:5;width:36px;height:36px;border-radius:8px;background:rgba(3,24,18,0.88);border:1px solid rgba(255,255,255,0.2);color:#fff;font-size:20px;line-height:1;cursor:pointer;">×</button>
-        <div style="border-radius:10px;overflow:hidden;background:#03140f;margin-bottom:18px;">
+    <div onClick="{{ closeModal }}" style="position:fixed;inset:0;z-index:100;background:rgba(0,0,0,0.88);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);display:flex;align-items:center;justify-content:center;padding:24px;">
+      <div onClick="{{ stopProp }}" style="position:relative;width:100%;max-width:940px;max-height:90dvh;overflow-y:auto;border-radius:24px;background:#121215;border:1px solid var(--line-strong);padding:24px;box-shadow:0 32px 90px rgba(0,0,0,0.85);">
+        <button onClick="{{ closeModal }}" aria-label="Закрыть" style="position:absolute;top:16px;right:16px;z-index:5;width:36px;height:36px;border-radius:99px;background:rgba(255,255,255,0.1);border:none;color:#f5f5f7;font-size:20px;line-height:1;cursor:pointer;">×</button>
+        <div style="border-radius:16px;overflow:hidden;background:#08080a;margin-bottom:20px;">
           <div style="{{ modalImgStyle }}"></div>
         </div>
         <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;">
           <div style="flex:1;min-width:240px;">
-            <div class="mono" style="font-size:11px;letter-spacing:0.12em;color:#EF5130;text-transform:uppercase;margin-bottom:6px;">{{ modalTag }}</div>
-            <h3 style="margin:0 0 6px;font-size:24px;font-weight:700;letter-spacing:-0.02em;color:#fff;">{{ modalTitle }}</h3>
-            <p style="margin:0;color:rgba(255,255,255,0.72);font-size:14px;line-height:1.55;">{{ modalDesc }}</p>
+            <div style="font-size:12px;font-weight:500;color:var(--txt-muted);margin-bottom:4px;">{{ modalTag }}</div>
+            <h3 style="margin:0 0 6px;font-size:22px;font-weight:600;letter-spacing:-0.02em;color:#f5f5f7;">{{ modalTitle }}</h3>
+            <p style="margin:0;color:var(--txt-muted);font-size:14px;line-height:1.5;">{{ modalDesc }}</p>
           </div>
           <div style="display:flex;gap:10px;flex-wrap:wrap;">
             <sc-if value="{{ modalHasLink }}" hint-placeholder-val="{{ false }}">
-              <button onClick="{{ openModalLink }}" style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.24);border-radius:8px;cursor:pointer;color:#fff;font-weight:600;font-size:14px;padding:12px 18px;">Открыть сайт ↗</button>
+              <button class="btn-secondary" onClick="{{ openModalLink }}" style="padding:11px 20px;font-size:14px;">Открыть сайт</button>
             </sc-if>
-            <button onClick="{{ contact }}" style="background:#EF5130;border:none;border-radius:8px;cursor:pointer;color:#0d0d0d;font-weight:700;font-size:14px;padding:12px 20px;">Хочу так же →</button>
+            <button class="btn-primary" onClick="{{ contact }}" style="padding:11px 22px;font-size:14px;">Обсудить проект</button>
           </div>
         </div>
       </div>
@@ -781,7 +614,6 @@ class Component extends DCLogic {
     hover: false,
     menuOpen: false,
     filter: 'all',
-    scrollPct: 0,
     modalOpen: false,
     modalImg: '',
     modalTitle: '',
@@ -792,13 +624,6 @@ class Component extends DCLogic {
 
   componentDidMount() {
     this.schedule();
-    this._onScroll = () => {
-      const doc = document.documentElement;
-      const max = Math.max(1, doc.scrollHeight - window.innerHeight);
-      const pct = Math.min(100, Math.max(0, (window.scrollY / max) * 100));
-      this.setState({ scrollPct: Math.round(pct) });
-    };
-    window.addEventListener('scroll', this._onScroll, { passive: true });
     if (typeof IntersectionObserver !== 'undefined') {
       this._io = new IntersectionObserver((entries) => {
         entries.forEach((en) => {
@@ -807,7 +632,7 @@ class Component extends DCLogic {
             this._io.unobserve(en.target);
           }
         });
-      }, { threshold: 0.12 });
+      }, { threshold: 0.1 });
       setTimeout(() => {
         document.querySelectorAll('.reveal').forEach((el) => this._io && this._io.observe(el));
       }, 60);
@@ -819,7 +644,6 @@ class Component extends DCLogic {
   }
   componentWillUnmount() {
     this.stop();
-    if (this._onScroll) window.removeEventListener('scroll', this._onScroll);
     if (this._io) this._io.disconnect();
   }
   secs() { const p = this.props || {}; return Math.max(2, p.intervalSec ?? 4); }
@@ -837,7 +661,7 @@ class Component extends DCLogic {
     if (this.state.menuOpen) this.setState({ menuOpen: false });
     const el = document.getElementById(id);
     if (!el) return;
-    const y = id === 'top' ? 0 : el.getBoundingClientRect().top + window.pageYOffset - 64;
+    const y = id === 'top' ? 0 : el.getBoundingClientRect().top + window.pageYOffset - 56;
     window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
   }
   openTelegram(text) {
@@ -862,21 +686,22 @@ class Component extends DCLogic {
 
   renderVals() {
     const carouselItems = [
-      { img: 'assets/portfolio/ad-forno.jpg', title: 'Forno Bianco', niche: 'ДОСТАВКА ЕДЫ', hook: '«Ты не обязан готовить сегодня»' },
-      { img: 'assets/portfolio/ad-blackoak.jpg', title: 'Black Oak', niche: 'БАРБЕРШОП', hook: '«Когда последний раз на тебя смотрели дольше секунды?»' },
-      { img: 'assets/portfolio/ad-nordform.jpg', title: 'Nord Form', niche: 'STREETWEAR', hook: '«Твой образ не должен сливаться с лентой»' },
-      { img: 'assets/portfolio/ad-skinlab.jpg', title: 'Skin Lab Été', niche: 'БЬЮТИ / УХОД', hook: '«Без фильтра. Без сомнений»' },
-      { img: 'assets/portfolio/ad-roastery.jpg', title: 'Roastery 17', niche: 'КОФЕЙНЯ', hook: '«Фисташковый сезон закроется раньше»' }
+      { img: 'assets/portfolio/ad-forno.jpg', title: 'Forno Bianco', niche: 'Доставка еды', hook: '«Ты не обязан готовить сегодня»' },
+      { img: 'assets/portfolio/ad-blackoak.jpg', title: 'Black Oak', niche: 'Барбершоп', hook: '«Когда последний раз на тебя смотрели дольше секунды?»' },
+      { img: 'assets/portfolio/ad-nordform.jpg', title: 'Nord Form', niche: 'Streetwear', hook: '«Твой образ не должен сливаться с лентой»' },
+      { img: 'assets/portfolio/ad-skinlab.jpg', title: 'Skin Lab Été', niche: 'Уход за кожей', hook: '«Без фильтра. Без сомнений»' },
+      { img: 'assets/portfolio/ad-roastery.jpg', title: 'Roastery 17', niche: 'Кофейня', hook: '«Фисташковый сезон закроется раньше»' }
     ];
 
+    /* Upright, calm Apple-style horizontal depth stage (zero chaotic tilt!) */
     const tf = {
-      '-2': 'translateX(-350px) translateY(96px) scale(0.74) rotate(-14deg)',
-      '-1': 'translateX(-178px) translateY(44px) scale(0.82) rotate(-7deg)',
-      '0':  'translateX(0px) translateY(0px) scale(1) rotate(0deg)',
-      '1':  'translateX(178px) translateY(44px) scale(0.82) rotate(7deg)',
-      '2':  'translateX(350px) translateY(96px) scale(0.74) rotate(14deg)'
+      '-2': 'translateX(-340px) scale(0.76)',
+      '-1': 'translateX(-180px) scale(0.87)',
+      '0':  'translateX(0px) scale(1)',
+      '1':  'translateX(180px) scale(0.87)',
+      '2':  'translateX(340px) scale(0.76)'
     };
-    const base = 'position:absolute;left:50%;top:50%;width:366px;height:488px;margin-left:-183px;margin-top:-244px;border-radius:14px;border:1px solid rgba(255,255,255,0.16);overflow:hidden;cursor:pointer;box-shadow:0 24px 56px rgba(0,0,0,0.55);transition:transform 0.6s cubic-bezier(.22,.61,.36,1),opacity 0.6s ease;';
+    const base = 'position:absolute;left:50%;top:50%;width:348px;height:464px;margin-left:-174px;margin-top:-232px;border-radius:20px;border:1px solid rgba(255,255,255,0.12);overflow:hidden;cursor:pointer;box-shadow:0 28px 64px rgba(0,0,0,0.75);transition:transform 0.6s cubic-bezier(.22,.61,.36,1),opacity 0.6s ease;';
     const active = this.state.active;
 
     const cards = carouselItems.map((item, i) => {
@@ -884,22 +709,22 @@ class Component extends DCLogic {
       if (p > 2) p -= 5;
       if (p < -2) p += 5;
       const z = p === 0 ? 5 : (Math.abs(p) === 1 ? 4 : 3);
-      const op = Math.abs(p) === 2 ? 0.78 : (Math.abs(p) === 1 ? 0.92 : 1);
+      const op = Math.abs(p) === 2 ? 0.42 : (Math.abs(p) === 1 ? 0.72 : 1);
       return {
         onClick: () => {
           if (i === active) {
-            this.openCaseModal({ img: item.img, title: item.title, tag: 'РЕКЛАМНЫЙ МАКЕТ · ' + item.niche, desc: item.hook });
+            this.openCaseModal({ img: item.img, title: item.title, tag: item.niche, desc: item.hook });
           } else {
             this.go(i);
           }
         },
-        style: base + `background:#07251c url('${item.img}') center/cover no-repeat;transform:${tf[String(p)]};z-index:${z};opacity:${op};`
+        style: base + `background:#121215 url('${item.img}') center/cover no-repeat;transform:${tf[String(p)]};z-index:${z};opacity:${op};`
       };
     });
 
     const dots = carouselItems.map((_, i) => ({
       onClick: () => this.go(i),
-      style: `width:${i === active ? '32px' : '8px'};height:4px;border-radius:2px;border:none;cursor:pointer;padding:0;transition:all .35s ease;background:${i === active ? '#EF5130' : 'rgba(255,255,255,0.24)'};`
+      style: `width:${i === active ? '22px' : '6px'};height:6px;border-radius:99px;border:none;cursor:pointer;padding:0;transition:all .35s ease;background:${i === active ? '#f5f5f7' : 'rgba(255,255,255,0.24)'};`
     }));
 
     const activeItem = carouselItems[active] || carouselItems[2];
@@ -907,33 +732,33 @@ class Component extends DCLogic {
     const allCases = [
       {
         cat: 'ads',
-        tag: 'РЕКЛАМНЫЙ ДИЗАЙН · КОЛЛЕКЦИЯ',
-        title: 'Серия рекламных макетов PE/ACH',
-        desc: 'Концептуальная коллекция рекламного дизайна для брендов: одежда, гастрономия, кофе, барбершоп и уход за кожей.',
+        tag: 'Рекламный дизайн · Серия',
+        title: 'Коллекция рекламных макетов PE/ACH',
+        desc: 'Серия рекламных макетов для брендов: одежда, гастрономия, кофейня, барбершоп и уход за кожей.',
         img: 'assets/portfolio/ad-collection-board.jpg',
         fitContain: true
       },
       {
         cat: 'web',
-        tag: 'ПРОДАЮЩИЙ САЙТ · WEB',
+        tag: 'Веб-дизайн · Продуктовый сайт',
         title: 'ANDROMEDA — лендинг платформы',
-        desc: 'Атмосферный продуктовый лендинг с сильным позиционированием, кастомной типографикой и чёткой структурой преимуществ.',
+        desc: 'Продуктовый сайт с выстроенным позиционированием, чистой иерархией и подачей функционала.',
         img: 'assets/portfolio/andromeda-landing.jpg',
         liveUrl: 'https://orbitum.trade'
       },
       {
         cat: 'web',
-        tag: 'UI/UX · ВЕБ-ТЕРМИНАЛ',
-        title: 'ORBITUM / ANDROMEDA — интерфейс',
-        desc: 'Сложный веб-интерфейс для трейдеров: кастомная геймификация, карта ликвидности, инвентарь монет и торговые сессии.',
+        tag: 'UI/UX · Веб-приложение',
+        title: 'ORBITUM — аналитический интерфейс',
+        desc: 'Многомодульный веб-интерфейс: карта ликвидности, аналитика активов, графики и торговые сессии.',
         img: 'assets/portfolio/andromeda-dashboard.jpg',
         liveUrl: 'https://orbitum.trade'
       },
       {
         cat: 'brand',
-        tag: 'БРЕНДИНГ · PDF 10 СТР.',
-        title: 'Кафе «Миндаль» — стиль и стратегия',
-        desc: 'Полная упаковка заведения: логотип со смыслом, палитра, меню, вывеска, упаковка навынос и стратегия привлечения гостей.',
+        tag: 'Брендинг · Презентация 10 стр.',
+        title: 'Кафе «Миндаль» — фирменный стиль',
+        desc: 'Айдентика заведения под ключ: знак, цветовая палитра, меню, вывеска, упаковка и стратегия.',
         img: 'assets/portfolio/mindal-cover.jpg',
         directUrl: 'assets/portfolio/mindal-brandbook.pdf'
       }
@@ -951,7 +776,7 @@ class Component extends DCLogic {
       return {
         label: t.label,
         onClick: () => this.setState({ filter: t.id }),
-        style: `cursor:pointer;border-radius:8px;padding:9px 16px;font-family:'Fragment Mono',monospace;font-size:12px;letter-spacing:0.04em;transition:all .2s ease;border:1px solid ${isAct ? '#EF5130' : 'rgba(255,255,255,0.16)'};background:${isAct ? '#EF5130' : 'transparent'};color:${isAct ? '#0d0d0d' : 'rgba(255,255,255,0.76)'};font-weight:${isAct ? '700' : '400'};`
+        style: `cursor:pointer;border-radius:980px;padding:7px 16px;font-family:var(--sf);font-size:13px;font-weight:500;border:none;transition:all .2s ease;background:${isAct ? '#f5f5f7' : 'transparent'};color:${isAct ? '#000000' : '#a1a1a6'};`
       };
     });
 
@@ -959,31 +784,29 @@ class Component extends DCLogic {
       .filter(c => this.state.filter === 'all' || c.cat === this.state.filter)
       .map(c => ({
         ...c,
-        imgStyle: `width:100%;height:100%;background:${c.fitContain ? '#031812' : '#07251c'} url('${c.img}') center/${c.fitContain ? 'contain' : 'cover'} no-repeat;transition:transform .5s cubic-bezier(.22,.61,.36,1);`,
+        imgStyle: `width:100%;height:100%;background:#0e0e11 url('${c.img}') center/${c.fitContain ? 'contain' : 'cover'} no-repeat;`,
         onClick: () => this.openCaseModal(c)
       }));
 
     const rawPosters = [
       { title: 'Nord Form', niche: 'Streetwear', img: 'assets/portfolio/ad-nordform.jpg', desc: 'Твой образ не должен сливаться с лентой. Капсула для тех, кого замечают первым.' },
       { title: 'Forno Bianco', niche: 'Доставка', img: 'assets/portfolio/ad-forno.jpg', desc: 'Ты не обязан готовить сегодня. Доставка за 30 минут — без компромиссов на вкус.' },
-      { title: 'Black Oak', niche: 'Барбершоп', img: 'assets/portfolio/ad-blackoak.jpg', desc: 'Когда последний раз на тебя смотрели дольше секунды? 30 минут — и зеркало на твоей стороне.' },
+      { title: 'Black Oak', niche: 'Барбершоп', img: 'assets/portfolio/ad-blackoak.jpg', desc: 'Когда последний раз на тебя смотрели дольше секунды?' },
       { title: 'Roastery 17', niche: 'Кофейня', img: 'assets/portfolio/ad-roastery.jpg', desc: 'Фисташковый сезон закроется раньше, чем ты успеешь попробовать.' }
     ];
 
     const posters = rawPosters.map(p => ({
       ...p,
-      imgStyle: `width:100%;aspect-ratio:3/4;background:#07251c url('${p.img}') center/cover no-repeat;transition:transform .45s cubic-bezier(.22,.61,.36,1);`,
-      onClick: () => this.openCaseModal({ img: p.img, title: p.title, tag: 'РЕКЛАМНЫЙ МАКЕТ · ' + p.niche.toUpperCase(), desc: p.desc })
+      imgStyle: `width:100%;aspect-ratio:3/4;background:#121215 url('${p.img}') center/cover no-repeat;`,
+      onClick: () => this.openCaseModal({ img: p.img, title: p.title, tag: 'Рекламный макет · ' + p.niche, desc: p.desc })
     }));
 
     const modalImgStyle = this.state.modalImg
-      ? `width:100%;height:64dvh;background:#03140f url('${this.state.modalImg}') center/contain no-repeat;`
-      : 'width:100%;height:64dvh;background:#03140f;';
+      ? `width:100%;height:64dvh;background:#08080a url('${this.state.modalImg}') center/contain no-repeat;`
+      : 'width:100%;height:64dvh;background:#08080a;';
 
     return {
       cards, dots, filterTabs, filteredCases, posters, modalImgStyle,
-      scrollBarStyle: `width:${this.state.scrollPct}%;`,
-      activePosterNiche: activeItem.niche,
       activePosterTitle: activeItem.title,
       activePosterHook: activeItem.hook,
       prevCard: () => this.setState(s => ({ active: (s.active + 4) % 5 })),
@@ -999,9 +822,9 @@ class Component extends DCLogic {
       closeModal: () => this.setState({ modalOpen: false }),
       stopProp: (e) => { if (e && e.stopPropagation) e.stopPropagation(); },
       openModalLink: () => { if (this.state.modalLink) window.open(this.state.modalLink, '_blank', 'noopener,noreferrer'); },
-      openHeroPoster1: () => this.openCaseModal({ img: 'assets/portfolio/ad-nordform.jpg', title: 'Nord Form', tag: 'РЕКЛАМНЫЙ МАКЕТ · STREETWEAR', desc: 'Твой образ не должен сливаться с лентой.' }),
-      openHeroPoster2: () => this.openCaseModal({ img: 'assets/portfolio/ad-roastery.jpg', title: 'Roastery 17', tag: 'РЕКЛАМНЫЙ МАКЕТ · КОФЕЙНЯ', desc: 'Фисташковый сезон закроется раньше, чем ты успеешь попробовать.' }),
-      openHeroPoster3: () => this.openCaseModal({ img: 'assets/portfolio/ad-blackoak.jpg', title: 'Black Oak', tag: 'РЕКЛАМНЫЙ МАКЕТ · БАРБЕРШОП', desc: 'Когда последний раз на тебя смотрели дольше секунды?' }),
+      openHeroPoster1: () => this.openCaseModal({ img: 'assets/portfolio/ad-nordform.jpg', title: 'Nord Form', tag: 'Рекламный макет · Streetwear', desc: 'Твой образ не должен сливаться с лентой.' }),
+      openHeroPoster2: () => this.openCaseModal({ img: 'assets/portfolio/ad-roastery.jpg', title: 'Roastery 17', tag: 'Рекламный макет · Кофейня', desc: 'Фисташковый сезон закроется раньше, чем ты успеешь попробовать.' }),
+      openHeroPoster3: () => this.openCaseModal({ img: 'assets/portfolio/ad-blackoak.jpg', title: 'Black Oak', tag: 'Рекламный макет · Барбершоп', desc: 'Когда последний раз на тебя смотрели дольше секунды?' }),
       onEnter: () => this.setState({ hover: true }),
       onLeave: () => this.setState({ hover: false }),
       navHome: () => this.scrollToId('top'),
@@ -1009,11 +832,10 @@ class Component extends DCLogic {
       navLogic: () => this.scrollToId('logic'),
       navPricing: () => this.scrollToId('pricing'),
       navProcess: () => this.scrollToId('process'),
-      navContact: () => this.scrollToId('contact'),
-      contact: () => this.openTelegram('Привет! Хочу обсудить проект по рекламному дизайну / сайту.'),
-      orderPack1: () => this.openTelegram('Привет! Интересует «Тест-пак креативов» (5 макетов — 12 000 ₽).'),
-      orderPack2: () => this.openTelegram('Привет! Интересует «Пакет под трафик» (10 креативов — 20 000 ₽).'),
-      orderPack3: () => this.openTelegram('Привет! Интересует «Сайт + Креативы» (35 000 ₽).')
+      contact: () => this.openTelegram('Привет! Хочу обсудить проект по дизайну.'),
+      orderPack1: () => this.openTelegram('Привет! Интересует формат «Тест-пак креативов» (12 000 ₽).'),
+      orderPack2: () => this.openTelegram('Привет! Интересует формат «Пакет под трафик» (20 000 ₽).'),
+      orderPack3: () => this.openTelegram('Привет! Интересует формат «Сайт + Креативы» (35 000 ₽).')
     };
   }
 }
