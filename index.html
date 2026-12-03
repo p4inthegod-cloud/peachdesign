@@ -111,7 +111,7 @@
     #top > .wrap{position:relative;z-index:1;}
     .hero-stage{
       display:grid;grid-template-columns:0.9fr 1.08fr 0.9fr;gap:20px;align-items:end;
-      max-width:980px;margin:56px auto 0;
+      max-width:980px;margin:52px auto 0;
     }
     .stage-card{
       border-radius:20px;overflow:hidden;background:var(--card);
@@ -124,7 +124,7 @@
     /* Bento Grids */
     .bento-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;}
     .bento-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;}
-    .bento-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;}
+    .creatives-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;}
     .bento-card{
       background:var(--card);border:1px solid var(--line);border-radius:24px;
       box-shadow:inset 0 1px 0 rgba(255,255,255,0.04);
@@ -132,13 +132,11 @@
     }
     .bento-card:hover{background:var(--card-hover);border-color:var(--line-strong);}
 
-    /* Portfolio cards */
-    .case-card{cursor:pointer;overflow:hidden;display:flex;flex-direction:column;}
-    .case-card:hover{transform:translateY(-4px);}
-    .case-media{transition:transform .55s cubic-bezier(.22,.61,.36,1);}
-    .case-card:hover .case-media{transform:scale(1.028);}
-    .poster-tile{cursor:pointer;display:flex;flex-direction:column;gap:10px;}
-    .poster-tile .poster-img{transition:transform .45s cubic-bezier(.22,.61,.36,1);}
+    /* Creative tiles */
+    .poster-tile{cursor:pointer;display:flex;flex-direction:column;gap:12px;}
+    .poster-frame{border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#121215;transition:border-color .3s ease,transform .4s cubic-bezier(.22,.61,.36,1);}
+    .poster-tile:hover .poster-frame{border-color:rgba(255,255,255,0.26);transform:translateY(-4px);}
+    .poster-tile .poster-img{transition:transform .5s cubic-bezier(.22,.61,.36,1);}
     .poster-tile:hover .poster-img{transform:scale(1.03);}
 
     /* Light Pricing Cards */
@@ -159,6 +157,7 @@
 
     @media (max-width:920px){
       .bento-3{grid-template-columns:1fr !important;max-width:540px;margin-left:auto;margin-right:auto;}
+      .creatives-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:16px !important;}
       .footer-cols{grid-template-columns:1fr !important;gap:28px !important;}
     }
 
@@ -172,7 +171,7 @@
       .stage-side{display:none !important;}
       .carousel-wrap{transform:scale(0.56) !important;height:310px !important;margin-top:10px !important;}
       .bento-2{grid-template-columns:1fr !important;}
-      .bento-4{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:12px !important;}
+      .creatives-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:12px !important;}
       .hero-btns{flex-direction:column !important;width:100% !important;max-width:320px;margin-left:auto;margin-right:auto;}
       .hero-btns button{width:100% !important;}
     }
@@ -191,7 +190,7 @@
       <button onClick="{{ navHome }}" style="background:none;border:none;cursor:pointer;color:#f5f5f7;font-family:var(--sf);font-weight:600;font-size:16px;letter-spacing:0.14em;padding:0;white-space:nowrap;">PE/ACH</button>
 
       <nav class="nav-links">
-        <button onClick="{{ navPortfolio }}" style="background:none;border:none;cursor:pointer;color:var(--txt-soft);font-family:var(--sf);font-size:13px;font-weight:400;padding:0;transition:color .2s ease;" style-hover="color:#ffffff">Работы</button>
+        <button onClick="{{ navWorks }}" style="background:none;border:none;cursor:pointer;color:var(--txt-soft);font-family:var(--sf);font-size:13px;font-weight:400;padding:0;transition:color .2s ease;" style-hover="color:#ffffff">Работы</button>
         <button onClick="{{ navLogic }}" style="background:none;border:none;cursor:pointer;color:var(--txt-soft);font-family:var(--sf);font-size:13px;font-weight:400;padding:0;transition:color .2s ease;" style-hover="color:#ffffff">Подход</button>
         <button onClick="{{ navPricing }}" style="background:none;border:none;cursor:pointer;color:var(--txt-soft);font-family:var(--sf);font-size:13px;font-weight:400;padding:0;transition:color .2s ease;" style-hover="color:#ffffff">Форматы</button>
         <button onClick="{{ navProcess }}" style="background:none;border:none;cursor:pointer;color:var(--txt-soft);font-family:var(--sf);font-size:13px;font-weight:400;padding:0;transition:color .2s ease;" style-hover="color:#ffffff">Процесс</button>
@@ -208,7 +207,7 @@
     <div style="position:fixed;inset:0;z-index:90;background:rgba(0,0,0,0.96);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:36px;gap:18px;">
       <button onClick="{{ closeMenu }}" aria-label="Закрыть" style="position:absolute;top:14px;right:20px;background:rgba(255,255,255,0.08);border:none;width:36px;height:36px;border-radius:99px;cursor:pointer;color:#f5f5f7;font-size:22px;line-height:1;">×</button>
       <button onClick="{{ navHome }}" style="background:none;border:none;cursor:pointer;color:#f5f5f7;font-family:var(--sf);font-size:28px;font-weight:600;letter-spacing:-0.02em;padding:4px 0;">Главная</button>
-      <button onClick="{{ navPortfolio }}" style="background:none;border:none;cursor:pointer;color:#f5f5f7;font-family:var(--sf);font-size:28px;font-weight:600;letter-spacing:-0.02em;padding:4px 0;">Работы</button>
+      <button onClick="{{ navWorks }}" style="background:none;border:none;cursor:pointer;color:#f5f5f7;font-family:var(--sf);font-size:28px;font-weight:600;letter-spacing:-0.02em;padding:4px 0;">Работы</button>
       <button onClick="{{ navLogic }}" style="background:none;border:none;cursor:pointer;color:#f5f5f7;font-family:var(--sf);font-size:28px;font-weight:600;letter-spacing:-0.02em;padding:4px 0;">Подход</button>
       <button onClick="{{ navPricing }}" style="background:none;border:none;cursor:pointer;color:#f5f5f7;font-family:var(--sf);font-size:28px;font-weight:600;letter-spacing:-0.02em;padding:4px 0;">Форматы и цены</button>
       <button onClick="{{ navProcess }}" style="background:none;border:none;cursor:pointer;color:#f5f5f7;font-family:var(--sf);font-size:28px;font-weight:600;letter-spacing:-0.02em;padding:4px 0;">Процесс</button>
@@ -229,91 +228,36 @@
       </p>
       <div class="hero-btns enter-3" style="display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;">
         <button class="btn-primary" onClick="{{ contact }}">Написать в Telegram</button>
-        <button class="btn-secondary" onClick="{{ navPortfolio }}">Смотреть работы</button>
+        <button class="btn-secondary" onClick="{{ navWorks }}">Смотреть работы</button>
       </div>
 
-      <!-- UPRIGHT ARCHITECTURAL 3-POSTER STAGE -->
+      <!-- UPRIGHT ARCHITECTURAL 3-POSTER STAGE (Real creatives from Drive) -->
       <div class="hero-stage enter-4">
-        <div class="stage-card stage-side" onClick="{{ openHeroPoster2 }}" style="aspect-ratio:3/4;background:#121215 url('assets/portfolio/ad-roastery.jpg') center/cover no-repeat;opacity:0.9;"></div>
-        <div class="stage-card" onClick="{{ openHeroPoster1 }}" style="aspect-ratio:3/4;background:#121215 url('assets/portfolio/ad-nordform.jpg') center/cover no-repeat;"></div>
-        <div class="stage-card stage-side" onClick="{{ openHeroPoster3 }}" style="aspect-ratio:3/4;background:#121215 url('assets/portfolio/ad-blackoak.jpg') center/cover no-repeat;opacity:0.9;"></div>
+        <div class="stage-card stage-side" onClick="{{ openHeroPoster2 }}" style="aspect-ratio:4/5;background:#121215 url('assets/creatives/img-0537.png') center/cover no-repeat;opacity:0.92;"></div>
+        <div class="stage-card" onClick="{{ openHeroPoster1 }}" style="aspect-ratio:4/5;background:#121215 url('assets/creatives/bali-winter.jpg') center/cover no-repeat;"></div>
+        <div class="stage-card stage-side" onClick="{{ openHeroPoster3 }}" style="aspect-ratio:4/5;background:#121215 url('assets/creatives/img-0535.png') center/cover no-repeat;opacity:0.92;"></div>
       </div>
     </div>
   </section>
 
-  <!-- SEC 01: PORTFOLIO GALLERY -->
-  <section id="portfolio" data-screen-label="Работы" style="padding:96px 0 104px;background:var(--bg-alt);border-top:1px solid var(--line);">
-    <div class="wrap">
-      <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:44px;">
-        <div>
-          <p class="eyebrow">Портфолио</p>
-          <h2 class="sec-title">Избранные проекты</h2>
-        </div>
-
-        <!-- Apple Segmented Filter Pills -->
-        <div style="display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;background:#141418;border:1px solid var(--line);border-radius:980px;">
-          <sc-for list="{{ filterTabs }}" as="tab" hint-placeholder-count="4">
-            <button onClick="{{ tab.onClick }}" style="{{ tab.style }}">{{ tab.label }}</button>
-          </sc-for>
-        </div>
-      </div>
-
-      <!-- 2x2 BENTO PORTFOLIO -->
-      <div class="bento-2 reveal">
-        <sc-for list="{{ filteredCases }}" as="item" hint-placeholder-count="4">
-          <div class="bento-card case-card" onClick="{{ item.onClick }}">
-            <div style="position:relative;aspect-ratio:16/10;width:100%;overflow:hidden;background:#0c0c0f;border-bottom:1px solid var(--line);">
-              <div class="case-media" style="{{ item.imgStyle }}"></div>
-            </div>
-            <div style="padding:24px 28px 28px;">
-              <div style="font-size:12px;font-weight:500;color:var(--txt-muted);margin-bottom:6px;">{{ item.tag }}</div>
-              <h3 style="margin:0 0 8px;font-size:21px;font-weight:600;letter-spacing:-0.018em;color:var(--txt);line-height:1.2;">{{ item.title }}</h3>
-              <p style="margin:0;font-size:15px;line-height:1.5;color:var(--txt-muted);">{{ item.desc }}</p>
-            </div>
-          </div>
-        </sc-for>
-      </div>
-
-      <!-- 4 INDIVIDUAL POSTERS -->
-      <div class="reveal" style="margin-top:56px;">
-        <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:20px;">
-          <span style="font-size:14px;font-weight:500;color:var(--txt-muted);">Рекламные макеты для Stories, Reels и таргета</span>
-        </div>
-        <div class="bento-4">
-          <sc-for list="{{ posters }}" as="p" hint-placeholder-count="4">
-            <div class="poster-tile" onClick="{{ p.onClick }}">
-              <div style="border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#121215;">
-                <div class="poster-img" style="{{ p.imgStyle }}"></div>
-              </div>
-              <div style="padding:2px 4px;display:flex;align-items:baseline;justify-content:space-between;gap:8px;">
-                <span style="font-size:14px;font-weight:500;color:var(--txt);">{{ p.title }}</span>
-                <span style="font-size:12px;color:var(--txt-muted);">{{ p.niche }}</span>
-              </div>
-            </div>
-          </sc-for>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SEC 02: INTERACTIVE CAROUSEL + 3 DIRECTIONS BENTO -->
-  <section id="creative" data-screen-label="Направления" style="padding:104px 0;background:var(--bg);border-top:1px solid var(--line);">
+  <!-- SEC 01: REAL AD CREATIVES SHOWCASE + 3 DIRECTIONS BENTO -->
+  <section id="creative" data-screen-label="Работы" style="padding:104px 0;background:var(--bg-alt);border-top:1px solid var(--line);">
     <div class="wrap">
       <div style="text-align:center;max-width:680px;margin:0 auto 44px;">
-        <p class="eyebrow">Что мы делаем</p>
-        <h2 class="sec-title">Три направления в одной системе</h2>
-        <p class="sec-sub" style="margin-left:auto;margin-right:auto;">От отдельного рекламного макета до полноценного сайта и визуала бренда.</p>
+        <p class="eyebrow">Рекламные креативы</p>
+        <h2 class="sec-title">Работы, которые цепляют взгляд</h2>
+        <p class="sec-sub" style="margin-left:auto;margin-right:auto;">Примеры рекламных макетов для недвижимости, туризма, B2B, медицины, бьюти и маркетинга.</p>
       </div>
 
       <div class="carousel-wrap" onMouseEnter="{{ onEnter }}" onMouseLeave="{{ onLeave }}" style="position:relative;width:100%;height:500px;margin:12px auto 0;transform-origin:center center;display:flex;align-items:center;justify-content:center;overflow:visible;">
-        <sc-for list="{{ cards }}" as="card" hint-placeholder-count="5">
+        <sc-for list="{{ cards }}" as="card" hint-placeholder-count="7">
           <div onClick="{{ card.onClick }}" style="{{ card.style }}"></div>
         </sc-for>
       </div>
 
-      <!-- CLEAN APPLE CAROUSEL CONTROLS (SVG chevrons, no text arrows) -->
+      <!-- CLEAN APPLE CAROUSEL CONTROLS -->
       <div style="margin-top:26px;display:flex;flex-direction:column;align-items:center;gap:14px;">
-        <div style="font-size:14px;color:var(--txt-muted);">
+        <div style="font-size:14px;color:var(--txt-muted);text-align:center;">
           <span style="color:var(--txt);font-weight:500;">{{ activePosterTitle }}</span> · {{ activePosterHook }}
         </div>
         <div style="display:flex;gap:12px;align-items:center;">
@@ -321,7 +265,7 @@
             <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M8.5 3L4.5 7L8.5 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
           <div style="display:flex;gap:6px;align-items:center;padding:0 6px;">
-            <sc-for list="{{ dots }}" as="dot" hint-placeholder-count="5">
+            <sc-for list="{{ dots }}" as="dot" hint-placeholder-count="7">
               <button onClick="{{ dot.onClick }}" style="{{ dot.style }}"></button>
             </sc-for>
           </div>
@@ -331,8 +275,25 @@
         </div>
       </div>
 
+      <!-- FULL GALLERY OF ALL 7 CREATIVES -->
+      <div class="reveal" style="margin-top:68px;">
+        <div class="creatives-grid">
+          <sc-for list="{{ posters }}" as="p" hint-placeholder-count="7">
+            <div class="poster-tile" onClick="{{ p.onClick }}">
+              <div class="poster-frame">
+                <div class="poster-img" style="{{ p.imgStyle }}"></div>
+              </div>
+              <div style="padding:0 4px;display:flex;align-items:baseline;justify-content:space-between;gap:8px;">
+                <span style="font-size:14px;font-weight:500;color:var(--txt);">{{ p.title }}</span>
+                <span style="font-size:12px;color:var(--txt-muted);">{{ p.niche }}</span>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+
       <!-- 3 APPLE BENTO SERVICE CARDS -->
-      <div class="bento-3 reveal" style="margin-top:64px;">
+      <div class="bento-3 reveal" style="margin-top:76px;">
         <div class="bento-card" style="padding:30px;">
           <svg width="28" height="28" viewBox="0 0 28 28" fill="none" style="margin-bottom:20px;">
             <rect x="4" y="3" width="20" height="22" rx="4" stroke="#f5f5f7" stroke-width="1.5"/>
@@ -365,8 +326,8 @@
     </div>
   </section>
 
-  <!-- SEC 03: WHY IT WORKS (Apple Bento Scannable Grid) -->
-  <section id="logic" data-screen-label="Подход" style="padding:104px 0;background:var(--bg-alt);border-top:1px solid var(--line);">
+  <!-- SEC 02: WHY IT WORKS (Apple Bento Scannable Grid) -->
+  <section id="logic" data-screen-label="Подход" style="padding:104px 0;background:var(--bg);border-top:1px solid var(--line);">
     <div class="wrap">
       <div style="max-width:640px;margin-bottom:48px;">
         <p class="eyebrow">Зачем нужен сильный дизайн</p>
@@ -437,7 +398,7 @@
     </div>
   </section>
 
-  <!-- SEC 04: APPLE LIGHT PRICING SECTION (#F5F5F7) -->
+  <!-- SEC 03: APPLE LIGHT PRICING SECTION (#F5F5F7) -->
   <section id="pricing" data-screen-label="Форматы и цены" style="background:var(--light-bg);color:var(--ink);padding:108px 0;">
     <div class="wrap">
       <div style="text-align:center;max-width:640px;margin:0 auto 52px;">
@@ -498,11 +459,11 @@
         </div>
       </div>
 
-      <p style="margin:32px auto 0;max-width:640px;text-align:center;font-size:13px;line-height:1.55;color:var(--ink-muted);">Работа строится по предоплате 50%. Уровень исполнения открыт в портфолио выше. Для таргетологов и агентств предусмотрены партнёрские условия.</p>
+      <p style="margin:32px auto 0;max-width:640px;text-align:center;font-size:13px;line-height:1.55;color:var(--ink-muted);">Работа строится по предоплате 50%. Уровень исполнения открыт в работах выше. Для таргетологов и агентств предусмотрены партнёрские условия.</p>
     </div>
   </section>
 
-  <!-- SEC 05: PROCESS (3 Clean Bento Steps) -->
+  <!-- SEC 04: PROCESS (3 Clean Bento Steps) -->
   <section id="process" data-screen-label="Процесс" style="padding:104px 0;background:var(--bg);">
     <div class="wrap">
       <div style="max-width:620px;margin-bottom:48px;">
@@ -541,7 +502,7 @@
     </div>
   </section>
 
-  <!-- SEC 06: CLEAN STUDIO CONTACT CARD (Zero visible username, zero gimmicks) -->
+  <!-- SEC 05: CLEAN STUDIO CONTACT CARD -->
   <section id="contact" data-screen-label="Контакт" style="padding:20px 0 112px;background:var(--bg);">
     <div class="wrap">
       <div class="reveal" style="border-radius:32px;background:radial-gradient(80% 90% at 50% 0%,rgba(255,255,255,0.07) 0%,rgba(18,18,22,0.95) 65%),#121215;border:1px solid var(--line-strong);padding:clamp(44px,6vw,76px) clamp(24px,5vw,64px);text-align:center;">
@@ -570,7 +531,7 @@
         </div>
         <div style="display:flex;flex-direction:column;gap:10px;">
           <span style="font-size:12px;font-weight:500;color:var(--txt-soft);margin-bottom:2px;">Навигация</span>
-          <button onClick="{{ navPortfolio }}" style="text-align:left;background:none;border:none;cursor:pointer;color:var(--txt-muted);font-family:var(--sf);font-size:13px;padding:0;" style-hover="color:#ffffff">Работы</button>
+          <button onClick="{{ navWorks }}" style="text-align:left;background:none;border:none;cursor:pointer;color:var(--txt-muted);font-family:var(--sf);font-size:13px;padding:0;" style-hover="color:#ffffff">Работы</button>
           <button onClick="{{ navLogic }}" style="text-align:left;background:none;border:none;cursor:pointer;color:var(--txt-muted);font-family:var(--sf);font-size:13px;padding:0;" style-hover="color:#ffffff">Подход</button>
           <button onClick="{{ navPricing }}" style="text-align:left;background:none;border:none;cursor:pointer;color:var(--txt-muted);font-family:var(--sf);font-size:13px;padding:0;" style-hover="color:#ffffff">Форматы и цены</button>
           <button onClick="{{ navProcess }}" style="text-align:left;background:none;border:none;cursor:pointer;color:var(--txt-muted);font-family:var(--sf);font-size:13px;padding:0;" style-hover="color:#ffffff">Процесс</button>
@@ -588,7 +549,7 @@
     </div>
   </footer>
 
-  <!-- LIGHTBOX MODAL (Clean, zero arrows) -->
+  <!-- LIGHTBOX MODAL -->
   <sc-if value="{{ modalOpen }}" hint-placeholder-val="{{ false }}">
     <div onClick="{{ closeModal }}" style="position:fixed;inset:0;z-index:100;background:rgba(0,0,0,0.88);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);display:flex;align-items:center;justify-content:center;padding:24px;">
       <div onClick="{{ stopProp }}" style="position:relative;width:100%;max-width:940px;max-height:90dvh;overflow-y:auto;border-radius:24px;background:#121215;border:1px solid var(--line-strong);padding:24px;box-shadow:0 32px 90px rgba(0,0,0,0.85);">
@@ -603,9 +564,6 @@
             <p style="margin:0;color:var(--txt-muted);font-size:14px;line-height:1.5;">{{ modalDesc }}</p>
           </div>
           <div style="display:flex;gap:10px;flex-wrap:wrap;">
-            <sc-if value="{{ modalHasLink }}" hint-placeholder-val="{{ false }}">
-              <button class="btn-secondary" onClick="{{ openModalLink }}" style="padding:11px 20px;font-size:14px;">Открыть сайт</button>
-            </sc-if>
             <button class="btn-primary" onClick="{{ contact }}" style="padding:11px 22px;font-size:14px;">Обсудить проект</button>
           </div>
         </div>
@@ -618,16 +576,14 @@
 <script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:900},&quot;autoplay&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;},&quot;intervalSec&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:4,&quot;min&quot;:2,&quot;max&quot;:10,&quot;tsType&quot;:&quot;number&quot;}}">
 class Component extends DCLogic {
   state = {
-    active: 2,
+    active: 0,
     hover: false,
     menuOpen: false,
-    filter: 'all',
     modalOpen: false,
     modalImg: '',
     modalTitle: '',
     modalTag: '',
-    modalDesc: '',
-    modalLink: ''
+    modalDesc: ''
   };
 
   componentDidMount() {
@@ -697,7 +653,7 @@ class Component extends DCLogic {
   tick() {
     const p = this.props || {};
     if ((p.autoplay ?? true) && !this.state.hover && !this.state.modalOpen) {
-      this.setState(s => ({ active: (s.active + 1) % 5 }));
+      this.setState(s => ({ active: (s.active + 1) % 7 }));
     }
     this._t = setTimeout(() => this.tick(), this.secs() * 1000);
   }
@@ -716,30 +672,27 @@ class Component extends DCLogic {
     window.open(url, '_blank', 'noopener,noreferrer');
   }
   openCaseModal(c) {
-    if (c.directUrl) {
-      window.open(c.directUrl, '_blank', 'noopener,noreferrer');
-      return;
-    }
     this.setState({
       modalOpen: true,
       modalImg: c.img,
       modalTitle: c.title,
       modalTag: c.tag,
-      modalDesc: c.desc,
-      modalLink: c.liveUrl || ''
+      modalDesc: c.desc
     });
   }
 
   renderVals() {
     const carouselItems = [
-      { img: 'assets/portfolio/ad-forno.jpg', title: 'Forno Bianco', niche: 'Доставка еды', hook: '«Ты не обязан готовить сегодня»' },
-      { img: 'assets/portfolio/ad-blackoak.jpg', title: 'Black Oak', niche: 'Барбершоп', hook: '«Когда последний раз на тебя смотрели дольше секунды?»' },
-      { img: 'assets/portfolio/ad-nordform.jpg', title: 'Nord Form', niche: 'Streetwear', hook: '«Твой образ не должен сливаться с лентой»' },
-      { img: 'assets/portfolio/ad-skinlab.jpg', title: 'Skin Lab Été', niche: 'Уход за кожей', hook: '«Без фильтра. Без сомнений»' },
-      { img: 'assets/portfolio/ad-roastery.jpg', title: 'Roastery 17', niche: 'Кофейня', hook: '«Фисташковый сезон закроется раньше»' }
+      { img: 'assets/creatives/bali-winter.jpg', title: 'Приватные виллы', niche: 'Туризм', hook: '«Смени -15° на +30°»' },
+      { img: 'assets/creatives/img-0537.png', title: 'B2B-продажи', niche: 'Консалтинг', hook: '«+2,4 млн ₽ за 60 дней»' },
+      { img: 'assets/creatives/img-0535.png', title: 'Performance-реклама', niche: 'Маркетинг', hook: '«Как делать рекламу, которая окупается ×3»' },
+      { img: 'assets/creatives/img-0539.png', title: 'Апартаменты у моря', niche: 'Недвижимость', hook: '«В рассрочку 0% · доходность до 12%»' },
+      { img: 'assets/creatives/img-0533.png', title: 'Сыворотка с пептидами', niche: 'Косметика', hook: '«Эффект салонного ухода за 14 дней»' },
+      { img: 'assets/creatives/villa-twilight.jpg', title: 'Виллы с бассейном', niche: 'Премиум-отдых', hook: '«Твой январь без суеты»' },
+      { img: 'assets/creatives/img-0538.png', title: 'Элайнеры и 3D-скан', niche: 'Стоматология', hook: '«Ровная улыбка без брекетов и боли»' }
     ];
 
-    /* Upright, calm Apple-style horizontal depth stage (zero chaotic tilt!) */
+    const total = carouselItems.length;
     const tf = {
       '-2': 'translateX(-340px) scale(0.76)',
       '-1': 'translateX(-180px) scale(0.87)',
@@ -747,15 +700,17 @@ class Component extends DCLogic {
       '1':  'translateX(180px) scale(0.87)',
       '2':  'translateX(340px) scale(0.76)'
     };
-    const base = 'position:absolute;left:50%;top:50%;width:348px;height:464px;margin-left:-174px;margin-top:-232px;border-radius:20px;border:1px solid rgba(255,255,255,0.12);overflow:hidden;cursor:pointer;box-shadow:0 28px 64px rgba(0,0,0,0.75);transition:transform 0.6s cubic-bezier(.22,.61,.36,1),opacity 0.6s ease;';
+    const base = 'position:absolute;left:50%;top:50%;width:360px;height:450px;margin-left:-180px;margin-top:-225px;border-radius:20px;border:1px solid rgba(255,255,255,0.12);overflow:hidden;cursor:pointer;box-shadow:0 28px 64px rgba(0,0,0,0.75);transition:transform 0.6s cubic-bezier(.22,.61,.36,1),opacity 0.6s ease;';
     const active = this.state.active;
 
     const cards = carouselItems.map((item, i) => {
       let p = i - active;
-      if (p > 2) p -= 5;
-      if (p < -2) p += 5;
-      const z = p === 0 ? 5 : (Math.abs(p) === 1 ? 4 : 3);
-      const op = Math.abs(p) === 2 ? 0.42 : (Math.abs(p) === 1 ? 0.72 : 1);
+      if (p > 3) p -= total;
+      if (p < -3) p += total;
+      const visible = Math.abs(p) <= 2;
+      const z = p === 0 ? 5 : (Math.abs(p) === 1 ? 4 : (Math.abs(p) === 2 ? 3 : 1));
+      const op = !visible ? 0 : (Math.abs(p) === 2 ? 0.42 : (Math.abs(p) === 1 ? 0.74 : 1));
+      const tr = visible ? tf[String(p)] : (p > 0 ? 'translateX(440px) scale(0.65)' : 'translateX(-440px) scale(0.65)');
       return {
         onClick: () => {
           if (i === active) {
@@ -764,7 +719,7 @@ class Component extends DCLogic {
             this.go(i);
           }
         },
-        style: base + `background:#121215 url('${item.img}') center/cover no-repeat;transform:${tf[String(p)]};z-index:${z};opacity:${op};`
+        style: base + `background:#121215 url('${item.img}') center/cover no-repeat;transform:${tr};z-index:${z};opacity:${op};pointer-events:${visible ? 'auto' : 'none'};`
       };
     });
 
@@ -773,108 +728,40 @@ class Component extends DCLogic {
       style: `width:${i === active ? '22px' : '6px'};height:6px;border-radius:99px;border:none;cursor:pointer;padding:0;transition:all .35s ease;background:${i === active ? '#f5f5f7' : 'rgba(255,255,255,0.24)'};`
     }));
 
-    const activeItem = carouselItems[active] || carouselItems[2];
+    const activeItem = carouselItems[active] || carouselItems[0];
 
-    const allCases = [
-      {
-        cat: 'ads',
-        tag: 'Рекламный дизайн · Серия',
-        title: 'Коллекция рекламных макетов PE/ACH',
-        desc: 'Серия рекламных макетов для брендов: одежда, гастрономия, кофейня, барбершоп и уход за кожей.',
-        img: 'assets/portfolio/ad-collection-board.jpg',
-        fitContain: true
-      },
-      {
-        cat: 'web',
-        tag: 'Веб-дизайн · Продуктовый сайт',
-        title: 'ANDROMEDA — лендинг платформы',
-        desc: 'Продуктовый сайт с выстроенным позиционированием, чистой иерархией и подачей функционала.',
-        img: 'assets/portfolio/andromeda-landing.jpg',
-        liveUrl: 'https://orbitum.trade'
-      },
-      {
-        cat: 'web',
-        tag: 'UI/UX · Веб-приложение',
-        title: 'ORBITUM — аналитический интерфейс',
-        desc: 'Многомодульный веб-интерфейс: карта ликвидности, аналитика активов, графики и торговые сессии.',
-        img: 'assets/portfolio/andromeda-dashboard.jpg',
-        liveUrl: 'https://orbitum.trade'
-      },
-      {
-        cat: 'brand',
-        tag: 'Брендинг · Презентация 10 стр.',
-        title: 'Кафе «Миндаль» — фирменный стиль',
-        desc: 'Айдентика заведения под ключ: знак, цветовая палитра, меню, вывеска, упаковка и стратегия.',
-        img: 'assets/portfolio/mindal-cover.jpg',
-        directUrl: 'assets/portfolio/mindal-brandbook.pdf'
-      }
-    ];
-
-    const filterDefs = [
-      { id: 'all', label: 'Все' },
-      { id: 'ads', label: 'Креативы' },
-      { id: 'web', label: 'Сайты и UI' },
-      { id: 'brand', label: 'Брендинг' }
-    ];
-
-    const filterTabs = filterDefs.map(t => {
-      const isAct = this.state.filter === t.id;
-      return {
-        label: t.label,
-        onClick: () => this.setState({ filter: t.id }),
-        style: `cursor:pointer;border-radius:980px;padding:7px 13px;font-family:var(--sf);font-size:12.5px;font-weight:500;border:none;white-space:nowrap;transition:all .2s ease;background:${isAct ? '#f5f5f7' : 'transparent'};color:${isAct ? '#000000' : '#a1a1a6'};`
-      };
-    });
-
-    const filteredCases = allCases
-      .filter(c => this.state.filter === 'all' || c.cat === this.state.filter)
-      .map(c => ({
-        ...c,
-        imgStyle: `width:100%;height:100%;background:#0e0e11 url('${c.img}') center/${c.fitContain ? 'contain' : 'cover'} no-repeat;`,
-        onClick: () => this.openCaseModal(c)
-      }));
-
-    const rawPosters = [
-      { title: 'Nord Form', niche: 'Streetwear', img: 'assets/portfolio/ad-nordform.jpg', desc: 'Твой образ не должен сливаться с лентой. Капсула для тех, кого замечают первым.' },
-      { title: 'Forno Bianco', niche: 'Доставка', img: 'assets/portfolio/ad-forno.jpg', desc: 'Ты не обязан готовить сегодня. Доставка за 30 минут — без компромиссов на вкус.' },
-      { title: 'Black Oak', niche: 'Барбершоп', img: 'assets/portfolio/ad-blackoak.jpg', desc: 'Когда последний раз на тебя смотрели дольше секунды?' },
-      { title: 'Roastery 17', niche: 'Кофейня', img: 'assets/portfolio/ad-roastery.jpg', desc: 'Фисташковый сезон закроется раньше, чем ты успеешь попробовать.' }
-    ];
-
-    const posters = rawPosters.map(p => ({
+    const posters = carouselItems.map(p => ({
       ...p,
-      imgStyle: `width:100%;aspect-ratio:3/4;background:#121215 url('${p.img}') center/cover no-repeat;`,
-      onClick: () => this.openCaseModal({ img: p.img, title: p.title, tag: 'Рекламный макет · ' + p.niche, desc: p.desc })
+      imgStyle: `width:100%;aspect-ratio:4/5;background:#121215 url('${p.img}') center/cover no-repeat;`,
+      onClick: () => this.openCaseModal({ img: p.img, title: p.title, tag: 'Рекламный креатив · ' + p.niche, desc: p.hook })
     }));
 
     const modalImgStyle = this.state.modalImg
-      ? `width:100%;height:64dvh;background:#08080a url('${this.state.modalImg}') center/contain no-repeat;`
-      : 'width:100%;height:64dvh;background:#08080a;';
+      ? `width:100%;height:66dvh;background:#08080a url('${this.state.modalImg}') center/contain no-repeat;`
+      : 'width:100%;height:66dvh;background:#08080a;';
 
     return {
-      cards, dots, filterTabs, filteredCases, posters, modalImgStyle,
+      cards, dots, posters, modalImgStyle,
       activePosterTitle: activeItem.title,
       activePosterHook: activeItem.hook,
-      prevCard: () => this.setState(s => ({ active: (s.active + 4) % 5 })),
-      nextCard: () => this.setState(s => ({ active: (s.active + 1) % 5 })),
+      prevCard: () => this.setState(s => ({ active: (s.active + total - 1) % total })),
+      nextCard: () => this.setState(s => ({ active: (s.active + 1) % total })),
       menuOpen: this.state.menuOpen,
       modalOpen: this.state.modalOpen,
       modalTitle: this.state.modalTitle,
       modalTag: this.state.modalTag,
       modalDesc: this.state.modalDesc,
-      modalHasLink: !!this.state.modalLink,
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
       closeMenu: () => this.setState({ menuOpen: false }),
       closeModal: () => this.setState({ modalOpen: false }),
       stopProp: (e) => { if (e && e.stopPropagation) e.stopPropagation(); },
-      openModalLink: () => { if (this.state.modalLink) window.open(this.state.modalLink, '_blank', 'noopener,noreferrer'); },
-      openHeroPoster1: () => this.openCaseModal({ img: 'assets/portfolio/ad-nordform.jpg', title: 'Nord Form', tag: 'Рекламный макет · Streetwear', desc: 'Твой образ не должен сливаться с лентой.' }),
-      openHeroPoster2: () => this.openCaseModal({ img: 'assets/portfolio/ad-roastery.jpg', title: 'Roastery 17', tag: 'Рекламный макет · Кофейня', desc: 'Фисташковый сезон закроется раньше, чем ты успеешь попробовать.' }),
-      openHeroPoster3: () => this.openCaseModal({ img: 'assets/portfolio/ad-blackoak.jpg', title: 'Black Oak', tag: 'Рекламный макет · Барбершоп', desc: 'Когда последний раз на тебя смотрели дольше секунды?' }),
+      openHeroPoster1: () => this.openCaseModal({ img: 'assets/creatives/bali-winter.jpg', title: 'Приватные виллы', tag: 'Рекламный креатив · Туризм', desc: 'Смени -15° на +30° · Приватные виллы на Бали и Пхукете.' }),
+      openHeroPoster2: () => this.openCaseModal({ img: 'assets/creatives/img-0537.png', title: 'B2B-продажи', tag: 'Рекламный креатив · Консалтинг', desc: '+2,4 млн ₽ за 60 дней — кейс пересборки отдела продаж.' }),
+      openHeroPoster3: () => this.openCaseModal({ img: 'assets/creatives/img-0535.png', title: 'Performance-реклама', tag: 'Рекламный креатив · Маркетинг', desc: 'Как делать рекламу, которая окупается ×3.' }),
       onEnter: () => this.setState({ hover: true }),
       onLeave: () => this.setState({ hover: false }),
       navHome: () => this.scrollToId('top'),
-      navPortfolio: () => this.scrollToId('portfolio'),
+      navWorks: () => this.scrollToId('creative'),
       navLogic: () => this.scrollToId('logic'),
       navPricing: () => this.scrollToId('pricing'),
       navProcess: () => this.scrollToId('process'),
