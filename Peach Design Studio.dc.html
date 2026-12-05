@@ -48,6 +48,7 @@
     ::selection{background:#f5f5f7;color:#000;}
 
     .wrap{width:100%;max-width:1160px;margin:0 auto;padding:0 clamp(20px,4vw,40px);}
+    .wrap-hero{width:100%;max-width:1240px;margin:0 auto;padding:0 clamp(16px,3vw,32px);position:relative;z-index:1;}
 
     @keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
     .enter-1{animation:fadeUp .7s cubic-bezier(.22,.61,.36,1) both;}
@@ -108,20 +109,33 @@
       background:radial-gradient(680px circle at var(--mx) var(--my),rgba(255,255,255,0.078) 0%,rgba(255,255,255,0.024) 36%,rgba(0,0,0,0) 72%);
       will-change:background;
     }
-    #top > .wrap{position:relative;z-index:1;}
+    #top > .wrap,#top > .wrap-hero{position:relative;z-index:1;}
     .hero-mosaic{
-      display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;
-      max-width:980px;margin:42px auto 0;
+      display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;
+      max-width:1176px;margin:34px auto 0;
     }
     .mosaic-tile{
-      position:relative;aspect-ratio:1/1;border-radius:16px;overflow:hidden;
-      background:var(--card);border:1px solid rgba(255,255,255,0.11);
-      box-shadow:0 18px 44px rgba(0,0,0,0.65);
-      cursor:pointer;transition:transform .38s cubic-bezier(.22,.61,.36,1),border-color .28s ease,box-shadow .35s ease;
+      position:relative;aspect-ratio:224/300;border-radius:14px;overflow:hidden;
+      background:#0e0e11;
+      box-shadow:0 0 0 1px rgba(255,255,255,0.12),0 18px 44px rgba(0,0,0,0.68);
+      cursor:pointer;transition:transform .32s cubic-bezier(.22,.61,.36,1),box-shadow .28s ease;
     }
-    .mosaic-tile:hover{transform:translateY(-5px) scale(1.025);border-color:rgba(255,255,255,0.38);box-shadow:0 26px 56px rgba(0,0,0,0.82);z-index:3;}
-    .mosaic-img{width:100%;height:100%;transition:transform .5s cubic-bezier(.22,.61,.36,1);}
-    .mosaic-tile:hover .mosaic-img{transform:scale(1.04);}
+    .mosaic-tile:hover{
+      transform:translateY(-5px);
+      box-shadow:0 0 0 1px rgba(255,255,255,0.36),0 26px 56px rgba(0,0,0,0.85);
+      z-index:3;
+    }
+    .mosaic-img{width:100%;height:100%;background-size:100% 100%;background-position:center;background-repeat:no-repeat;}
+    .m-werk{background-image:url('assets/creatives/thumbs/werk-detailing-448.jpg');background-image:-webkit-image-set(url('assets/creatives/thumbs/werk-detailing-224.jpg') 1x,url('assets/creatives/thumbs/werk-detailing-336.jpg') 1.5x,url('assets/creatives/thumbs/werk-detailing-448.jpg') 2x,url('assets/creatives/thumbs/werk-detailing-560.jpg') 3x);background-image:image-set(url('assets/creatives/thumbs/werk-detailing-224.jpg') 1x,url('assets/creatives/thumbs/werk-detailing-336.jpg') 1.5x,url('assets/creatives/thumbs/werk-detailing-448.jpg') 2x,url('assets/creatives/thumbs/werk-detailing-560.jpg') 3x);}
+    .m-kontur{background-image:url('assets/creatives/thumbs/kontur-smas-448.jpg');background-image:-webkit-image-set(url('assets/creatives/thumbs/kontur-smas-224.jpg') 1x,url('assets/creatives/thumbs/kontur-smas-336.jpg') 1.5x,url('assets/creatives/thumbs/kontur-smas-448.jpg') 2x,url('assets/creatives/thumbs/kontur-smas-560.jpg') 3x);background-image:image-set(url('assets/creatives/thumbs/kontur-smas-224.jpg') 1x,url('assets/creatives/thumbs/kontur-smas-336.jpg') 1.5x,url('assets/creatives/thumbs/kontur-smas-448.jpg') 2x,url('assets/creatives/thumbs/kontur-smas-560.jpg') 3x);}
+    .m-blanc{background-image:url('assets/creatives/thumbs/blanc-dental-448.jpg');background-image:-webkit-image-set(url('assets/creatives/thumbs/blanc-dental-224.jpg') 1x,url('assets/creatives/thumbs/blanc-dental-336.jpg') 1.5x,url('assets/creatives/thumbs/blanc-dental-448.jpg') 2x,url('assets/creatives/thumbs/blanc-dental-560.jpg') 3x);background-image:image-set(url('assets/creatives/thumbs/blanc-dental-224.jpg') 1x,url('assets/creatives/thumbs/blanc-dental-336.jpg') 1.5x,url('assets/creatives/thumbs/blanc-dental-448.jpg') 2x,url('assets/creatives/thumbs/blanc-dental-560.jpg') 3x);}
+    .m-fluent{background-image:url('assets/creatives/thumbs/the-fluent-448.jpg');background-image:-webkit-image-set(url('assets/creatives/thumbs/the-fluent-224.jpg') 1x,url('assets/creatives/thumbs/the-fluent-336.jpg') 1.5x,url('assets/creatives/thumbs/the-fluent-448.jpg') 2x,url('assets/creatives/thumbs/the-fluent-560.jpg') 3x);background-image:image-set(url('assets/creatives/thumbs/the-fluent-224.jpg') 1x,url('assets/creatives/thumbs/the-fluent-336.jpg') 1.5x,url('assets/creatives/thumbs/the-fluent-448.jpg') 2x,url('assets/creatives/thumbs/the-fluent-560.jpg') 3x);}
+    .m-marina{background-image:url('assets/creatives/thumbs/marina-crest-448.jpg');background-image:-webkit-image-set(url('assets/creatives/thumbs/marina-crest-224.jpg') 1x,url('assets/creatives/thumbs/marina-crest-336.jpg') 1.5x,url('assets/creatives/thumbs/marina-crest-448.jpg') 2x,url('assets/creatives/thumbs/marina-crest-560.jpg') 3x);background-image:image-set(url('assets/creatives/thumbs/marina-crest-224.jpg') 1x,url('assets/creatives/thumbs/marina-crest-336.jpg') 1.5x,url('assets/creatives/thumbs/marina-crest-448.jpg') 2x,url('assets/creatives/thumbs/marina-crest-560.jpg') 3x);}
+    .m-base{background-image:url('assets/creatives/thumbs/base-club-448.jpg');background-image:-webkit-image-set(url('assets/creatives/thumbs/base-club-224.jpg') 1x,url('assets/creatives/thumbs/base-club-336.jpg') 1.5x,url('assets/creatives/thumbs/base-club-448.jpg') 2x,url('assets/creatives/thumbs/base-club-560.jpg') 3x);background-image:image-set(url('assets/creatives/thumbs/base-club-224.jpg') 1x,url('assets/creatives/thumbs/base-club-336.jpg') 1.5x,url('assets/creatives/thumbs/base-club-448.jpg') 2x,url('assets/creatives/thumbs/base-club-560.jpg') 3x);}
+    .m-andaman{background-image:url('assets/creatives/thumbs/andaman-448.jpg');background-image:-webkit-image-set(url('assets/creatives/thumbs/andaman-224.jpg') 1x,url('assets/creatives/thumbs/andaman-336.jpg') 1.5x,url('assets/creatives/thumbs/andaman-448.jpg') 2x,url('assets/creatives/thumbs/andaman-560.jpg') 3x);background-image:image-set(url('assets/creatives/thumbs/andaman-224.jpg') 1x,url('assets/creatives/thumbs/andaman-336.jpg') 1.5x,url('assets/creatives/thumbs/andaman-448.jpg') 2x,url('assets/creatives/thumbs/andaman-560.jpg') 3x);}
+    .m-vera{background-image:url('assets/creatives/thumbs/vera-swiss-448.jpg');background-image:-webkit-image-set(url('assets/creatives/thumbs/vera-swiss-224.jpg') 1x,url('assets/creatives/thumbs/vera-swiss-336.jpg') 1.5x,url('assets/creatives/thumbs/vera-swiss-448.jpg') 2x,url('assets/creatives/thumbs/vera-swiss-560.jpg') 3x);background-image:image-set(url('assets/creatives/thumbs/vera-swiss-224.jpg') 1x,url('assets/creatives/thumbs/vera-swiss-336.jpg') 1.5x,url('assets/creatives/thumbs/vera-swiss-448.jpg') 2x,url('assets/creatives/thumbs/vera-swiss-560.jpg') 3x);}
+    .m-shift{background-image:url('assets/creatives/thumbs/shift-academy-448.jpg');background-image:-webkit-image-set(url('assets/creatives/thumbs/shift-academy-224.jpg') 1x,url('assets/creatives/thumbs/shift-academy-336.jpg') 1.5x,url('assets/creatives/thumbs/shift-academy-448.jpg') 2x,url('assets/creatives/thumbs/shift-academy-560.jpg') 3x);background-image:image-set(url('assets/creatives/thumbs/shift-academy-224.jpg') 1x,url('assets/creatives/thumbs/shift-academy-336.jpg') 1.5x,url('assets/creatives/thumbs/shift-academy-448.jpg') 2x,url('assets/creatives/thumbs/shift-academy-560.jpg') 3x);}
+    .m-synth{background-image:url('assets/creatives/thumbs/synth-lab-448.jpg');background-image:-webkit-image-set(url('assets/creatives/thumbs/synth-lab-224.jpg') 1x,url('assets/creatives/thumbs/synth-lab-336.jpg') 1.5x,url('assets/creatives/thumbs/synth-lab-448.jpg') 2x,url('assets/creatives/thumbs/synth-lab-560.jpg') 3x);background-image:image-set(url('assets/creatives/thumbs/synth-lab-224.jpg') 1x,url('assets/creatives/thumbs/synth-lab-336.jpg') 1.5x,url('assets/creatives/thumbs/synth-lab-448.jpg') 2x,url('assets/creatives/thumbs/synth-lab-560.jpg') 3x);}
 
     /* Showcase Anatomy Cards (2-col on desktop, split artwork + 1-sec logic) */
     .anatomy-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;}
@@ -135,11 +149,10 @@
     .anatomy-card:hover{background:var(--card-hover);border-color:rgba(255,255,255,0.22);transform:translateY(-3px);}
     .anatomy-art-wrap{
       border-radius:16px;overflow:hidden;background:#0a0a0c;
-      border:1px solid rgba(255,255,255,0.07);
-      aspect-ratio:3/4;width:100%;align-self:center;
+      box-shadow:0 0 0 1px rgba(255,255,255,0.08);
+      aspect-ratio:224/300;width:100%;align-self:center;
     }
-    .anatomy-art{width:100%;height:100%;transition:transform .5s cubic-bezier(.22,.61,.36,1);}
-    .anatomy-card:hover .anatomy-art{transform:scale(1.028);}
+    .anatomy-art{width:100%;height:100%;background-size:100% 100%;background-position:center;background-repeat:no-repeat;}
     .anatomy-body{padding:10px 8px 10px 2px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;min-width:0;}
     .anatomy-points{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--line);}
     .anatomy-row{padding:10px 0;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:3px;}
@@ -185,6 +198,10 @@
       .footer-cols{grid-template-columns:1fr !important;gap:28px !important;}
     }
 
+    @media (max-width:860px){
+      .hero-mosaic{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:12px !important;max-width:480px !important;margin-top:30px !important;}
+    }
+
     @media (max-width:820px){
       .nav-links,.desk-tg-btn{display:none !important;}
       .mob-menu-btn{display:inline-flex !important;}
@@ -192,8 +209,8 @@
     }
 
     @media (max-width:720px){
-      .hero-mosaic{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:10px !important;margin-top:34px !important;}
-      .mosaic-tile{border-radius:14px !important;}
+      .hero-mosaic{gap:10px !important;}
+      .mosaic-tile{border-radius:12px !important;}
       .anatomy-card{grid-template-columns:1fr !important;gap:16px !important;padding:14px !important;}
       .anatomy-body{padding:4px 4px 8px !important;}
       .bento-2{grid-template-columns:1fr !important;}
@@ -241,14 +258,14 @@
   </sc-if>
 
   <!-- HERO: Apple Pro Space Black Keynote Stage -->
-  <section id="top" data-screen-label="Hero" style="padding:94px 0 80px;background:radial-gradient(60% 45% at 50% 14%,rgba(255,255,255,0.035) 0%,rgba(0,0,0,0) 75%);">
+  <section id="top" data-screen-label="Hero" style="padding:78px 0 74px;background:radial-gradient(60% 45% at 50% 14%,rgba(255,255,255,0.035) 0%,rgba(0,0,0,0) 75%);">
     <div class="hero-spotlight" aria-hidden="true"></div>
-    <div class="wrap" style="text-align:center;">
-      <p class="eyebrow enter-1">Студия рекламного дизайна</p>
-      <h1 class="title-grad enter-2" style="margin:0 auto 18px;max-width:960px;font-size:clamp(34px,4.6vw,58px);font-weight:600;letter-spacing:-0.032em;line-height:1.06;">
+    <div class="wrap-hero" style="text-align:center;">
+      <p class="eyebrow enter-1" style="margin:0 0 10px;">Студия рекламного дизайна</p>
+      <h1 class="title-grad enter-2" style="margin:0 auto 14px;max-width:960px;font-size:clamp(32px,4.2vw,54px);font-weight:600;letter-spacing:-0.032em;line-height:1.06;">
         Рекламные креативы,<br>которые невозможно пролистать.
       </h1>
-      <p class="enter-3" style="margin:0 auto 28px;max-width:580px;font-size:clamp(15px,1.25vw,18px);line-height:1.48;color:var(--txt-muted);font-weight:400;letter-spacing:-0.01em;">
+      <p class="enter-3" style="margin:0 auto 24px;max-width:580px;font-size:clamp(15px,1.2vw,17.5px);line-height:1.48;color:var(--txt-muted);font-weight:400;letter-spacing:-0.01em;">
         Каждый макет строится на психологии внимания, визуальной метафоре и точном оффере. Запуск новой партии за 2–4 дня.
       </p>
       <div class="hero-btns enter-3" style="display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;">
@@ -256,13 +273,18 @@
         <button class="btn-secondary" onClick="{{ navWorks }}">Смотреть разборы</button>
       </div>
 
-      <!-- 5x2 UNIFORM SQUARE COLLAGE OF ALL 10 CREATIVES -->
+      <!-- 5x2 FULL UNCROPPED CREATIVES COLLAGE (EXACT 224:300 PIXEL-SHARP IMAGE-SET) -->
       <div class="hero-mosaic enter-4">
-        <sc-for list="{{ heroMosaic }}" as="tile" hint-placeholder-count="10">
-          <div class="mosaic-tile" onClick="{{ tile.onClick }}" title="{{ tile.brand }}">
-            <div class="mosaic-img" style="{{ tile.imgStyle }}"></div>
-          </div>
-        </sc-for>
+        <div class="mosaic-tile" onClick="{{ openHero0 }}" title="WERK DETAILING"><div class="mosaic-img m-werk"></div></div>
+        <div class="mosaic-tile" onClick="{{ openHero1 }}" title="KONTUR CLINIC"><div class="mosaic-img m-kontur"></div></div>
+        <div class="mosaic-tile" onClick="{{ openHero2 }}" title="BLANC DENTAL"><div class="mosaic-img m-blanc"></div></div>
+        <div class="mosaic-tile" onClick="{{ openHero3 }}" title="THE FLUENT"><div class="mosaic-img m-fluent"></div></div>
+        <div class="mosaic-tile" onClick="{{ openHero4 }}" title="MARINA CREST"><div class="mosaic-img m-marina"></div></div>
+        <div class="mosaic-tile" onClick="{{ openHero5 }}" title="BASE CLUB"><div class="mosaic-img m-base"></div></div>
+        <div class="mosaic-tile" onClick="{{ openHero6 }}" title="ANDAMAN RESIDENCES"><div class="mosaic-img m-andaman"></div></div>
+        <div class="mosaic-tile" onClick="{{ openHero7 }}" title="КЛИНИКА VERA"><div class="mosaic-img m-vera"></div></div>
+        <div class="mosaic-tile" onClick="{{ openHero8 }}" title="SHIFT"><div class="mosaic-img m-shift"></div></div>
+        <div class="mosaic-tile" onClick="{{ openHero9 }}" title="SYNTH LAB"><div class="mosaic-img m-synth"></div></div>
       </div>
     </div>
   </section>
@@ -791,42 +813,31 @@ class Component extends DCLogic {
 
     const filteredCreatives = creatives
       .filter(c => this.state.filter === 'all' || c.cat === this.state.filter)
-      .map(c => ({
-        ...c,
-        imgStyle: `background:#0a0a0c url('${c.img}') center/cover no-repeat;`,
-        onClick: () => this.openCreativeModal(c)
-      }));
-
-    /* Alternating dark/light 5x2 visual rhythm for uniform square Hero collage */
-    const mosaicOrder = [
-      { idx: 1, pos: 'center 38%' },                     /* WERK (dark) */
-      { idx: 2, pos: 'center 46%' },                     /* KONTUR (light) */
-      { idx: 0, pos: 'center 46%' },                     /* BLANC (dark) */
-      { idx: 3, pos: 'center 38%' },                     /* THE FLUENT (light) */
-      { idx: 5, pos: 'center 42%' },                     /* MARINA CREST (dark) */
-      { idx: 4, pos: 'center 6%' },                      /* BASE CLUB (light) */
-      { idx: 6, pos: 'center 42%' },                     /* ANDAMAN (dark) */
-      { idx: 7, pos: 'center 0%', size: '108% auto' },   /* VERA (light editorial portrait) */
-      { idx: 8, pos: 'center 0%' },                      /* SHIFT (dark) */
-      { idx: 9, pos: 'center 36%' }                      /* SYNTH LAB (light) */
-    ];
-
-    const heroMosaic = mosaicOrder.map(m => {
-      const c = creatives[m.idx];
-      const bgSize = m.size || 'cover';
-      return {
-        brand: c.brand,
-        imgStyle: `background:#121215 url('${c.img}') ${m.pos}/${bgSize} no-repeat;`,
-        onClick: () => this.openCreativeModal(c)
-      };
-    });
+      .map(c => {
+        const slug = c.img.replace('assets/creatives/', '').replace('.jpg', '');
+        return {
+          ...c,
+          imgStyle: `background-color:#0a0a0c;background-image:image-set(url('assets/creatives/thumbs/${slug}-336.jpg') 1x,url('assets/creatives/thumbs/${slug}-448.jpg') 1.5x,url('assets/creatives/thumbs/${slug}-560.jpg') 2x,url('${c.img}') 3x);`,
+          onClick: () => this.openCreativeModal(c)
+        };
+      });
 
     const modalImgStyle = this.state.modalImg
-      ? `width:100%;aspect-ratio:3/4;max-height:74dvh;background:#08080a url('${this.state.modalImg}') center/contain no-repeat;`
-      : 'width:100%;aspect-ratio:3/4;background:#08080a;';
+      ? `width:100%;aspect-ratio:224/300;max-height:74dvh;background:#08080a url('${this.state.modalImg}') center/contain no-repeat;`
+      : 'width:100%;aspect-ratio:224/300;background:#08080a;';
 
     return {
-      filterTabs, filteredCreatives, heroMosaic, modalImgStyle,
+      filterTabs, filteredCreatives, modalImgStyle,
+      openHero0: () => this.openCreativeModal(creatives[1]),
+      openHero1: () => this.openCreativeModal(creatives[2]),
+      openHero2: () => this.openCreativeModal(creatives[0]),
+      openHero3: () => this.openCreativeModal(creatives[3]),
+      openHero4: () => this.openCreativeModal(creatives[5]),
+      openHero5: () => this.openCreativeModal(creatives[4]),
+      openHero6: () => this.openCreativeModal(creatives[6]),
+      openHero7: () => this.openCreativeModal(creatives[7]),
+      openHero8: () => this.openCreativeModal(creatives[8]),
+      openHero9: () => this.openCreativeModal(creatives[9]),
       menuOpen: this.state.menuOpen,
       modalOpen: this.state.modalOpen,
       modalMeta: this.state.modalMeta,
