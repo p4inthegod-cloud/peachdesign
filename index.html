@@ -9,10 +9,10 @@
 <x-dc>
 <helmet>
   <title>PE/ACH — Студия рекламного дизайна</title>
-  <meta name="description" content="Студия рекламного дизайна PE/ACH. Рекламные креативы с продуманной психологией внимания и конверсии для бизнеса и трафик-команд.">
+  <meta name="description" content="Студия рекламного дизайна PE/ACH. Сильные рекламные креативы для бизнеса, таргетологов и трафик-команд. 18 готовых работ по нишам.">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <meta property="og:title" content="PE/ACH — Студия рекламного дизайна">
-  <meta property="og:description" content="Рекламные креативы, которые невозможно пролистать. Витрина работ с разбором логики конверсии.">
+  <meta property="og:description" content="Рекламные креативы, которые невозможно пролистать. Портфолио студии по нишам.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
@@ -48,7 +48,7 @@
     ::selection{background:#f5f5f7;color:#000;}
 
     .wrap{width:100%;max-width:1160px;margin:0 auto;padding:0 clamp(20px,4vw,40px);}
-    .wrap-hero{width:100%;max-width:1240px;margin:0 auto;padding:0 clamp(16px,3vw,32px);position:relative;z-index:1;}
+    .wrap-wall{width:100%;max-width:1416px;margin:0 auto;padding:0 clamp(16px,2.5vw,32px);position:relative;z-index:1;}
 
     @keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
     .enter-1{animation:fadeUp .7s cubic-bezier(.22,.61,.36,1) both;}
@@ -109,56 +109,78 @@
       background:radial-gradient(680px circle at var(--mx) var(--my),rgba(255,255,255,0.078) 0%,rgba(255,255,255,0.024) 36%,rgba(0,0,0,0) 72%);
       will-change:background;
     }
-    #top > .wrap,#top > .wrap-hero{position:relative;z-index:1;}
-    .hero-mosaic{
-      display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;
-      max-width:1176px;margin:34px auto 0;
+    #top > .wrap,#top > .wrap-wall{position:relative;z-index:1;}
+    .hero-wall-stage{
+      position:relative;margin:40px auto 0;
+      background:radial-gradient(66% 52% at 50% 42%,rgba(255,255,255,0.058) 0%,rgba(0,0,0,0) 74%);
     }
-    .mosaic-tile{
-      position:relative;aspect-ratio:224/300;border-radius:14px;overflow:hidden;
+    .hero-wall{
+      display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;
+      align-items:start;max-width:1352px;margin:0 auto;padding:6px 0 46px;
+    }
+    .wall-card{
+      position:relative;aspect-ratio:212/284;border-radius:14px;overflow:hidden;
       background:#0e0e11;
-      box-shadow:0 0 0 1px rgba(255,255,255,0.12),0 18px 44px rgba(0,0,0,0.68);
-      cursor:pointer;transition:transform .32s cubic-bezier(.22,.61,.36,1),box-shadow .28s ease;
+      box-shadow:0 0 0 1px rgba(255,255,255,0.12),0 20px 46px rgba(0,0,0,0.72);
+      cursor:pointer;
+      transform:translateY(var(--y,0px));
+      transition:transform .34s cubic-bezier(.22,.61,.36,1),box-shadow .28s ease,opacity .32s ease,filter .32s ease;
     }
-    .mosaic-tile:hover{
-      transform:translateY(-5px);
-      box-shadow:0 0 0 1px rgba(255,255,255,0.36),0 26px 56px rgba(0,0,0,0.85);
-      z-index:3;
+    .wall-card:nth-child(6n+1){--y:26px;}
+    .wall-card:nth-child(6n+2){--y:0px;}
+    .wall-card:nth-child(6n+3){--y:38px;}
+    .wall-card:nth-child(6n+4){--y:10px;}
+    .wall-card:nth-child(6n+5){--y:32px;}
+    .wall-card:nth-child(6n+6){--y:4px;}
+    @media (hover:hover){
+      .hero-wall:hover .wall-card:not(:hover){opacity:0.46;filter:saturate(0.75);}
+      .wall-card:hover{
+        transform:translateY(calc(var(--y,0px) - 6px));
+        box-shadow:0 0 0 1.5px rgba(255,255,255,0.46),0 28px 64px rgba(0,0,0,0.92);
+        z-index:4;opacity:1;filter:none;
+      }
     }
-    .mosaic-img{width:100%;height:100%;background-size:100% 100%;background-position:center;background-repeat:no-repeat;}
-    .m-werk{background-image:url('assets/creatives/thumbs/werk-detailing-448.jpg');background-image:-webkit-image-set(url('assets/creatives/thumbs/werk-detailing-224.jpg') 1x,url('assets/creatives/thumbs/werk-detailing-336.jpg') 1.5x,url('assets/creatives/thumbs/werk-detailing-448.jpg') 2x,url('assets/creatives/thumbs/werk-detailing-560.jpg') 3x);background-image:image-set(url('assets/creatives/thumbs/werk-detailing-224.jpg') 1x,url('assets/creatives/thumbs/werk-detailing-336.jpg') 1.5x,url('assets/creatives/thumbs/werk-detailing-448.jpg') 2x,url('assets/creatives/thumbs/werk-detailing-560.jpg') 3x);}
-    .m-kontur{background-image:url('assets/creatives/thumbs/kontur-smas-448.jpg');background-image:-webkit-image-set(url('assets/creatives/thumbs/kontur-smas-224.jpg') 1x,url('assets/creatives/thumbs/kontur-smas-336.jpg') 1.5x,url('assets/creatives/thumbs/kontur-smas-448.jpg') 2x,url('assets/creatives/thumbs/kontur-smas-560.jpg') 3x);background-image:image-set(url('assets/creatives/thumbs/kontur-smas-224.jpg') 1x,url('assets/creatives/thumbs/kontur-smas-336.jpg') 1.5x,url('assets/creatives/thumbs/kontur-smas-448.jpg') 2x,url('assets/creatives/thumbs/kontur-smas-560.jpg') 3x);}
-    .m-blanc{background-image:url('assets/creatives/thumbs/blanc-dental-448.jpg');background-image:-webkit-image-set(url('assets/creatives/thumbs/blanc-dental-224.jpg') 1x,url('assets/creatives/thumbs/blanc-dental-336.jpg') 1.5x,url('assets/creatives/thumbs/blanc-dental-448.jpg') 2x,url('assets/creatives/thumbs/blanc-dental-560.jpg') 3x);background-image:image-set(url('assets/creatives/thumbs/blanc-dental-224.jpg') 1x,url('assets/creatives/thumbs/blanc-dental-336.jpg') 1.5x,url('assets/creatives/thumbs/blanc-dental-448.jpg') 2x,url('assets/creatives/thumbs/blanc-dental-560.jpg') 3x);}
-    .m-fluent{background-image:url('assets/creatives/thumbs/the-fluent-448.jpg');background-image:-webkit-image-set(url('assets/creatives/thumbs/the-fluent-224.jpg') 1x,url('assets/creatives/thumbs/the-fluent-336.jpg') 1.5x,url('assets/creatives/thumbs/the-fluent-448.jpg') 2x,url('assets/creatives/thumbs/the-fluent-560.jpg') 3x);background-image:image-set(url('assets/creatives/thumbs/the-fluent-224.jpg') 1x,url('assets/creatives/thumbs/the-fluent-336.jpg') 1.5x,url('assets/creatives/thumbs/the-fluent-448.jpg') 2x,url('assets/creatives/thumbs/the-fluent-560.jpg') 3x);}
-    .m-marina{background-image:url('assets/creatives/thumbs/marina-crest-448.jpg');background-image:-webkit-image-set(url('assets/creatives/thumbs/marina-crest-224.jpg') 1x,url('assets/creatives/thumbs/marina-crest-336.jpg') 1.5x,url('assets/creatives/thumbs/marina-crest-448.jpg') 2x,url('assets/creatives/thumbs/marina-crest-560.jpg') 3x);background-image:image-set(url('assets/creatives/thumbs/marina-crest-224.jpg') 1x,url('assets/creatives/thumbs/marina-crest-336.jpg') 1.5x,url('assets/creatives/thumbs/marina-crest-448.jpg') 2x,url('assets/creatives/thumbs/marina-crest-560.jpg') 3x);}
-    .m-base{background-image:url('assets/creatives/thumbs/base-club-448.jpg');background-image:-webkit-image-set(url('assets/creatives/thumbs/base-club-224.jpg') 1x,url('assets/creatives/thumbs/base-club-336.jpg') 1.5x,url('assets/creatives/thumbs/base-club-448.jpg') 2x,url('assets/creatives/thumbs/base-club-560.jpg') 3x);background-image:image-set(url('assets/creatives/thumbs/base-club-224.jpg') 1x,url('assets/creatives/thumbs/base-club-336.jpg') 1.5x,url('assets/creatives/thumbs/base-club-448.jpg') 2x,url('assets/creatives/thumbs/base-club-560.jpg') 3x);}
-    .m-andaman{background-image:url('assets/creatives/thumbs/andaman-448.jpg');background-image:-webkit-image-set(url('assets/creatives/thumbs/andaman-224.jpg') 1x,url('assets/creatives/thumbs/andaman-336.jpg') 1.5x,url('assets/creatives/thumbs/andaman-448.jpg') 2x,url('assets/creatives/thumbs/andaman-560.jpg') 3x);background-image:image-set(url('assets/creatives/thumbs/andaman-224.jpg') 1x,url('assets/creatives/thumbs/andaman-336.jpg') 1.5x,url('assets/creatives/thumbs/andaman-448.jpg') 2x,url('assets/creatives/thumbs/andaman-560.jpg') 3x);}
-    .m-vera{background-image:url('assets/creatives/thumbs/vera-swiss-448.jpg');background-image:-webkit-image-set(url('assets/creatives/thumbs/vera-swiss-224.jpg') 1x,url('assets/creatives/thumbs/vera-swiss-336.jpg') 1.5x,url('assets/creatives/thumbs/vera-swiss-448.jpg') 2x,url('assets/creatives/thumbs/vera-swiss-560.jpg') 3x);background-image:image-set(url('assets/creatives/thumbs/vera-swiss-224.jpg') 1x,url('assets/creatives/thumbs/vera-swiss-336.jpg') 1.5x,url('assets/creatives/thumbs/vera-swiss-448.jpg') 2x,url('assets/creatives/thumbs/vera-swiss-560.jpg') 3x);}
-    .m-shift{background-image:url('assets/creatives/thumbs/shift-academy-448.jpg');background-image:-webkit-image-set(url('assets/creatives/thumbs/shift-academy-224.jpg') 1x,url('assets/creatives/thumbs/shift-academy-336.jpg') 1.5x,url('assets/creatives/thumbs/shift-academy-448.jpg') 2x,url('assets/creatives/thumbs/shift-academy-560.jpg') 3x);background-image:image-set(url('assets/creatives/thumbs/shift-academy-224.jpg') 1x,url('assets/creatives/thumbs/shift-academy-336.jpg') 1.5x,url('assets/creatives/thumbs/shift-academy-448.jpg') 2x,url('assets/creatives/thumbs/shift-academy-560.jpg') 3x);}
-    .m-synth{background-image:url('assets/creatives/thumbs/synth-lab-448.jpg');background-image:-webkit-image-set(url('assets/creatives/thumbs/synth-lab-224.jpg') 1x,url('assets/creatives/thumbs/synth-lab-336.jpg') 1.5x,url('assets/creatives/thumbs/synth-lab-448.jpg') 2x,url('assets/creatives/thumbs/synth-lab-560.jpg') 3x);background-image:image-set(url('assets/creatives/thumbs/synth-lab-224.jpg') 1x,url('assets/creatives/thumbs/synth-lab-336.jpg') 1.5x,url('assets/creatives/thumbs/synth-lab-448.jpg') 2x,url('assets/creatives/thumbs/synth-lab-560.jpg') 3x);}
+    .wall-img{width:100%;height:100%;background-size:100% 100%;background-position:center;background-repeat:no-repeat;}
+    .w-werk{background-image:url('assets/creatives/thumbs/werk-detailing-424.jpg');background-image:-webkit-image-set(url('assets/creatives/thumbs/werk-detailing-212.jpg') 1x,url('assets/creatives/thumbs/werk-detailing-318.jpg') 1.5x,url('assets/creatives/thumbs/werk-detailing-424.jpg') 2x,url('assets/creatives/werk-detailing.jpg') 3x);background-image:image-set(url('assets/creatives/thumbs/werk-detailing-212.jpg') 1x,url('assets/creatives/thumbs/werk-detailing-318.jpg') 1.5x,url('assets/creatives/thumbs/werk-detailing-424.jpg') 2x,url('assets/creatives/werk-detailing.jpg') 3x);}
+    .w-monolith{background-image:url('assets/creatives/thumbs/monolith-studio-424.jpg');background-image:-webkit-image-set(url('assets/creatives/thumbs/monolith-studio-212.jpg') 1x,url('assets/creatives/thumbs/monolith-studio-318.jpg') 1.5x,url('assets/creatives/thumbs/monolith-studio-424.jpg') 2x,url('assets/creatives/monolith-studio.jpg') 3x);background-image:image-set(url('assets/creatives/thumbs/monolith-studio-212.jpg') 1x,url('assets/creatives/thumbs/monolith-studio-318.jpg') 1.5x,url('assets/creatives/thumbs/monolith-studio-424.jpg') 2x,url('assets/creatives/monolith-studio.jpg') 3x);}
+    .w-aura{background-image:url('assets/creatives/thumbs/aura-audio-424.jpg');background-image:-webkit-image-set(url('assets/creatives/thumbs/aura-audio-212.jpg') 1x,url('assets/creatives/thumbs/aura-audio-318.jpg') 1.5x,url('assets/creatives/thumbs/aura-audio-424.jpg') 2x,url('assets/creatives/aura-audio.jpg') 3x);background-image:image-set(url('assets/creatives/thumbs/aura-audio-212.jpg') 1x,url('assets/creatives/thumbs/aura-audio-318.jpg') 1.5x,url('assets/creatives/thumbs/aura-audio-424.jpg') 2x,url('assets/creatives/aura-audio.jpg') 3x);}
+    .w-fluent{background-image:url('assets/creatives/thumbs/the-fluent-424.jpg');background-image:-webkit-image-set(url('assets/creatives/thumbs/the-fluent-212.jpg') 1x,url('assets/creatives/thumbs/the-fluent-318.jpg') 1.5x,url('assets/creatives/thumbs/the-fluent-424.jpg') 2x,url('assets/creatives/the-fluent.jpg') 3x);background-image:image-set(url('assets/creatives/thumbs/the-fluent-212.jpg') 1x,url('assets/creatives/thumbs/the-fluent-318.jpg') 1.5x,url('assets/creatives/thumbs/the-fluent-424.jpg') 2x,url('assets/creatives/the-fluent.jpg') 3x);}
+    .w-blanc{background-image:url('assets/creatives/thumbs/blanc-dental-424.jpg');background-image:-webkit-image-set(url('assets/creatives/thumbs/blanc-dental-212.jpg') 1x,url('assets/creatives/thumbs/blanc-dental-318.jpg') 1.5x,url('assets/creatives/thumbs/blanc-dental-424.jpg') 2x,url('assets/creatives/blanc-dental.jpg') 3x);background-image:image-set(url('assets/creatives/thumbs/blanc-dental-212.jpg') 1x,url('assets/creatives/thumbs/blanc-dental-318.jpg') 1.5x,url('assets/creatives/thumbs/blanc-dental-424.jpg') 2x,url('assets/creatives/blanc-dental.jpg') 3x);}
+    .w-nude{background-image:url('assets/creatives/thumbs/nude-lab-424.jpg');background-image:-webkit-image-set(url('assets/creatives/thumbs/nude-lab-212.jpg') 1x,url('assets/creatives/thumbs/nude-lab-318.jpg') 1.5x,url('assets/creatives/thumbs/nude-lab-424.jpg') 2x,url('assets/creatives/nude-lab.jpg') 3x);background-image:image-set(url('assets/creatives/thumbs/nude-lab-212.jpg') 1x,url('assets/creatives/thumbs/nude-lab-318.jpg') 1.5x,url('assets/creatives/thumbs/nude-lab-424.jpg') 2x,url('assets/creatives/nude-lab.jpg') 3x);}
+    .w-base{background-image:url('assets/creatives/thumbs/base-club-424.jpg');background-image:-webkit-image-set(url('assets/creatives/thumbs/base-club-212.jpg') 1x,url('assets/creatives/thumbs/base-club-318.jpg') 1.5x,url('assets/creatives/thumbs/base-club-424.jpg') 2x,url('assets/creatives/base-club.jpg') 3x);background-image:image-set(url('assets/creatives/thumbs/base-club-212.jpg') 1x,url('assets/creatives/thumbs/base-club-318.jpg') 1.5x,url('assets/creatives/thumbs/base-club-424.jpg') 2x,url('assets/creatives/base-club.jpg') 3x);}
+    .w-marina{background-image:url('assets/creatives/thumbs/marina-crest-424.jpg');background-image:-webkit-image-set(url('assets/creatives/thumbs/marina-crest-212.jpg') 1x,url('assets/creatives/thumbs/marina-crest-318.jpg') 1.5x,url('assets/creatives/thumbs/marina-crest-424.jpg') 2x,url('assets/creatives/marina-crest.jpg') 3x);background-image:image-set(url('assets/creatives/thumbs/marina-crest-212.jpg') 1x,url('assets/creatives/thumbs/marina-crest-318.jpg') 1.5x,url('assets/creatives/thumbs/marina-crest-424.jpg') 2x,url('assets/creatives/marina-crest.jpg') 3x);}
+    .w-vera{background-image:url('assets/creatives/thumbs/klinika-vera-424.jpg');background-image:-webkit-image-set(url('assets/creatives/thumbs/klinika-vera-212.jpg') 1x,url('assets/creatives/thumbs/klinika-vera-318.jpg') 1.5x,url('assets/creatives/thumbs/klinika-vera-424.jpg') 2x,url('assets/creatives/klinika-vera.jpg') 3x);background-image:image-set(url('assets/creatives/thumbs/klinika-vera-212.jpg') 1x,url('assets/creatives/thumbs/klinika-vera-318.jpg') 1.5x,url('assets/creatives/thumbs/klinika-vera-424.jpg') 2x,url('assets/creatives/klinika-vera.jpg') 3x);}
+    .w-forno{background-image:url('assets/creatives/thumbs/forno-express-424.jpg');background-image:-webkit-image-set(url('assets/creatives/thumbs/forno-express-212.jpg') 1x,url('assets/creatives/thumbs/forno-express-318.jpg') 1.5x,url('assets/creatives/thumbs/forno-express-424.jpg') 2x,url('assets/creatives/forno-express.jpg') 3x);background-image:image-set(url('assets/creatives/thumbs/forno-express-212.jpg') 1x,url('assets/creatives/thumbs/forno-express-318.jpg') 1.5x,url('assets/creatives/thumbs/forno-express-424.jpg') 2x,url('assets/creatives/forno-express.jpg') 3x);}
+    .w-synth{background-image:url('assets/creatives/thumbs/synth-lab-424.jpg');background-image:-webkit-image-set(url('assets/creatives/thumbs/synth-lab-212.jpg') 1x,url('assets/creatives/thumbs/synth-lab-318.jpg') 1.5x,url('assets/creatives/thumbs/synth-lab-424.jpg') 2x,url('assets/creatives/synth-lab.jpg') 3x);background-image:image-set(url('assets/creatives/thumbs/synth-lab-212.jpg') 1x,url('assets/creatives/thumbs/synth-lab-318.jpg') 1.5x,url('assets/creatives/thumbs/synth-lab-424.jpg') 2x,url('assets/creatives/synth-lab.jpg') 3x);}
+    .w-shift{background-image:url('assets/creatives/thumbs/shift-design-424.jpg');background-image:-webkit-image-set(url('assets/creatives/thumbs/shift-design-212.jpg') 1x,url('assets/creatives/thumbs/shift-design-318.jpg') 1.5x,url('assets/creatives/thumbs/shift-design-424.jpg') 2x,url('assets/creatives/shift-design.jpg') 3x);background-image:image-set(url('assets/creatives/thumbs/shift-design-212.jpg') 1x,url('assets/creatives/thumbs/shift-design-318.jpg') 1.5x,url('assets/creatives/thumbs/shift-design-424.jpg') 2x,url('assets/creatives/shift-design.jpg') 3x);}
+    .w-bavaria{background-image:url('assets/creatives/thumbs/bavaria-tech-424.jpg');background-image:-webkit-image-set(url('assets/creatives/thumbs/bavaria-tech-212.jpg') 1x,url('assets/creatives/thumbs/bavaria-tech-318.jpg') 1.5x,url('assets/creatives/thumbs/bavaria-tech-424.jpg') 2x,url('assets/creatives/bavaria-tech.jpg') 3x);background-image:image-set(url('assets/creatives/thumbs/bavaria-tech-212.jpg') 1x,url('assets/creatives/thumbs/bavaria-tech-318.jpg') 1.5x,url('assets/creatives/thumbs/bavaria-tech-424.jpg') 2x,url('assets/creatives/bavaria-tech.jpg') 3x);}
+    .w-forma{background-image:url('assets/creatives/thumbs/forma-studio-424.jpg');background-image:-webkit-image-set(url('assets/creatives/thumbs/forma-studio-212.jpg') 1x,url('assets/creatives/thumbs/forma-studio-318.jpg') 1.5x,url('assets/creatives/thumbs/forma-studio-424.jpg') 2x,url('assets/creatives/forma-studio.jpg') 3x);background-image:image-set(url('assets/creatives/thumbs/forma-studio-212.jpg') 1x,url('assets/creatives/thumbs/forma-studio-318.jpg') 1.5x,url('assets/creatives/thumbs/forma-studio-424.jpg') 2x,url('assets/creatives/forma-studio.jpg') 3x);}
+    .w-andaman{background-image:url('assets/creatives/thumbs/andaman-residences-424.jpg');background-image:-webkit-image-set(url('assets/creatives/thumbs/andaman-residences-212.jpg') 1x,url('assets/creatives/thumbs/andaman-residences-318.jpg') 1.5x,url('assets/creatives/thumbs/andaman-residences-424.jpg') 2x,url('assets/creatives/andaman-residences.jpg') 3x);background-image:image-set(url('assets/creatives/thumbs/andaman-residences-212.jpg') 1x,url('assets/creatives/thumbs/andaman-residences-318.jpg') 1.5x,url('assets/creatives/thumbs/andaman-residences-424.jpg') 2x,url('assets/creatives/andaman-residences.jpg') 3x);}
+    .w-kontur{background-image:url('assets/creatives/thumbs/kontur-clinic-424.jpg');background-image:-webkit-image-set(url('assets/creatives/thumbs/kontur-clinic-212.jpg') 1x,url('assets/creatives/thumbs/kontur-clinic-318.jpg') 1.5x,url('assets/creatives/thumbs/kontur-clinic-424.jpg') 2x,url('assets/creatives/kontur-clinic.jpg') 3x);background-image:image-set(url('assets/creatives/thumbs/kontur-clinic-212.jpg') 1x,url('assets/creatives/thumbs/kontur-clinic-318.jpg') 1.5x,url('assets/creatives/thumbs/kontur-clinic-424.jpg') 2x,url('assets/creatives/kontur-clinic.jpg') 3x);}
+    .w-medliniya{background-image:url('assets/creatives/thumbs/medliniya-424.jpg');background-image:-webkit-image-set(url('assets/creatives/thumbs/medliniya-212.jpg') 1x,url('assets/creatives/thumbs/medliniya-318.jpg') 1.5x,url('assets/creatives/thumbs/medliniya-424.jpg') 2x,url('assets/creatives/medliniya.jpg') 3x);background-image:image-set(url('assets/creatives/thumbs/medliniya-212.jpg') 1x,url('assets/creatives/thumbs/medliniya-318.jpg') 1.5x,url('assets/creatives/thumbs/medliniya-424.jpg') 2x,url('assets/creatives/medliniya.jpg') 3x);}
+    .w-muse{background-image:url('assets/creatives/thumbs/muse-color-lab-424.jpg');background-image:-webkit-image-set(url('assets/creatives/thumbs/muse-color-lab-212.jpg') 1x,url('assets/creatives/thumbs/muse-color-lab-318.jpg') 1.5x,url('assets/creatives/thumbs/muse-color-lab-424.jpg') 2x,url('assets/creatives/muse-color-lab.jpg') 3x);background-image:image-set(url('assets/creatives/thumbs/muse-color-lab-212.jpg') 1x,url('assets/creatives/thumbs/muse-color-lab-318.jpg') 1.5x,url('assets/creatives/thumbs/muse-color-lab-424.jpg') 2x,url('assets/creatives/muse-color-lab.jpg') 3x);}
 
-    /* Showcase Anatomy Cards (2-col on desktop, split artwork + 1-sec logic) */
-    .anatomy-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;}
-    .anatomy-card{
-      display:grid;grid-template-columns:0.94fr 1.06fr;gap:20px;align-items:stretch;
-      background:var(--card);border:1px solid var(--line);border-radius:24px;
-      padding:14px;cursor:pointer;
+    /* Practical Niche Portfolio Grid (3-col studio cards, 1-sentence caption) */
+    .work-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;}
+    .work-card{
+      display:flex;flex-direction:column;
+      background:var(--card);border:1px solid var(--line);border-radius:22px;
+      padding:12px 12px 18px;cursor:pointer;
       box-shadow:inset 0 1px 0 rgba(255,255,255,0.04);
-      transition:background .3s ease,border-color .3s ease,transform .35s cubic-bezier(.22,.61,.36,1);
+      transition:background .28s ease,border-color .28s ease,transform .32s cubic-bezier(.22,.61,.36,1);
     }
-    .anatomy-card:hover{background:var(--card-hover);border-color:rgba(255,255,255,0.22);transform:translateY(-3px);}
-    .anatomy-art-wrap{
-      border-radius:16px;overflow:hidden;background:#0a0a0c;
+    .work-card:hover{background:var(--card-hover);border-color:rgba(255,255,255,0.24);transform:translateY(-4px);}
+    .work-art-wrap{
+      border-radius:14px;overflow:hidden;background:#0a0a0c;
       box-shadow:0 0 0 1px rgba(255,255,255,0.08);
-      aspect-ratio:224/300;width:100%;align-self:center;
+      aspect-ratio:212/284;width:100%;
     }
-    .anatomy-art{width:100%;height:100%;background-size:100% 100%;background-position:center;background-repeat:no-repeat;}
-    .anatomy-body{padding:10px 8px 10px 2px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;min-width:0;}
-    .anatomy-points{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--line);}
-    .anatomy-row{padding:10px 0;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:3px;}
-    .anatomy-row:last-child{border-bottom:none;padding-bottom:0;}
-    .anatomy-key{font-size:11px;font-weight:600;letter-spacing:0.01em;color:var(--txt-soft);}
-    .anatomy-val{font-size:13.5px;line-height:1.38;color:var(--txt-muted);}
+    .work-art{width:100%;height:100%;background-size:100% 100%;background-position:center;background-repeat:no-repeat;}
+    .work-meta{padding:14px 6px 0;display:flex;flex-direction:column;gap:6px;}
+    .work-top{display:flex;align-items:center;justify-content:space-between;gap:10px;}
+    .work-open{font-size:11.5px;font-weight:500;color:var(--txt-soft);opacity:0.7;transition:opacity .2s ease,color .2s ease;white-space:nowrap;}
+    .work-card:hover .work-open{opacity:1;color:#ffffff;}
+    .work-desc{margin:0;font-size:13.5px;line-height:1.45;color:var(--txt-muted);}
 
     /* Bento Grids */
     .bento-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;}
@@ -190,16 +212,16 @@
     .footer-cols{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:32px;padding-bottom:40px;border-bottom:1px solid var(--line);}
 
     @media (max-width:1040px){
-      .anatomy-grid{grid-template-columns:1fr !important;max-width:680px;margin:0 auto;}
+      .hero-wall{grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:14px !important;max-width:740px !important;padding-bottom:32px !important;}
+      .wall-card:nth-child(n){--y:0px;}
+      .wall-card:nth-child(3n+2){--y:24px;}
+      .wall-card:nth-child(3n+3){--y:10px;}
+      .work-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;}
     }
 
     @media (max-width:920px){
       .bento-3{grid-template-columns:1fr !important;max-width:540px;margin-left:auto;margin-right:auto;}
       .footer-cols{grid-template-columns:1fr !important;gap:28px !important;}
-    }
-
-    @media (max-width:860px){
-      .hero-mosaic{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:12px !important;max-width:480px !important;margin-top:30px !important;}
     }
 
     @media (max-width:820px){
@@ -208,11 +230,12 @@
       .modal-split{grid-template-columns:1fr !important;gap:20px !important;}
     }
 
-    @media (max-width:720px){
-      .hero-mosaic{gap:10px !important;}
-      .mosaic-tile{border-radius:12px !important;}
-      .anatomy-card{grid-template-columns:1fr !important;gap:16px !important;padding:14px !important;}
-      .anatomy-body{padding:4px 4px 8px !important;}
+    @media (max-width:640px){
+      .hero-wall{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:10px !important;max-width:440px !important;padding-bottom:28px !important;}
+      .wall-card{border-radius:12px !important;}
+      .wall-card:nth-child(n){--y:0px;}
+      .wall-card:nth-child(2n+2){--y:20px;}
+      .work-grid{grid-template-columns:1fr !important;max-width:420px;margin-left:auto;margin-right:auto;}
       .bento-2{grid-template-columns:1fr !important;}
       .hero-btns{flex-direction:column !important;width:100% !important;max-width:320px;margin-left:auto;margin-right:auto;}
       .hero-btns button{width:100% !important;}
@@ -232,7 +255,7 @@
       <button onClick="{{ navHome }}" style="background:none;border:none;cursor:pointer;color:#f5f5f7;font-family:var(--sf);font-weight:600;font-size:16px;letter-spacing:0.14em;padding:0;white-space:nowrap;">PE/ACH</button>
 
       <nav class="nav-links">
-        <button onClick="{{ navWorks }}" style="background:none;border:none;cursor:pointer;color:var(--txt-soft);font-family:var(--sf);font-size:13px;font-weight:400;padding:0;transition:color .2s ease;" style-hover="color:#ffffff">Витрина</button>
+        <button onClick="{{ navWorks }}" style="background:none;border:none;cursor:pointer;color:var(--txt-soft);font-family:var(--sf);font-size:13px;font-weight:400;padding:0;transition:color .2s ease;" style-hover="color:#ffffff">Работы</button>
         <button onClick="{{ navLogic }}" style="background:none;border:none;cursor:pointer;color:var(--txt-soft);font-family:var(--sf);font-size:13px;font-weight:400;padding:0;transition:color .2s ease;" style-hover="color:#ffffff">Зачем это нужно</button>
         <button onClick="{{ navPricing }}" style="background:none;border:none;cursor:pointer;color:var(--txt-soft);font-family:var(--sf);font-size:13px;font-weight:400;padding:0;transition:color .2s ease;" style-hover="color:#ffffff">Форматы</button>
         <button onClick="{{ navProcess }}" style="background:none;border:none;cursor:pointer;color:var(--txt-soft);font-family:var(--sf);font-size:13px;font-weight:400;padding:0;transition:color .2s ease;" style-hover="color:#ffffff">Процесс</button>
@@ -249,7 +272,7 @@
     <div style="position:fixed;inset:0;z-index:90;background:rgba(0,0,0,0.96);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:36px;gap:18px;">
       <button onClick="{{ closeMenu }}" aria-label="Закрыть" style="position:absolute;top:14px;right:20px;background:rgba(255,255,255,0.08);border:none;width:36px;height:36px;border-radius:99px;cursor:pointer;color:#f5f5f7;font-size:22px;line-height:1;">×</button>
       <button onClick="{{ navHome }}" style="background:none;border:none;cursor:pointer;color:#f5f5f7;font-family:var(--sf);font-size:28px;font-weight:600;letter-spacing:-0.02em;padding:4px 0;">Главная</button>
-      <button onClick="{{ navWorks }}" style="background:none;border:none;cursor:pointer;color:#f5f5f7;font-family:var(--sf);font-size:28px;font-weight:600;letter-spacing:-0.02em;padding:4px 0;">Витрина</button>
+      <button onClick="{{ navWorks }}" style="background:none;border:none;cursor:pointer;color:#f5f5f7;font-family:var(--sf);font-size:28px;font-weight:600;letter-spacing:-0.02em;padding:4px 0;">Работы</button>
       <button onClick="{{ navLogic }}" style="background:none;border:none;cursor:pointer;color:#f5f5f7;font-family:var(--sf);font-size:28px;font-weight:600;letter-spacing:-0.02em;padding:4px 0;">Зачем это нужно</button>
       <button onClick="{{ navPricing }}" style="background:none;border:none;cursor:pointer;color:#f5f5f7;font-family:var(--sf);font-size:28px;font-weight:600;letter-spacing:-0.02em;padding:4px 0;">Форматы и цены</button>
       <button onClick="{{ navProcess }}" style="background:none;border:none;cursor:pointer;color:#f5f5f7;font-family:var(--sf);font-size:28px;font-weight:600;letter-spacing:-0.02em;padding:4px 0;">Процесс</button>
@@ -257,85 +280,84 @@
     </div>
   </sc-if>
 
-  <!-- HERO: Apple Pro Space Black Keynote Stage -->
-  <section id="top" data-screen-label="Hero" style="padding:78px 0 74px;background:radial-gradient(60% 45% at 50% 14%,rgba(255,255,255,0.035) 0%,rgba(0,0,0,0) 75%);">
+  <!-- HERO: Apple Pro Space Black Exhibition Wall (All 18 Creatives) -->
+  <section id="top" data-screen-label="Hero" style="padding:78px 0 68px;background:radial-gradient(60% 42% at 50% 10%,rgba(255,255,255,0.038) 0%,rgba(0,0,0,0) 72%);">
     <div class="hero-spotlight" aria-hidden="true"></div>
-    <div class="wrap-hero" style="text-align:center;">
-      <p class="eyebrow enter-1" style="margin:0 0 10px;">Студия рекламного дизайна</p>
+    <div class="wrap" style="text-align:center;">
+      <p class="eyebrow enter-1" style="margin:0 0 10px;">Студия рекламного дизайна · 18 проектов в портфолио</p>
       <h1 class="title-grad enter-2" style="margin:0 auto 14px;max-width:960px;font-size:clamp(32px,4.2vw,54px);font-weight:600;letter-spacing:-0.032em;line-height:1.06;">
         Рекламные креативы,<br>которые невозможно пролистать.
       </h1>
-      <p class="enter-3" style="margin:0 auto 24px;max-width:580px;font-size:clamp(15px,1.2vw,17.5px);line-height:1.48;color:var(--txt-muted);font-weight:400;letter-spacing:-0.01em;">
-        Каждый макет строится на психологии внимания, визуальной метафоре и точном оффере. Запуск новой партии за 2–4 дня.
+      <p class="enter-3" style="margin:0 auto 24px;max-width:560px;font-size:clamp(15px,1.2vw,17.5px);line-height:1.48;color:var(--txt-muted);font-weight:400;letter-spacing:-0.01em;">
+        Продающие макеты для бизнеса, таргетологов и команд трафика. Запуск новой серии за 2–4 дня.
       </p>
       <div class="hero-btns enter-3" style="display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;">
         <button class="btn-primary" onClick="{{ contact }}">Написать в Telegram</button>
-        <button class="btn-secondary" onClick="{{ navWorks }}">Смотреть разборы</button>
+        <button class="btn-secondary" onClick="{{ navWorks }}">Выбрать по нише</button>
       </div>
+    </div>
 
-      <!-- 5x2 FULL UNCROPPED CREATIVES COLLAGE (EXACT 224:300 PIXEL-SHARP IMAGE-SET) -->
-      <div class="hero-mosaic enter-4">
-        <div class="mosaic-tile" onClick="{{ openHero0 }}" title="WERK DETAILING"><div class="mosaic-img m-werk"></div></div>
-        <div class="mosaic-tile" onClick="{{ openHero1 }}" title="KONTUR CLINIC"><div class="mosaic-img m-kontur"></div></div>
-        <div class="mosaic-tile" onClick="{{ openHero2 }}" title="BLANC DENTAL"><div class="mosaic-img m-blanc"></div></div>
-        <div class="mosaic-tile" onClick="{{ openHero3 }}" title="THE FLUENT"><div class="mosaic-img m-fluent"></div></div>
-        <div class="mosaic-tile" onClick="{{ openHero4 }}" title="MARINA CREST"><div class="mosaic-img m-marina"></div></div>
-        <div class="mosaic-tile" onClick="{{ openHero5 }}" title="BASE CLUB"><div class="mosaic-img m-base"></div></div>
-        <div class="mosaic-tile" onClick="{{ openHero6 }}" title="ANDAMAN RESIDENCES"><div class="mosaic-img m-andaman"></div></div>
-        <div class="mosaic-tile" onClick="{{ openHero7 }}" title="КЛИНИКА VERA"><div class="mosaic-img m-vera"></div></div>
-        <div class="mosaic-tile" onClick="{{ openHero8 }}" title="SHIFT"><div class="mosaic-img m-shift"></div></div>
-        <div class="mosaic-tile" onClick="{{ openHero9 }}" title="SYNTH LAB"><div class="mosaic-img m-synth"></div></div>
+    <!-- 6x3 STAGGERED ARCHITECTURAL EXHIBITION WALL OF ALL 18 CREATIVES -->
+    <div class="hero-wall-stage enter-4">
+      <div class="wrap-wall">
+        <div class="hero-wall">
+          <div class="wall-card" onClick="{{ openHero0 }}" title="WERK DETAILING · Автодетейлинг"><div class="wall-img w-werk"></div></div>
+          <div class="wall-card" onClick="{{ openHero1 }}" title="MONOLITH STUDIO · Одежда"><div class="wall-img w-monolith"></div></div>
+          <div class="wall-card" onClick="{{ openHero2 }}" title="AURA AUDIO · Электроника"><div class="wall-img w-aura"></div></div>
+          <div class="wall-card" onClick="{{ openHero3 }}" title="THE FLUENT · Английский B1–C1"><div class="wall-img w-fluent"></div></div>
+          <div class="wall-card" onClick="{{ openHero4 }}" title="BLANC DENTAL · Стоматология"><div class="wall-img w-blanc"></div></div>
+          <div class="wall-card" onClick="{{ openHero5 }}" title="NUDE LAB · Косметика"><div class="wall-img w-nude"></div></div>
+
+          <div class="wall-card" onClick="{{ openHero6 }}" title="BASE CLUB · Онлайн-фитнес"><div class="wall-img w-base"></div></div>
+          <div class="wall-card" onClick="{{ openHero7 }}" title="MARINA CREST · Недвижимость · Дубай"><div class="wall-img w-marina"></div></div>
+          <div class="wall-card" onClick="{{ openHero8 }}" title="КЛИНИКА VERA · Аппаратный уход"><div class="wall-img w-vera"></div></div>
+          <div class="wall-card" onClick="{{ openHero9 }}" title="FORNO EXPRESS · Доставка еды"><div class="wall-img w-forno"></div></div>
+          <div class="wall-card" onClick="{{ openHero10 }}" title="SYNTH LAB · AI-буткемп"><div class="wall-img w-synth"></div></div>
+          <div class="wall-card" onClick="{{ openHero11 }}" title="SHIFT · Школа UX/UI"><div class="wall-img w-shift"></div></div>
+
+          <div class="wall-card" onClick="{{ openHero12 }}" title="BAVARIA TECH · Автосервис"><div class="wall-img w-bavaria"></div></div>
+          <div class="wall-card" onClick="{{ openHero13 }}" title="FORMA STUDIO · Пилатес"><div class="wall-img w-forma"></div></div>
+          <div class="wall-card" onClick="{{ openHero14 }}" title="ANDAMAN RESIDENCES · Виллы · Пхукет"><div class="wall-img w-andaman"></div></div>
+          <div class="wall-card" onClick="{{ openHero15 }}" title="KONTUR CLINIC · Косметология"><div class="wall-img w-kontur"></div></div>
+          <div class="wall-card" onClick="{{ openHero16 }}" title="МЕДЛИНИЯ · Медицина"><div class="wall-img w-medliniya"></div></div>
+          <div class="wall-card" onClick="{{ openHero17 }}" title="MUSE COLOR LAB · Салон красоты"><div class="wall-img w-muse"></div></div>
+        </div>
+        <p style="margin:6px auto 0;text-align:center;font-size:12.5px;color:#6e6e73;letter-spacing:-0.005em;">Наведите на макет для фокуса · Нажмите, чтобы открыть целиком или заказать в этом стиле</p>
       </div>
     </div>
   </section>
 
-  <!-- SEC 01: SHOWCASE WITH 1-SECOND LOGIC BREAKDOWN (Zero duplication, all 10 creatives) -->
-  <section id="works" data-screen-label="Витрина с логикой" style="padding:104px 0 112px;background:var(--bg-alt);border-top:1px solid var(--line);">
+  <!-- SEC 01: PRACTICAL NICHE PORTFOLIO CATALOG (1-sentence practical descriptions, click to open or order similar) -->
+  <section id="works" data-screen-label="Работы по нишам" style="padding:100px 0 112px;background:var(--bg-alt);border-top:1px solid var(--line);">
     <div class="wrap">
-      <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:44px;">
-        <div style="max-width:600px;">
-          <p class="eyebrow">Витрина и логика</p>
-          <h2 class="sec-title">Почему каждый макет работает</h2>
-          <p class="sec-sub">Рядом с каждой работой — разбор за одну секунду: какой триггер останавливает взгляд, как ведёт композиция и что снимает страх заявки.</p>
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:42px;">
+        <div style="max-width:560px;">
+          <p class="eyebrow">Портфолио студии</p>
+          <h2 class="sec-title">Работы по нишам</h2>
+          <p class="sec-sub">Нажмите на любой макет, чтобы посмотреть его в полном размере или заказать похожую подачу под ваш проект.</p>
         </div>
 
-        <!-- Apple Segmented Filter Control -->
+        <!-- Apple Segmented Niche Filter Control -->
         <div style="display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;background:#141418;border:1px solid var(--line);border-radius:980px;">
-          <sc-for list="{{ filterTabs }}" as="tab" hint-placeholder-count="4">
+          <sc-for list="{{ filterTabs }}" as="tab" hint-placeholder-count="5">
             <button onClick="{{ tab.onClick }}" style="{{ tab.style }}">{{ tab.label }}</button>
           </sc-for>
         </div>
       </div>
 
-      <!-- 2-COLUMN SPLIT ANATOMY CARDS -->
-      <div class="anatomy-grid reveal">
-        <sc-for list="{{ filteredCreatives }}" as="item" hint-placeholder-count="10">
-          <div class="anatomy-card" onClick="{{ item.onClick }}">
-            <div class="anatomy-art-wrap">
-              <div class="anatomy-art" style="{{ item.imgStyle }}"></div>
+      <!-- 3-COLUMN PRACTICAL GALLERY GRID -->
+      <div class="work-grid reveal">
+        <sc-for list="{{ filteredCreatives }}" as="item" hint-placeholder-count="18">
+          <div class="work-card" onClick="{{ item.onClick }}">
+            <div class="work-art-wrap">
+              <div class="work-art" style="{{ item.imgStyle }}"></div>
             </div>
-            <div class="anatomy-body">
-              <div>
-                <div style="font-size:12px;font-weight:500;color:var(--txt-muted);margin-bottom:6px;">{{ item.niche }} · {{ item.brand }}</div>
-                <h3 style="margin:0 0 14px;font-size:17.5px;font-weight:600;letter-spacing:-0.018em;line-height:1.25;color:var(--txt);">{{ item.thesis }}</h3>
-
-                <div class="anatomy-points">
-                  <div class="anatomy-row">
-                    <span class="anatomy-key">Триггер</span>
-                    <span class="anatomy-val">{{ item.trigger }}</span>
-                  </div>
-                  <div class="anatomy-row">
-                    <span class="anatomy-key">Визуал</span>
-                    <span class="anatomy-val">{{ item.visual }}</span>
-                  </div>
-                  <div class="anatomy-row">
-                    <span class="anatomy-key">Оффер</span>
-                    <span class="anatomy-val">{{ item.offer }}</span>
-                  </div>
-                </div>
+            <div class="work-meta">
+              <div class="work-top">
+                <span style="font-size:12px;font-weight:600;letter-spacing:0.01em;color:var(--txt);">{{ item.brand }} <span style="font-weight:400;color:var(--txt-muted);">· {{ item.niche }}</span></span>
+                <span class="work-open">Открыть</span>
               </div>
-
-              <div style="font-size:12px;font-weight:500;color:var(--txt-soft);padding-top:4px;">Увеличить макет</div>
+              <p class="work-desc">{{ item.desc }}</p>
             </div>
           </div>
         </sc-for>
@@ -397,6 +419,7 @@
             <p style="margin:0;font-size:15px;line-height:1.52;color:var(--txt-muted);">Клиенты переносят качество рекламы на сам продукт. Дорогой и точный визуал снимает страх оплаты и приводит уже прогретую, платёжеспособную аудиторию.</p>
           </div>
         </div>
+        <p style="margin:6px auto 0;text-align:center;font-size:12.5px;color:#6e6e73;letter-spacing:-0.005em;">Наведите на макет для фокуса · Нажмите, чтобы открыть целиком или заказать в этом стиле</p>
       </div>
     </div>
   </section>
@@ -462,7 +485,7 @@
         </div>
       </div>
 
-      <p style="margin:32px auto 0;max-width:640px;text-align:center;font-size:13px;line-height:1.55;color:var(--ink-muted);">Работа строится по предоплате 50%. Уровень исполнения и логика открыты в витрине выше. Для таргетологов и агентств действуют партнёрские условия.</p>
+      <p style="margin:32px auto 0;max-width:640px;text-align:center;font-size:13px;line-height:1.55;color:var(--ink-muted);">Работа строится по предоплате 50%. Все 18 примеров исполнения открыты в портфолио выше. Для таргетологов и агентств действуют партнёрские условия.</p>
     </div>
   </section>
 
@@ -501,6 +524,7 @@
             <p style="margin:0;font-size:15px;line-height:1.5;color:var(--txt-muted);">Отдаём готовые файлы во всех нужных размерах — можно сразу загружать в рекламный кабинет.</p>
           </div>
         </div>
+        <p style="margin:6px auto 0;text-align:center;font-size:12.5px;color:#6e6e73;letter-spacing:-0.005em;">Наведите на макет для фокуса · Нажмите, чтобы открыть целиком или заказать в этом стиле</p>
       </div>
     </div>
   </section>
@@ -520,6 +544,7 @@
           <button class="btn-primary" onClick="{{ contact }}">Написать в Telegram</button>
           <a href="mailto:hello@peachdesign.art" class="btn-secondary" style="text-decoration:none;">Написать на почту</a>
         </div>
+        <p style="margin:6px auto 0;text-align:center;font-size:12.5px;color:#6e6e73;letter-spacing:-0.005em;">Наведите на макет для фокуса · Нажмите, чтобы открыть целиком или заказать в этом стиле</p>
       </div>
     </div>
   </section>
@@ -534,7 +559,7 @@
         </div>
         <div style="display:flex;flex-direction:column;gap:10px;">
           <span style="font-size:12px;font-weight:500;color:var(--txt-soft);margin-bottom:2px;">Навигация</span>
-          <button onClick="{{ navWorks }}" style="text-align:left;background:none;border:none;cursor:pointer;color:var(--txt-muted);font-family:var(--sf);font-size:13px;padding:0;" style-hover="color:#ffffff">Витрина</button>
+          <button onClick="{{ navWorks }}" style="text-align:left;background:none;border:none;cursor:pointer;color:var(--txt-muted);font-family:var(--sf);font-size:13px;padding:0;" style-hover="color:#ffffff">Работы</button>
           <button onClick="{{ navLogic }}" style="text-align:left;background:none;border:none;cursor:pointer;color:var(--txt-muted);font-family:var(--sf);font-size:13px;padding:0;" style-hover="color:#ffffff">Зачем это нужно</button>
           <button onClick="{{ navPricing }}" style="text-align:left;background:none;border:none;cursor:pointer;color:var(--txt-muted);font-family:var(--sf);font-size:13px;padding:0;" style-hover="color:#ffffff">Форматы и цены</button>
           <button onClick="{{ navProcess }}" style="text-align:left;background:none;border:none;cursor:pointer;color:var(--txt-muted);font-family:var(--sf);font-size:13px;padding:0;" style-hover="color:#ffffff">Процесс</button>
@@ -547,43 +572,34 @@
       </div>
       <div style="padding-top:24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--txt-muted);">
         <span>© 2026 PE/ACH Studio</span>
-        <span>Рекламные креативы · Концепция · Аналитика внимания</span>
+        <span>Рекламные креативы · Концепция · Запуск за 2–4 дня</span>
       </div>
     </div>
   </footer>
 
-  <!-- SPLIT ANATOMY LIGHTBOX MODAL -->
+  <!-- PRACTICAL QUICK-ORDER LIGHTBOX MODAL -->
   <sc-if value="{{ modalOpen }}" hint-placeholder-val="{{ false }}">
     <div onClick="{{ closeModal }}" style="position:fixed;inset:0;z-index:100;background:rgba(0,0,0,0.9);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);display:flex;align-items:center;justify-content:center;padding:24px;">
-      <div onClick="{{ stopProp }}" style="position:relative;width:100%;max-width:960px;max-height:90dvh;overflow-y:auto;border-radius:28px;background:#121215;border:1px solid var(--line-strong);padding:26px;box-shadow:0 36px 96px rgba(0,0,0,0.88);">
+      <div onClick="{{ stopProp }}" style="position:relative;width:100%;max-width:880px;max-height:90dvh;overflow-y:auto;border-radius:28px;background:#121215;border:1px solid var(--line-strong);padding:26px;box-shadow:0 36px 96px rgba(0,0,0,0.88);">
         <button onClick="{{ closeModal }}" aria-label="Закрыть" style="position:absolute;top:16px;right:16px;z-index:5;width:36px;height:36px;border-radius:99px;background:rgba(255,255,255,0.1);border:none;color:#f5f5f7;font-size:20px;line-height:1;cursor:pointer;">×</button>
         <div class="modal-split">
           <div style="border-radius:18px;overflow:hidden;background:#08080a;border:1px solid var(--line);">
             <div style="{{ modalImgStyle }}"></div>
           </div>
-          <div style="padding:8px 8px 8px 4px;display:flex;flex-direction:column;gap:20px;">
+          <div style="padding:8px 8px 8px 4px;display:flex;flex-direction:column;gap:22px;">
             <div>
-              <div style="font-size:13px;font-weight:500;color:var(--txt-muted);margin-bottom:8px;">{{ modalMeta }}</div>
-              <h3 style="margin:0;font-size:26px;font-weight:600;letter-spacing:-0.025em;line-height:1.18;color:#f5f5f7;">{{ modalThesis }}</h3>
+              <div style="font-size:13px;font-weight:500;color:var(--txt-muted);margin-bottom:8px;">{{ modalNiche }}</div>
+              <h3 style="margin:0 0 14px;font-size:28px;font-weight:600;letter-spacing:-0.025em;line-height:1.12;color:#f5f5f7;">{{ modalBrand }}</h3>
+              <p style="margin:0;font-size:16px;line-height:1.52;color:var(--txt-soft);">{{ modalDesc }}</p>
             </div>
 
-            <div style="border-top:1px solid var(--line);display:flex;flex-direction:column;">
-              <div style="padding:14px 0;border-bottom:1px solid var(--line);">
-                <div style="font-size:12px;font-weight:600;color:#f5f5f7;margin-bottom:4px;">Триггер</div>
-                <div style="font-size:15px;line-height:1.48;color:var(--txt-muted);">{{ modalTrigger }}</div>
-              </div>
-              <div style="padding:14px 0;border-bottom:1px solid var(--line);">
-                <div style="font-size:12px;font-weight:600;color:#f5f5f7;margin-bottom:4px;">Визуал</div>
-                <div style="font-size:15px;line-height:1.48;color:var(--txt-muted);">{{ modalVisual }}</div>
-              </div>
-              <div style="padding:14px 0;">
-                <div style="font-size:12px;font-weight:600;color:#f5f5f7;margin-bottom:4px;">Оффер</div>
-                <div style="font-size:15px;line-height:1.48;color:var(--txt-muted);">{{ modalOffer }}</div>
-              </div>
+            <div style="border-top:1px solid var(--line);padding-top:18px;font-size:13.5px;line-height:1.5;color:var(--txt-muted);">
+              Сделаем серию в таком уровне под ваш продукт, оффер и площадки за 2–4 дня.
             </div>
 
-            <div>
-              <button class="btn-primary" onClick="{{ contact }}">Заказать в таком уровне</button>
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+              <button class="btn-primary" onClick="{{ orderSimilar }}">Хочу в этом стиле</button>
+              <button class="btn-secondary" onClick="{{ closeModal }}">Закрыть</button>
             </div>
           </div>
         </div>
@@ -600,11 +616,9 @@ class Component extends DCLogic {
     filter: 'all',
     modalOpen: false,
     modalImg: '',
-    modalMeta: '',
-    modalThesis: '',
-    modalTrigger: '',
-    modalVisual: '',
-    modalOffer: ''
+    modalBrand: '',
+    modalNiche: '',
+    modalDesc: ''
   };
 
   componentDidMount() {
@@ -683,122 +697,166 @@ class Component extends DCLogic {
     this.setState({
       modalOpen: true,
       modalImg: c.img,
-      modalMeta: c.niche + ' · ' + c.brand,
-      modalThesis: c.thesis,
-      modalTrigger: c.trigger,
-      modalVisual: c.visual,
-      modalOffer: c.offer
+      modalBrand: c.brand,
+      modalNiche: c.niche,
+      modalDesc: c.desc
     });
   }
 
   renderVals() {
+    /* Ordered in curated 6x3 Hero alternating dark/light rhythm */
     const creatives = [
       {
-        cat: 'med',
-        brand: 'BLANC DENTAL',
-        niche: 'Стоматология',
-        img: 'assets/creatives/blanc-dental.jpg',
-        thesis: 'Элайнер подан как ювелирное украшение вместо скучной клиники',
-        trigger: 'Снимает страх заметных брекетов у взрослой аудитории',
-        visual: 'Чёрный бархатный футляр выделяет прозрачную капу в ленте',
-        offer: '3D-прогноз улыбки до лечения убирает страх результата'
-      },
-      {
         cat: 'auto',
+        slug: 'werk-detailing',
         brand: 'WERK DETAILING',
         niche: 'Автодетейлинг',
         img: 'assets/creatives/werk-detailing.jpg',
-        thesis: 'Невидимая защита доказана светом на кузове, а не словами',
-        trigger: 'Снимает страх испортить внешний вид премиум-авто',
-        visual: 'Чистые студийные блики на Porsche показывают работу без стыков',
-        offer: 'Гарантия 10 лет и цена от 95 000 ₽ сразу отсекают нецелевых'
+        desc: 'Процесс оклейки плёнкой XPEL крупным планом подтверждает работу без стыков и 10-летнюю гарантию.'
       },
       {
-        cat: 'med',
-        brand: 'KONTUR CLINIC',
-        niche: 'Косметология',
-        img: 'assets/creatives/kontur-smas.jpg',
-        thesis: 'Архитектурная точность вместо заезженных фото «до и после»',
-        trigger: '«Без операции и реабилитации» убирает главный барьер боли',
-        visual: 'Мраморный бюст и разметка SMAS 4.5 mm вызывают доверие к врачу',
-        offer: 'Два сухих факта (1 визит / до 18 мес.) ведут на расчёт зон'
+        cat: 'biz',
+        slug: 'monolith-studio',
+        brand: 'MONOLITH STUDIO',
+        niche: 'Одежда',
+        img: 'assets/creatives/monolith-studio.jpg',
+        desc: 'Лупа на фактуре шерсти мериноса и бесплатная примерка перед оплатой убирают риск онлайн-покупки.'
+      },
+      {
+        cat: 'biz',
+        slug: 'aura-audio',
+        brand: 'AURA AUDIO',
+        niche: 'Электроника',
+        img: 'assets/creatives/aura-audio.jpg',
+        desc: 'Тумблер шумоподавления −45 дБ на фоне ночного трафика визуально объясняет главную фишку за полсекунды.'
       },
       {
         cat: 'edu',
+        slug: 'the-fluent',
         brand: 'THE FLUENT',
         niche: 'Английский B1–C1',
         img: 'assets/creatives/the-fluent.jpg',
-        thesis: 'Мгновенное узнавание боли на рабочих созвонах',
-        trigger: 'Зачёркнутая неловкая фраза сразу цепляет каждого специалиста',
-        visual: 'Контраст речи до/после и аудиодорожка держат фокус в центре',
-        offer: '80% практики 1-на-1 и мягкий вход через вводный созвон 30 минут'
-      },
-      {
-        cat: 'edu',
-        brand: 'BASE CLUB',
-        niche: 'Онлайн-фитнес',
-        img: 'assets/creatives/base-club.jpg',
-        thesis: 'Один предметный кадр объясняет формат: форма без диет',
-        trigger: 'Сезонный крючок «Праздники пройдут — форма останется»',
-        visual: 'Гиря рядом с шампанским и круассаном + кобальт рвут ленту',
-        offer: 'Ритм 3 раза в неделю и честная цена от 4 900 ₽ видны сразу'
-      },
-      {
-        cat: 'auto',
-        brand: 'MARINA CREST',
-        niche: 'Недвижимость · Дубай',
-        img: 'assets/creatives/marina-crest.jpg',
-        thesis: 'Инвестиционное досье: вся математика считывается за секунду',
-        trigger: 'Триада 0% рассрочка / 15% взнос / до 12% в USD прямо наверху',
-        visual: 'Тёмная аналитическая шапка + тёплая панорама залива на закате',
-        offer: 'Скачать PDF-каталог и прайс без навязчивого звонка менеджера'
-      },
-      {
-        cat: 'auto',
-        brand: 'ANDAMAN RESIDENCES',
-        niche: 'Виллы · Пхукет',
-        img: 'assets/creatives/andaman.jpg',
-        thesis: 'Продаёт состояние тишины и тепла, а не квадратные метры',
-        trigger: 'Реальный дефицит сверху: свободны 4 виллы на 2–15 января',
-        visual: 'Закатный бокал у личного бассейна мгновенно переносит в отпуск',
-        offer: 'Личный шеф, консьерж 24/7 и лёгкий шаг «Получить подборку»'
+        desc: 'Контраст неловкой фразы и уверенной речи на Live Call попадает точно в боль рабочих созвонов.'
       },
       {
         cat: 'med',
+        slug: 'blanc-dental',
+        brand: 'BLANC DENTAL',
+        niche: 'Стоматология',
+        img: 'assets/creatives/blanc-dental.jpg',
+        desc: 'Ювелирная подача прозрачных элайнеров с бесплатным 3D-прогнозом улыбки снимает страх заметных брекетов.'
+      },
+      {
+        cat: 'med',
+        slug: 'nude-lab',
+        brand: 'NUDE LAB',
+        niche: 'Косметика',
+        img: 'assets/creatives/nude-lab.jpg',
+        desc: 'Рейтинг 4.9 по 1 420 отзывам, текстура сыворотки крупным планом и скидка на быструю доставку.'
+      },
+      {
+        cat: 'edu',
+        slug: 'base-club',
+        brand: 'BASE CLUB',
+        niche: 'Онлайн-фитнес',
+        img: 'assets/creatives/base-club.jpg',
+        desc: 'Гиря рядом с шампанским и круассаном за секунду объясняет формат тренировок без жёстких диет.'
+      },
+      {
+        cat: 'auto',
+        slug: 'marina-crest',
+        brand: 'MARINA CREST',
+        niche: 'Недвижимость · Дубай',
+        img: 'assets/creatives/marina-crest.jpg',
+        desc: 'Вход от $51 000, рассрочка 0% и доходность до 12% в USD считываются за секунду на фоне вида на марину.'
+      },
+      {
+        cat: 'med',
+        slug: 'klinika-vera',
         brand: 'КЛИНИКА VERA',
         niche: 'Аппаратный уход',
-        img: 'assets/creatives/vera-swiss.jpg',
-        thesis: 'Швейцарская чистота: качество кожи доказывает себя само',
-        trigger: '«Кожа, которой не нужен макияж к праздникам» — точный повод',
-        visual: '70% кадра занимает живая чистая кожа без рекламного шума',
-        offer: 'BBL Hero без реабилитации — можно делать прямо накануне события'
+        img: 'assets/creatives/klinika-vera.jpg',
+        desc: 'Чистый портрет без ретуши доказывает результат BBL Hero и ведёт на запись без реабилитации.'
+      },
+      {
+        cat: 'biz',
+        slug: 'forno-express',
+        brand: 'FORNO EXPRESS',
+        niche: 'Доставка еды',
+        img: 'assets/creatives/forno-express.jpg',
+        desc: 'Тянущаяся буррата, доставка за 35 минут и скидка −25% по промокоду работают на мгновенный заказ.'
       },
       {
         cat: 'edu',
-        brand: 'SHIFT',
-        niche: 'Школа UX/UI',
-        img: 'assets/creatives/shift-academy.jpg',
-        thesis: 'Мягкий визуальный импульс перестать откладывать цель',
-        trigger: '«Не откладывай ещё на год» попадает в личное обещание себе',
-        visual: 'Календарь 2027 и рабочий макет в тёплом луче лампы задают настроение',
-        offer: '4 месяца, 3 кейса в портфолио и бесплатный вход на 3 урока'
-      },
-      {
-        cat: 'edu',
+        slug: 'synth-lab',
         brand: 'SYNTH LAB',
         niche: 'AI-буткемп',
         img: 'assets/creatives/synth-lab.jpg',
-        thesis: 'Зин-эстетика ломает слепоту к однотипным тёмным IT-баннерам',
-        trigger: 'Жёсткий контраст «Работай с AI, а не вручную» с первых слов',
-        visual: 'Скотч, жёлтый маркер и стрелка физически ведут глаз к кнопке',
-        offer: 'Измеримый итог: 5 рабочих AI-систем за 6 недель практики'
+        desc: 'Схема автоматизации из 5 рабочих AI-систем делает сложный продукт понятным и практичным за секунду.'
+      },
+      {
+        cat: 'edu',
+        slug: 'shift-design',
+        brand: 'SHIFT',
+        niche: 'Школа UX/UI',
+        img: 'assets/creatives/shift-design.jpg',
+        desc: 'Три готовых мобильных кейса в рамке Figma показывают конкретный результат за 4 месяца обучения.'
+      },
+      {
+        cat: 'auto',
+        slug: 'bavaria-tech',
+        brand: 'BAVARIA TECH',
+        niche: 'Автосервис',
+        img: 'assets/creatives/bavaria-tech.jpg',
+        desc: 'Диагностика по 42 пунктам с фотоотчётом и сметой заранее снимает страх навязанного ремонта.'
+      },
+      {
+        cat: 'biz',
+        slug: 'forma-studio',
+        brand: 'FORMA STUDIO',
+        niche: 'Студия пилатеса',
+        img: 'assets/creatives/forma-studio.jpg',
+        desc: 'Локация в 4 минутах от метро, формат мини-групп и пробное занятие за 1 900 ₽ дают лёгкий первый шаг.'
+      },
+      {
+        cat: 'auto',
+        slug: 'andaman-residences',
+        brand: 'ANDAMAN RESIDENCES',
+        niche: 'Виллы · Пхукет',
+        img: 'assets/creatives/andaman-residences.jpg',
+        desc: 'Ограничение в 4 свободные виллы на январь и тёплый кадр бассейна продают состояние отдыха, а не метры.'
+      },
+      {
+        cat: 'med',
+        slug: 'kontur-clinic',
+        brand: 'KONTUR CLINIC',
+        niche: 'Косметология',
+        img: 'assets/creatives/kontur-clinic.jpg',
+        desc: 'Визуальные линии подтяжки SMAS на живом портрете показывают эффект лифтинга за 1 визит без операции.'
+      },
+      {
+        cat: 'med',
+        slug: 'medliniya',
+        brand: 'МЕДЛИНИЯ',
+        niche: 'Медицина',
+        img: 'assets/creatives/medliniya.jpg',
+        desc: 'Состав чек-апа, длительность 3 часа и честная цена 8 900 ₽ сразу закрывают все вопросы перед записью.'
+      },
+      {
+        cat: 'med',
+        slug: 'muse-color-lab',
+        brand: 'MUSE COLOR LAB',
+        niche: 'Салон красоты',
+        img: 'assets/creatives/muse-color-lab.jpg',
+        desc: 'Живой кадр естественного Airtouch с фиксированной ценой от 11 900 ₽ и быстрым расчётом по фото.'
       }
     ];
 
     const filterDefs = [
-      { id: 'all', label: 'Все 10' },
-      { id: 'med', label: 'Медицина и бьюти' },
+      { id: 'all', label: 'Все 18' },
+      { id: 'med', label: 'Бьюти и медицина' },
       { id: 'auto', label: 'Авто и недвижимость' },
+      { id: 'biz', label: 'Товары и сервисы' },
       { id: 'edu', label: 'Обучение и спорт' }
     ];
 
@@ -813,38 +871,42 @@ class Component extends DCLogic {
 
     const filteredCreatives = creatives
       .filter(c => this.state.filter === 'all' || c.cat === this.state.filter)
-      .map(c => {
-        const slug = c.img.replace('assets/creatives/', '').replace('.jpg', '');
-        return {
-          ...c,
-          imgStyle: `background-color:#0a0a0c;background-image:image-set(url('assets/creatives/thumbs/${slug}-336.jpg') 1x,url('assets/creatives/thumbs/${slug}-448.jpg') 1.5x,url('assets/creatives/thumbs/${slug}-560.jpg') 2x,url('${c.img}') 3x);`,
-          onClick: () => this.openCreativeModal(c)
-        };
-      });
+      .map(c => ({
+        ...c,
+        imgStyle: `background-color:#0a0a0c;background-image:image-set(url('assets/creatives/thumbs/${c.slug}-318.jpg') 1x,url('assets/creatives/thumbs/${c.slug}-486.jpg') 1.5x,url('${c.img}') 2x);`,
+        onClick: () => this.openCreativeModal(c)
+      }));
 
     const modalImgStyle = this.state.modalImg
-      ? `width:100%;aspect-ratio:224/300;max-height:74dvh;background:#08080a url('${this.state.modalImg}') center/contain no-repeat;`
-      : 'width:100%;aspect-ratio:224/300;background:#08080a;';
+      ? `width:100%;aspect-ratio:212/284;max-height:74dvh;background:#08080a url('${this.state.modalImg}') center/contain no-repeat;`
+      : 'width:100%;aspect-ratio:212/284;background:#08080a;';
 
     return {
       filterTabs, filteredCreatives, modalImgStyle,
-      openHero0: () => this.openCreativeModal(creatives[1]),
-      openHero1: () => this.openCreativeModal(creatives[2]),
-      openHero2: () => this.openCreativeModal(creatives[0]),
+      openHero0: () => this.openCreativeModal(creatives[0]),
+      openHero1: () => this.openCreativeModal(creatives[1]),
+      openHero2: () => this.openCreativeModal(creatives[2]),
       openHero3: () => this.openCreativeModal(creatives[3]),
-      openHero4: () => this.openCreativeModal(creatives[5]),
-      openHero5: () => this.openCreativeModal(creatives[4]),
+      openHero4: () => this.openCreativeModal(creatives[4]),
+      openHero5: () => this.openCreativeModal(creatives[5]),
       openHero6: () => this.openCreativeModal(creatives[6]),
       openHero7: () => this.openCreativeModal(creatives[7]),
       openHero8: () => this.openCreativeModal(creatives[8]),
       openHero9: () => this.openCreativeModal(creatives[9]),
+      openHero10: () => this.openCreativeModal(creatives[10]),
+      openHero11: () => this.openCreativeModal(creatives[11]),
+      openHero12: () => this.openCreativeModal(creatives[12]),
+      openHero13: () => this.openCreativeModal(creatives[13]),
+      openHero14: () => this.openCreativeModal(creatives[14]),
+      openHero15: () => this.openCreativeModal(creatives[15]),
+      openHero16: () => this.openCreativeModal(creatives[16]),
+      openHero17: () => this.openCreativeModal(creatives[17]),
       menuOpen: this.state.menuOpen,
       modalOpen: this.state.modalOpen,
-      modalMeta: this.state.modalMeta,
-      modalThesis: this.state.modalThesis,
-      modalTrigger: this.state.modalTrigger,
-      modalVisual: this.state.modalVisual,
-      modalOffer: this.state.modalOffer,
+      modalBrand: this.state.modalBrand,
+      modalNiche: this.state.modalNiche,
+      modalDesc: this.state.modalDesc,
+      orderSimilar: () => this.openTelegram('Привет! Понравился макет «' + this.state.modalBrand + '» (' + this.state.modalNiche + ') — хочу обсудить серию креативов в таком стиле под свой проект.'),
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
       closeMenu: () => this.setState({ menuOpen: false }),
       closeModal: () => this.setState({ modalOpen: false }),
