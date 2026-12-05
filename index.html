@@ -109,17 +109,19 @@
       will-change:background;
     }
     #top > .wrap{position:relative;z-index:1;}
-    .hero-stage{
-      display:grid;grid-template-columns:0.9fr 1.08fr 0.9fr;gap:20px;align-items:end;
-      max-width:960px;margin:52px auto 0;
+    .hero-mosaic{
+      display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;
+      max-width:980px;margin:42px auto 0;
     }
-    .stage-card{
-      border-radius:20px;overflow:hidden;background:var(--card);
-      border:1px solid var(--line-strong);
-      box-shadow:0 30px 70px rgba(0,0,0,0.75);
-      cursor:pointer;transition:transform .45s cubic-bezier(.22,.61,.36,1),border-color .3s ease;
+    .mosaic-tile{
+      position:relative;aspect-ratio:1/1;border-radius:16px;overflow:hidden;
+      background:var(--card);border:1px solid rgba(255,255,255,0.11);
+      box-shadow:0 18px 44px rgba(0,0,0,0.65);
+      cursor:pointer;transition:transform .38s cubic-bezier(.22,.61,.36,1),border-color .28s ease,box-shadow .35s ease;
     }
-    .stage-card:hover{transform:translateY(-6px);border-color:rgba(255,255,255,0.32);}
+    .mosaic-tile:hover{transform:translateY(-5px) scale(1.025);border-color:rgba(255,255,255,0.38);box-shadow:0 26px 56px rgba(0,0,0,0.82);z-index:3;}
+    .mosaic-img{width:100%;height:100%;transition:transform .5s cubic-bezier(.22,.61,.36,1);}
+    .mosaic-tile:hover .mosaic-img{transform:scale(1.04);}
 
     /* Showcase Anatomy Cards (2-col on desktop, split artwork + 1-sec logic) */
     .anatomy-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;}
@@ -190,8 +192,8 @@
     }
 
     @media (max-width:720px){
-      .hero-stage{grid-template-columns:1fr !important;max-width:320px !important;gap:14px !important;margin-top:40px !important;}
-      .stage-side{display:none !important;}
+      .hero-mosaic{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:10px !important;margin-top:34px !important;}
+      .mosaic-tile{border-radius:14px !important;}
       .anatomy-card{grid-template-columns:1fr !important;gap:16px !important;padding:14px !important;}
       .anatomy-body{padding:4px 4px 8px !important;}
       .bento-2{grid-template-columns:1fr !important;}
@@ -239,26 +241,28 @@
   </sc-if>
 
   <!-- HERO: Apple Pro Space Black Keynote Stage -->
-  <section id="top" data-screen-label="Hero" style="padding:112px 0 88px;background:radial-gradient(60% 45% at 50% 14%,rgba(255,255,255,0.035) 0%,rgba(0,0,0,0) 75%);">
+  <section id="top" data-screen-label="Hero" style="padding:94px 0 80px;background:radial-gradient(60% 45% at 50% 14%,rgba(255,255,255,0.035) 0%,rgba(0,0,0,0) 75%);">
     <div class="hero-spotlight" aria-hidden="true"></div>
     <div class="wrap" style="text-align:center;">
       <p class="eyebrow enter-1">Студия рекламного дизайна</p>
-      <h1 class="title-grad enter-2" style="margin:0 auto 20px;max-width:960px;font-size:clamp(36px,4.8vw,60px);font-weight:600;letter-spacing:-0.032em;line-height:1.06;">
+      <h1 class="title-grad enter-2" style="margin:0 auto 18px;max-width:960px;font-size:clamp(34px,4.6vw,58px);font-weight:600;letter-spacing:-0.032em;line-height:1.06;">
         Рекламные креативы,<br>которые невозможно пролистать.
       </h1>
-      <p class="enter-3" style="margin:0 auto 34px;max-width:600px;font-size:clamp(16px,1.3vw,19px);line-height:1.48;color:var(--txt-muted);font-weight:400;letter-spacing:-0.01em;">
+      <p class="enter-3" style="margin:0 auto 28px;max-width:580px;font-size:clamp(15px,1.25vw,18px);line-height:1.48;color:var(--txt-muted);font-weight:400;letter-spacing:-0.01em;">
         Каждый макет строится на психологии внимания, визуальной метафоре и точном оффере. Запуск новой партии за 2–4 дня.
       </p>
       <div class="hero-btns enter-3" style="display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;">
         <button class="btn-primary" onClick="{{ contact }}">Написать в Telegram</button>
-        <button class="btn-secondary" onClick="{{ navWorks }}">Смотреть витрину</button>
+        <button class="btn-secondary" onClick="{{ navWorks }}">Смотреть разборы</button>
       </div>
 
-      <!-- UPRIGHT 3-PIECE CONTRASTING HERO STAGE -->
-      <div class="hero-stage enter-4">
-        <div class="stage-card stage-side" onClick="{{ openHeroLeft }}" style="aspect-ratio:3/4;background:#121215 url('assets/creatives/kontur-smas.jpg') center/cover no-repeat;opacity:0.94;"></div>
-        <div class="stage-card" onClick="{{ openHeroCenter }}" style="aspect-ratio:3/4;background:#121215 url('assets/creatives/werk-detailing.jpg') center/cover no-repeat;"></div>
-        <div class="stage-card stage-side" onClick="{{ openHeroRight }}" style="aspect-ratio:3/4;background:#121215 url('assets/creatives/blanc-dental.jpg') center/cover no-repeat;opacity:0.94;"></div>
+      <!-- 5x2 UNIFORM SQUARE COLLAGE OF ALL 10 CREATIVES -->
+      <div class="hero-mosaic enter-4">
+        <sc-for list="{{ heroMosaic }}" as="tile" hint-placeholder-count="10">
+          <div class="mosaic-tile" onClick="{{ tile.onClick }}" title="{{ tile.brand }}">
+            <div class="mosaic-img" style="{{ tile.imgStyle }}"></div>
+          </div>
+        </sc-for>
       </div>
     </div>
   </section>
@@ -793,12 +797,35 @@ class Component extends DCLogic {
         onClick: () => this.openCreativeModal(c)
       }));
 
+    /* Alternating dark/light 5x2 visual rhythm for uniform square Hero collage */
+    const mosaicOrder = [
+      { idx: 1, pos: 'center 48%' }, /* WERK (dark) */
+      { idx: 2, pos: 'center 40%' }, /* KONTUR (light) */
+      { idx: 0, pos: 'center 46%' }, /* BLANC (dark) */
+      { idx: 3, pos: 'center 38%' }, /* THE FLUENT (light) */
+      { idx: 5, pos: 'center 42%' }, /* MARINA CREST (dark) */
+      { idx: 4, pos: 'center 46%' }, /* BASE CLUB (light) */
+      { idx: 6, pos: 'center 42%' }, /* ANDAMAN (dark) */
+      { idx: 7, pos: 'center 20%' }, /* VERA (light portrait) */
+      { idx: 8, pos: 'center 46%' }, /* SHIFT (dark) */
+      { idx: 9, pos: 'center 36%' }  /* SYNTH LAB (light) */
+    ];
+
+    const heroMosaic = mosaicOrder.map(m => {
+      const c = creatives[m.idx];
+      return {
+        brand: c.brand,
+        imgStyle: `background:#121215 url('${c.img}') ${m.pos}/cover no-repeat;`,
+        onClick: () => this.openCreativeModal(c)
+      };
+    });
+
     const modalImgStyle = this.state.modalImg
       ? `width:100%;aspect-ratio:3/4;max-height:74dvh;background:#08080a url('${this.state.modalImg}') center/contain no-repeat;`
       : 'width:100%;aspect-ratio:3/4;background:#08080a;';
 
     return {
-      filterTabs, filteredCreatives, modalImgStyle,
+      filterTabs, filteredCreatives, heroMosaic, modalImgStyle,
       menuOpen: this.state.menuOpen,
       modalOpen: this.state.modalOpen,
       modalMeta: this.state.modalMeta,
@@ -810,9 +837,6 @@ class Component extends DCLogic {
       closeMenu: () => this.setState({ menuOpen: false }),
       closeModal: () => this.setState({ modalOpen: false }),
       stopProp: (e) => { if (e && e.stopPropagation) e.stopPropagation(); },
-      openHeroLeft: () => this.openCreativeModal(creatives[2]),
-      openHeroCenter: () => this.openCreativeModal(creatives[1]),
-      openHeroRight: () => this.openCreativeModal(creatives[0]),
       navHome: () => this.scrollToId('top'),
       navWorks: () => this.scrollToId('works'),
       navLogic: () => this.scrollToId('logic'),
