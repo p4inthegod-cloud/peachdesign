@@ -799,23 +799,24 @@ class Component extends DCLogic {
 
     /* Alternating dark/light 5x2 visual rhythm for uniform square Hero collage */
     const mosaicOrder = [
-      { idx: 1, pos: 'center 48%' }, /* WERK (dark) */
-      { idx: 2, pos: 'center 40%' }, /* KONTUR (light) */
-      { idx: 0, pos: 'center 46%' }, /* BLANC (dark) */
-      { idx: 3, pos: 'center 38%' }, /* THE FLUENT (light) */
-      { idx: 5, pos: 'center 42%' }, /* MARINA CREST (dark) */
-      { idx: 4, pos: 'center 46%' }, /* BASE CLUB (light) */
-      { idx: 6, pos: 'center 42%' }, /* ANDAMAN (dark) */
-      { idx: 7, pos: 'center 20%' }, /* VERA (light portrait) */
-      { idx: 8, pos: 'center 46%' }, /* SHIFT (dark) */
-      { idx: 9, pos: 'center 36%' }  /* SYNTH LAB (light) */
+      { idx: 1, pos: 'center 38%' },                     /* WERK (dark) */
+      { idx: 2, pos: 'center 46%' },                     /* KONTUR (light) */
+      { idx: 0, pos: 'center 46%' },                     /* BLANC (dark) */
+      { idx: 3, pos: 'center 38%' },                     /* THE FLUENT (light) */
+      { idx: 5, pos: 'center 42%' },                     /* MARINA CREST (dark) */
+      { idx: 4, pos: 'center 6%' },                      /* BASE CLUB (light) */
+      { idx: 6, pos: 'center 42%' },                     /* ANDAMAN (dark) */
+      { idx: 7, pos: 'center 0%', size: '108% auto' },   /* VERA (light editorial portrait) */
+      { idx: 8, pos: 'center 4%' },                      /* SHIFT (dark) */
+      { idx: 9, pos: 'center 36%' }                      /* SYNTH LAB (light) */
     ];
 
     const heroMosaic = mosaicOrder.map(m => {
       const c = creatives[m.idx];
+      const bgSize = m.size || 'cover';
       return {
         brand: c.brand,
-        imgStyle: `background:#121215 url('${c.img}') ${m.pos}/cover no-repeat;`,
+        imgStyle: `background:#121215 url('${c.img}') ${m.pos}/${bgSize} no-repeat;`,
         onClick: () => this.openCreativeModal(c)
       };
     });
