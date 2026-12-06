@@ -1,16 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" shape-rendering="geometricPrecision">
   <defs>
-    <linearGradient id="favWave" x1="4" y1="32" x2="60" y2="32" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.1"/>
-      <stop offset="25%" stop-color="#ffffff" stop-opacity="0.92"/>
+    <linearGradient id="favRibbon" x1="4" y1="32" x2="60" y2="32" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="20%" stop-color="#f5f5f7" stop-opacity="0.9"/>
       <stop offset="50%" stop-color="#ffffff" stop-opacity="1"/>
-      <stop offset="75%" stop-color="#ffffff" stop-opacity="0.92"/>
-      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.1"/>
+      <stop offset="80%" stop-color="#f5f5f7" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
     </linearGradient>
   </defs>
   <rect width="64" height="64" rx="16" fill="#000000"/>
   <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="15.25" stroke="#ffffff" stroke-opacity="0.14" stroke-width="1.5"/>
-  <!-- Iconic A + sweeping S-wave -->
-  <path d="M 18 46 L 28.5 20.5 M 22.2 37.5 H 37.5" stroke="#f5f5f7" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M 5 18 C 18 11 27 14 33 32 C 39 50 48 53 59 46" stroke="url(#favWave)" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M 18.2 46 L 28.4 20.4 M 22.8 36.2 H 34.4" stroke="#f5f5f7" stroke-width="3.6" stroke-linecap="butt"/>
+  <path d="M 4 20 L 5.8 18.8 L 7.55 17.77 L 9.24 16.9 L 10.88 16.19 L 12.44 15.65 L 13.95 15.26 L 15.38 15.03 L 16.73 14.95 L 18.01 15.01 L 19.22 15.21 L 20.36 15.54 L 21.43 16 L 22.46 16.58 L 23.45 17.29 L 24.4 18.14 L 25.32 19.13 L 26.21 20.26 L 27.08 21.54 L 27.92 22.98 L 28.74 24.57 L 29.52 26.32 L 30.27 28.23 L 30.99 30.3 L 31.67 32.53 L 32.41 34.89 L 33.2 37.1 L 34.06 39.16 L 34.96 41.06 L 35.93 42.81 L 36.95 44.4 L 38.02 45.83 L 39.15 47.1 L 40.33 48.21 L 41.56 49.14 L 42.84 49.9 L 44.15 50.48 L 45.49 50.87 L 46.84 51.08 L 48.2 51.1 L 49.56 50.95 L 50.9 50.62 L 52.23 50.13 L 53.54 49.48 L 54.84 48.68 L 56.14 47.73 L 57.43 46.63 L 58.71 45.39 L 60 44 L 60 44 L 58.55 45.2 L 57.12 46.24 L 55.72 47.12 L 54.36 47.82 L 53.03 48.37 L 51.76 48.75 L 50.53 48.98 L 49.37 49.05 L 48.26 48.99 L 47.2 48.79 L 46.2 48.47 L 45.23 48.02 L 44.29 47.44 L 43.37 46.73 L 42.47 45.89 L 41.59 44.9 L 40.73 43.76 L 39.88 42.48 L 39.06 41.04 L 38.25 39.44 L 37.48 37.68 L 36.73 35.77 L 36.01 33.7 L 35.33 31.47 L 34.59 29.11 L 33.79 26.9 L 32.94 24.84 L 32.02 22.93 L 31.04 21.18 L 30 19.58 L 28.89 18.15 L 27.72 16.87 L 26.48 15.77 L 25.19 14.83 L 23.84 14.08 L 22.44 13.5 L 21.01 13.12 L 19.54 12.92 L 18.06 12.9 L 16.56 13.05 L 15.06 13.38 L 13.54 13.86 L 12 14.51 L 10.45 15.31 L 8.88 16.25 L 7.28 17.35 L 5.66 18.6 L 4 20 Z" fill="url(#favRibbon)"/>
 </svg>
