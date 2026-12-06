@@ -161,6 +161,7 @@
     .w-muse{background-image:url('assets/creatives/thumbs/muse-color-lab-424.jpg');background-image:-webkit-image-set(url('assets/creatives/thumbs/muse-color-lab-212.jpg') 1x,url('assets/creatives/thumbs/muse-color-lab-318.jpg') 1.5x,url('assets/creatives/thumbs/muse-color-lab-424.jpg') 2x,url('assets/creatives/muse-color-lab.jpg') 3x);background-image:image-set(url('assets/creatives/thumbs/muse-color-lab-212.jpg') 1x,url('assets/creatives/thumbs/muse-color-lab-318.jpg') 1.5x,url('assets/creatives/thumbs/muse-color-lab-424.jpg') 2x,url('assets/creatives/muse-color-lab.jpg') 3x);}
 
     /* Practical Niche Portfolio Grid (3-col studio cards, 1-sentence caption) */
+    .filter-bar{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;background:#141418;border:1px solid var(--line);border-radius:980px;}
     .work-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;}
     .work-card{
       display:flex;flex-direction:column;
@@ -231,6 +232,7 @@
     }
 
     @media (max-width:640px){
+      .filter-bar{border-radius:18px !important;padding:6px !important;width:100% !important;}
       .hero-wall{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:10px !important;max-width:440px !important;padding-bottom:28px !important;}
       .wall-card{border-radius:12px !important;}
       .wall-card:nth-child(n){--y:0px;}
@@ -338,7 +340,7 @@
         </div>
 
         <!-- Apple Segmented Niche Filter Control -->
-        <div style="display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;background:#141418;border:1px solid var(--line);border-radius:980px;">
+        <div class="filter-bar">
           <sc-for list="{{ filterTabs }}" as="tab" hint-placeholder-count="5">
             <button onClick="{{ tab.onClick }}" style="{{ tab.style }}">{{ tab.label }}</button>
           </sc-for>
@@ -346,7 +348,7 @@
       </div>
 
       <!-- 3-COLUMN PRACTICAL GALLERY GRID -->
-      <div class="work-grid reveal">
+      <div class="work-grid">
         <sc-for list="{{ filteredCreatives }}" as="item" hint-placeholder-count="18">
           <div class="work-card" onClick="{{ item.onClick }}">
             <div class="work-art-wrap">
@@ -663,7 +665,7 @@ class Component extends DCLogic {
             this._io.unobserve(en.target);
           }
         });
-      }, { threshold: 0.08 });
+      }, { threshold: 0.01 });
       setTimeout(() => {
         document.querySelectorAll('.reveal').forEach((el) => this._io && this._io.observe(el));
       }, 60);
