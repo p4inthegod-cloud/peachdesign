@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 244 64" width="244" height="64" fill="none">
+  <defs>
+    <linearGradient id="peachWaveGrad" x1="4" y1="32" x2="240" y2="32" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="16%" stop-color="#ffffff" stop-opacity="0.88"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="1"/>
+      <stop offset="84%" stop-color="#ffffff" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <!-- P -->
+  <path d="M 24 44 V 22 H 34.5 C 39.2 22 41.5 24.4 41.5 28 C 41.5 31.6 39.2 34 34.5 34 H 24" stroke="#f5f5f7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- E -->
+  <path d="M 81 22 H 64 V 44 H 81 M 64 33 H 78.5" stroke="#f5f5f7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- A left leg + crossbar -->
+  <path d="M 103.5 44 L 113.5 22.4 M 107.2 36.2 H 124.2" stroke="#f5f5f7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Sweeping S-wave forming the right leg of A -->
+  <path d="M 4 15 C 50 4 108 6 122 33 C 136 60 194 62 240 51" stroke="url(#peachWaveGrad)" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- C -->
+  <path d="M 171 25.5 C 169 23.2 166.1 22 162.8 22 C 156.5 22 152 26.8 152 33 C 152 39.2 156.5 44 162.8 44 C 166.1 44 169 42.8 171 40.5" stroke="#f5f5f7" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- H -->
+  <path d="M 197 22 V 44 M 216 22 V 44 M 197 33 H 216" stroke="#f5f5f7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
