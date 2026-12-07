@@ -3,25 +3,36 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PEACH — Студия рекламного дизайна</title>
+<meta name="description" content="Студия рекламного дизайна PEACH. Продающие рекламные креативы разных форматов для бизнеса, таргетологов и команд трафика. Запуск новой серии за 48 часов.">
+<meta name="theme-color" content="#000000">
+<style>html,body{margin:0;padding:0;background:#000;color:#f5f5f7}x-dc{display:none!important}</style>
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=3">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=3">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=3">
+<link rel="preconnect" href="https://unpkg.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="script" href="https://unpkg.com/react@18.3.1/umd/react.production.min.js" integrity="sha384-DGyLxAyjq0f9SPpVevD6IgztCFlnMF6oW/XQGmfe+IsZ8TqEiDrcHkMLKI6fiB/Z" crossorigin="anonymous">
+<link rel="preload" as="script" href="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" integrity="sha384-gTGxhz21lVGYNMcdJOyq01Edg0jhn/c22nsx0kyqP0TxaV5WVdsSH1fSDUf5YJj1" crossorigin="anonymous">
+<link rel="preload" as="image" href="assets/logo.svg?v=4" fetchpriority="high">
+<link rel="preload" as="image" imagesrcset="assets/creatives/thumbs/gaming-club-sm.jpg?v=hq 1x, assets/creatives/thumbs/gaming-club-md.jpg?v=hq 1.5x, assets/creatives/thumbs/gaming-club-md.jpg?v=hq 2x, assets/creatives/thumbs/gaming-club-hd.jpg?v=hq 3x" fetchpriority="high">
+<link rel="preload" as="image" imagesrcset="assets/creatives/thumbs/buket-60min-sm.jpg?v=hq 1x, assets/creatives/thumbs/buket-60min-md.jpg?v=hq 1.5x, assets/creatives/thumbs/buket-60min-md.jpg?v=hq 2x, assets/creatives/thumbs/buket-60min-hd.jpg?v=hq 3x">
+<link rel="preload" as="image" imagesrcset="assets/creatives/thumbs/kuhni-pod-klyuch-sm.jpg?v=hq 1x, assets/creatives/thumbs/kuhni-pod-klyuch-md.jpg?v=hq 1.5x, assets/creatives/thumbs/kuhni-pod-klyuch-md.jpg?v=hq 2x, assets/creatives/thumbs/kuhni-pod-klyuch-hd.jpg?v=hq 3x">
+<link rel="preload" as="image" imagesrcset="assets/creatives/thumbs/krossovki-sm.jpg?v=hq 1x, assets/creatives/thumbs/krossovki-md.jpg?v=hq 1.5x, assets/creatives/thumbs/krossovki-md.jpg?v=hq 2x, assets/creatives/thumbs/krossovki-hd.jpg?v=hq 3x">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&display=swap" rel="stylesheet">
 <script src="./support.js"></script>
 </head>
 <body>
 <x-dc>
 <helmet>
   <title>PEACH — Студия рекламного дизайна</title>
-  <meta name="description" content="Студия рекламного дизайна PEACH. Сильные рекламные креативы разных форматов для бизнеса, таргетологов и трафик-команд. 30 готовых работ по нишам.">
+  <meta name="description" content="Студия рекламного дизайна PEACH. Продающие рекламные креативы разных форматов для бизнеса, таргетологов и команд трафика. Запуск новой серии за 48 часов.">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=3">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=3">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=3">
   <meta property="og:title" content="PEACH — Студия рекламного дизайна">
-  <meta property="og:description" content="Рекламные креативы, которые невозможно пролистать. Портфолио студии по нишам.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
-  <script src="image-slot.js"></script>
+  <meta property="og:description" content="Рекламные креативы, которые невозможно пролистать. Запуск новой серии за 48 часов.">
   <style>
     :root{
       --bg:#000000;
@@ -55,13 +66,15 @@
     .wrap{width:100%;max-width:1160px;margin:0 auto;padding:0 clamp(20px,4vw,40px);}
     .wrap-wall{width:100%;max-width:1416px;margin:0 auto;padding:0 clamp(16px,2.5vw,32px);position:relative;z-index:1;}
 
-    @keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
-    .enter-1{animation:fadeUp .7s cubic-bezier(.22,.61,.36,1) both;}
-    .enter-2{animation:fadeUp .7s cubic-bezier(.22,.61,.36,1) .08s both;}
-    .enter-3{animation:fadeUp .7s cubic-bezier(.22,.61,.36,1) .16s both;}
-    .enter-4{animation:fadeUp .7s cubic-bezier(.22,.61,.36,1) .24s both;}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+    .enter-1{animation:fadeUp .38s cubic-bezier(.22,1,.36,1) both;}
+    .enter-2{animation:fadeUp .40s cubic-bezier(.22,1,.36,1) .03s both;}
+    .enter-3{animation:fadeUp .42s cubic-bezier(.22,1,.36,1) .06s both;}
+    .enter-4{animation:fadeUp .44s cubic-bezier(.22,1,.36,1) .08s both;}
 
-    .reveal{opacity:0;transform:translateY(20px);transition:opacity .7s cubic-bezier(.22,.61,.36,1),transform .7s cubic-bezier(.22,.61,.36,1);will-change:opacity,transform;}
+    #logic,#pricing,#process,#contact,footer{content-visibility:auto;contain-intrinsic-size:auto 560px;}
+
+    .reveal{opacity:0;transform:translateY(18px);transition:opacity .58s cubic-bezier(.22,1,.36,1),transform .58s cubic-bezier(.22,1,.36,1);}
     .reveal.is-in{opacity:1;transform:translateY(0);}
 
     /* Apple Glass Navbar */
@@ -152,7 +165,6 @@
         opacity .3s ease,
         filter .3s ease,
         background .32s ease;
-      will-change:transform;
     }
     .j-tile::before{
       content:"";position:absolute;inset:-20px -18px -24px;border-radius:34px;
@@ -186,6 +198,7 @@
         opacity:0.16;
       }
       .j-tile:hover{
+        will-change:transform;
         transform:translate3d(var(--tx,0px),calc(var(--ty,0px) - 10px),0) rotate(0deg) scale(1.065);
         background:linear-gradient(155deg,rgba(255,255,255,0.55) 0%,rgba(var(--glow,255,255,255),0.44) 36%,rgba(16,16,22,0.96) 66%,rgba(var(--glow,255,255,255),0.78) 100%);
         box-shadow:
@@ -209,7 +222,7 @@
       .j-slot{transform:none !important;}
       .j-tile,.j-tile::before,.j-frame::after{transition:none !important;}
     }
-    .j-img{width:100%;height:100%;background-size:100% 100%;background-position:center;background-repeat:no-repeat;transform:translateZ(0);}
+    .j-img{width:100%;height:100%;background-color:#0e0e11;background-image:radial-gradient(ellipse at 50% 42%,rgba(var(--glow,255,255,255),0.11),#0c0c10 74%);background-size:100% 100%;background-position:center;background-repeat:no-repeat;transform:translateZ(0);}
 
     .work-fmt{
       font-size:11px;font-weight:500;letter-spacing:0.01em;
@@ -330,9 +343,9 @@
         <div id="hero-mosaic" class="hero-justified" style="{{ heroWallStyle }}">
           <sc-for list="{{ heroTiles }}" as="tile" hint-placeholder-count="30">
             <div class="j-slot" data-ps="{{ tile.ps }}" style="{{ tile.slotStyle }}">
-              <div class="j-tile" onClick="{{ tile.onClick }}" title="{{ tile.title }}" style="{{ tile.boxStyle }}">
+              <div class="j-tile" data-hd="{{ tile.hdUrl }}" onClick="{{ tile.onClick }}" title="{{ tile.title }}" style="{{ tile.boxStyle }}">
                 <div class="j-frame" style="{{ tile.frameStyle }}">
-                  <div class="j-img" style="{{ tile.imgStyle }}"></div>
+                  <div class="j-img" data-bg="{{ tile.lazyBg }}" data-fb="{{ tile.fbUrl }}" style="{{ tile.imgStyle }}"></div>
                 </div>
               </div>
             </div>
@@ -711,6 +724,82 @@ class Component extends DCLogic {
       this._cancelParallaxRaf = () => { if (pRaf) cancelAnimationFrame(pRaf); pRaf = 0; };
       setTimeout(() => runParallax(true), 80);
     }
+    /* Lazy-load offscreen creative cards (2-stage: tight on initial paint, wide 520px lookahead once scrolling) */
+    if (typeof window !== 'undefined') {
+      const applyBg = (imgEl) => {
+        if (!imgEl || imgEl.getAttribute('data-loaded') === '1') return;
+        const bg = imgEl.getAttribute('data-bg');
+        if (!bg) return;
+        imgEl.style.backgroundImage = bg;
+        if (!imgEl.style.backgroundImage) {
+          const fb = imgEl.getAttribute('data-fb');
+          if (fb) imgEl.style.backgroundImage = `url('${fb}')`;
+        }
+        imgEl.setAttribute('data-loaded', '1');
+      };
+      const mountLazyObserver = (margin) => {
+        if (this._lazyIo) this._lazyIo.disconnect();
+        const wall = document.getElementById('hero-mosaic');
+        if (!wall) return;
+        const targets = wall.querySelectorAll('.j-img[data-bg]:not([data-loaded="1"])');
+        if (!targets.length) return;
+        if (typeof IntersectionObserver === 'undefined') {
+          targets.forEach(applyBg);
+          return;
+        }
+        this._lazyIo = new IntersectionObserver((entries) => {
+          for (let i = 0; i < entries.length; i++) {
+            const en = entries[i];
+            if (en.isIntersecting) {
+              applyBg(en.target);
+              this._lazyIo && this._lazyIo.unobserve(en.target);
+            }
+          }
+        }, { rootMargin: margin });
+        targets.forEach((el) => {
+          if (el.getAttribute('data-bg')) this._lazyIo.observe(el);
+        });
+      };
+      this._lazyWide = false;
+      this._syncLazy = () => mountLazyObserver(this._lazyWide ? '520px 0px' : '40px 0px');
+      this._onLazyScroll = () => {
+        if (!this._lazyWide && (window.pageYOffset || 0) > 24) {
+          this._lazyWide = true;
+          mountLazyObserver('520px 0px');
+          window.removeEventListener('scroll', this._onLazyScroll);
+        }
+      };
+      window.addEventListener('scroll', this._onLazyScroll, { passive: true });
+      setTimeout(() => this._syncLazy && this._syncLazy(), 40);
+
+      /* Prefetch -hd Lightbox image only on intentional desktop hover (180ms dwell) */
+      if (window.matchMedia && window.matchMedia('(pointer: fine)').matches) {
+        const prefetched = new Set();
+        let pfTimer = 0;
+        setTimeout(() => {
+          const wall = document.getElementById('hero-mosaic');
+          if (!wall) return;
+          this._onTileOver = (e) => {
+            const tile = e.target && e.target.closest ? e.target.closest('.j-tile') : null;
+            if (!tile) return;
+            const url = tile.getAttribute('data-hd');
+            if (!url || prefetched.has(url)) return;
+            if (pfTimer) clearTimeout(pfTimer);
+            pfTimer = setTimeout(() => {
+              prefetched.add(url);
+              const im = new Image();
+              im.decoding = 'async';
+              im.src = url;
+            }, 180);
+          };
+          this._onTileOut = () => { if (pfTimer) { clearTimeout(pfTimer); pfTimer = 0; } };
+          wall.addEventListener('mouseover', this._onTileOver, { passive: true });
+          wall.addEventListener('mouseleave', this._onTileOut, { passive: true });
+          this._wallEl = wall;
+          this._clearPfTimer = () => { if (pfTimer) clearTimeout(pfTimer); };
+        }, 80);
+      }
+    }
     if (typeof IntersectionObserver !== 'undefined') {
       this._io = new IntersectionObserver((entries) => {
         entries.forEach((en) => {
@@ -729,8 +818,18 @@ class Component extends DCLogic {
       }, 60);
     }
   }
+  componentDidUpdate() {
+    if (this._syncLazy) this._syncLazy();
+  }
   componentWillUnmount() {
     if (this._io) this._io.disconnect();
+    if (this._lazyIo) this._lazyIo.disconnect();
+    if (this._onLazyScroll) window.removeEventListener('scroll', this._onLazyScroll);
+    if (this._wallEl && this._onTileOver) {
+      this._wallEl.removeEventListener('mouseover', this._onTileOver);
+      this._wallEl.removeEventListener('mouseleave', this._onTileOut);
+    }
+    if (this._clearPfTimer) this._clearPfTimer();
     if (this._onResize) window.removeEventListener('resize', this._onResize);
     if (this._rTimer) clearTimeout(this._rTimer);
     if (this._heroEl && this._heroMove) {
@@ -875,13 +974,20 @@ class Component extends DCLogic {
         const fSc  = fScNum.toFixed(3);
         const glow = c.glow || '255,255,255';
 
+        const eagerCount = isMob ? 5 : 8;
+        const imgSet = `image-set(url('assets/creatives/thumbs/${c.slug}-sm.jpg?v=hq') 1x,url('assets/creatives/thumbs/${c.slug}-md.jpg?v=hq') 1.5x,url('assets/creatives/thumbs/${c.slug}-md.jpg?v=hq') 2x,url('assets/creatives/thumbs/${c.slug}-hd.jpg?v=hq') 3x)`;
+        const isEager = gIdx < eagerCount;
+
         out.push({
           title: c.brand + ' · ' + c.niche + ' (' + c.fmt + ')',
           ps: ps.toFixed(2),
+          hdUrl: `assets/creatives/thumbs/${c.slug}-hd.jpg?v=hq`,
+          fbUrl: `assets/creatives/thumbs/${c.slug}-md.jpg?v=hq`,
+          lazyBg: isEager ? '' : imgSet,
           slotStyle: `width:calc((100% - ${(totalGap + 0.5).toFixed(1)}px) * ${share});margin-right:${mr}px;margin-bottom:${mb}px;--z:${z};`,
           boxStyle: `--rot:${fRot}deg;--ty:${fTy}px;--tx:${fTx}px;--sc:${fSc};--glow:${glow};`,
           frameStyle: `aspect-ratio:${c.w}/${c.h};`,
-          imgStyle: `background-color:#0e0e11;background-image:image-set(url('assets/creatives/thumbs/${c.slug}-sm.jpg?v=hq') 1x,url('assets/creatives/thumbs/${c.slug}-md.jpg?v=hq') 1.5x,url('assets/creatives/thumbs/${c.slug}-md.jpg?v=hq') 2x,url('assets/creatives/thumbs/${c.slug}-hd.jpg?v=hq') 3x);`,
+          imgStyle: isEager ? `background-image:${imgSet};` : '',
           onClick: () => this.openCreativeModal(c)
         });
         gIdx++;
