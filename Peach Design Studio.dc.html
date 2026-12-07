@@ -576,7 +576,10 @@
         <button onClick="{{ closeModal }}" aria-label="Закрыть" style="position:absolute;top:14px;right:14px;z-index:5;width:36px;height:36px;border-radius:99px;background:rgba(255,255,255,0.12);border:none;color:#f5f5f7;font-size:20px;line-height:1;cursor:pointer;">×</button>
         <div class="modal-split" style="{{ modalGridStyle }}">
           <div style="{{ modalFrameStyle }}">
-            <div style="{{ modalImgStyle }}"></div>
+            <div style="{{ modalStageStyle }}">
+              <div style="{{ modalBaseStyle }}"></div>
+              <div style="{{ modalHiStyle }}"></div>
+            </div>
           </div>
           <div style="padding:6px 4px;display:flex;flex-direction:column;gap:18px;">
             <div>
@@ -610,7 +613,9 @@ class Component extends DCLogic {
     menuOpen: false,
     vw: (typeof window !== 'undefined' && window.innerWidth) ? window.innerWidth : 1440,
     modalOpen: false,
+    modalSlug: '',
     modalImg: '',
+    modalHiReady: false,
     modalBrand: '',
     modalNiche: '',
     modalDesc: '',
@@ -773,33 +778,34 @@ class Component extends DCLogic {
       window.addEventListener('scroll', this._onLazyScroll, { passive: true });
       setTimeout(() => this._syncLazy && this._syncLazy(), 40);
 
-      /* Prefetch -hd Lightbox image only on intentional desktop hover (180ms dwell) */
-      if (window.matchMedia && window.matchMedia('(pointer: fine)').matches) {
-        const prefetched = new Set();
-        let pfTimer = 0;
-        setTimeout(() => {
-          const wall = document.getElementById('hero-mosaic');
-          if (!wall) return;
-          this._onTileOver = (e) => {
-            const tile = e.target && e.target.closest ? e.target.closest('.j-tile') : null;
-            if (!tile) return;
-            const url = tile.getAttribute('data-hd');
-            if (!url || prefetched.has(url)) return;
-            if (pfTimer) clearTimeout(pfTimer);
-            pfTimer = setTimeout(() => {
-              prefetched.add(url);
-              const im = new Image();
-              im.decoding = 'async';
-              im.src = url;
-            }, 180);
-          };
+      /* Prefetch optimal modal image early: 35ms hover dwell on desktop + 0ms on pointerdown/touchstart */
+      let pfTimer = 0;
+      setTimeout(() => {
+        const wall = document.getElementById('hero-mosaic');
+        if (!wall) return;
+        const startFromEvent = (e, instant) => {
+          const tile = e.target && e.target.closest ? e.target.closest('.j-tile') : null;
+          if (!tile) return;
+          const url = tile.getAttribute('data-hd');
+          if (!url) return;
+          if (pfTimer) { clearTimeout(pfTimer); pfTimer = 0; }
+          if (instant) {
+            this.prefetchModalImg(url);
+          } else {
+            pfTimer = setTimeout(() => { pfTimer = 0; this.prefetchModalImg(url); }, 35);
+          }
+        };
+        this._onTileDown = (e) => startFromEvent(e, true);
+        wall.addEventListener('pointerdown', this._onTileDown, { passive: true });
+        if (window.matchMedia && window.matchMedia('(pointer: fine)').matches) {
+          this._onTileOver = (e) => startFromEvent(e, false);
           this._onTileOut = () => { if (pfTimer) { clearTimeout(pfTimer); pfTimer = 0; } };
           wall.addEventListener('mouseover', this._onTileOver, { passive: true });
           wall.addEventListener('mouseleave', this._onTileOut, { passive: true });
-          this._wallEl = wall;
-          this._clearPfTimer = () => { if (pfTimer) clearTimeout(pfTimer); };
-        }, 80);
-      }
+        }
+        this._wallEl = wall;
+        this._clearPfTimer = () => { if (pfTimer) clearTimeout(pfTimer); };
+      }, 60);
     }
     if (typeof IntersectionObserver !== 'undefined') {
       this._io = new IntersectionObserver((entries) => {
@@ -826,9 +832,10 @@ class Component extends DCLogic {
     if (this._io) this._io.disconnect();
     if (this._lazyIo) this._lazyIo.disconnect();
     if (this._onLazyScroll) window.removeEventListener('scroll', this._onLazyScroll);
-    if (this._wallEl && this._onTileOver) {
-      this._wallEl.removeEventListener('mouseover', this._onTileOver);
-      this._wallEl.removeEventListener('mouseleave', this._onTileOut);
+    if (this._wallEl) {
+      if (this._onTileDown) this._wallEl.removeEventListener('pointerdown', this._onTileDown);
+      if (this._onTileOver) this._wallEl.removeEventListener('mouseover', this._onTileOver);
+      if (this._onTileOut) this._wallEl.removeEventListener('mouseleave', this._onTileOut);
     }
     if (this._clearPfTimer) this._clearPfTimer();
     if (this._onResize) window.removeEventListener('resize', this._onResize);
@@ -855,10 +862,52 @@ class Component extends DCLogic {
     const url = text ? base + '?text=' + encodeURIComponent(text) : base;
     window.open(url, '_blank', 'noopener,noreferrer');
   }
+  getModalHiUrl(slug, orient) {
+    /* 16:9 -md is already full 1024x571 (zero duplicate download on Retina);
+       1:1 & 3:4 modal slot is ~402px wide so -md (560-720px, ~1.4-1.8x) is razor-sharp & 2x faster on 1x */
+    if (orient === 'wide') return 'assets/creatives/thumbs/' + slug + '-md.jpg?v=hq';
+    const dpr = (typeof window !== 'undefined' && window.devicePixelRatio) ? window.devicePixelRatio : 1;
+    return 'assets/creatives/thumbs/' + slug + (dpr > 1.25 ? '-hd' : '-md') + '.jpg?v=hq';
+  }
+  prefetchModalImg(url, onReady) {
+    if (!url || typeof window === 'undefined') return;
+    if (!this._hdCache) this._hdCache = new Map();
+    const entry = this._hdCache.get(url);
+    if (entry === 'ready') {
+      if (onReady) onReady();
+      return;
+    }
+    if (entry && entry.cbs) {
+      if (onReady) entry.cbs.push(onReady);
+      return;
+    }
+    const bucket = { cbs: onReady ? [onReady] : [] };
+    this._hdCache.set(url, bucket);
+    const finish = () => {
+      this._hdCache.set(url, 'ready');
+      const cbs = bucket.cbs;
+      bucket.cbs = [];
+      for (let i = 0; i < cbs.length; i++) cbs[i]();
+    };
+    const im = new Image();
+    im.decoding = 'async';
+    im.onload = () => {
+      if (typeof im.decode === 'function') im.decode().then(finish, finish);
+      else finish();
+    };
+    im.onerror = () => { this._hdCache.delete(url); };
+    im.src = url;
+  }
   openCreativeModal(c) {
+    const hiUrl = this.getModalHiUrl(c.slug, c.orient);
+    const alreadyReady = !!(this._hdCache && this._hdCache.get(hiUrl) === 'ready');
+    const reqId = (this._modalReqId || 0) + 1;
+    this._modalReqId = reqId;
     this.setState({
       modalOpen: true,
-      modalImg: 'assets/creatives/thumbs/' + c.slug + '-hd.jpg?v=hq',
+      modalSlug: c.slug,
+      modalImg: hiUrl,
+      modalHiReady: alreadyReady,
       modalBrand: c.brand,
       modalNiche: c.niche,
       modalDesc: c.desc,
@@ -868,6 +917,13 @@ class Component extends DCLogic {
       modalOrient: c.orient,
       modalGlow: c.glow || '255,255,255'
     });
+    if (!alreadyReady) {
+      this.prefetchModalImg(hiUrl, () => {
+        if (this._modalReqId === reqId && this.state.modalOpen) {
+          this.setState({ modalHiReady: true });
+        }
+      });
+    }
   }
 
   packJustifiedRows(list, containerW, gap, rowGap, targetH, mode) {
@@ -982,7 +1038,7 @@ class Component extends DCLogic {
         out.push({
           title: c.brand + ' · ' + c.niche + ' (' + c.fmt + ')',
           ps: ps.toFixed(2),
-          hdUrl: `assets/creatives/thumbs/${c.slug}-hd.jpg?v=hq`,
+          hdUrl: this.getModalHiUrl(c.slug, c.orient),
           fbUrl: `assets/creatives/thumbs/${c.slug}-md.jpg?v=hq`,
           lazyBg: isEager ? '' : imgSet,
           slotStyle: `width:calc((100% - ${(totalGap + 0.5).toFixed(1)}px) * ${share});margin-right:${mr}px;margin-bottom:${mb}px;--z:${z};`,
@@ -1064,13 +1120,21 @@ class Component extends DCLogic {
     const modalBoxStyle = `position:relative;width:100%;max-width:${isModalWide ? 920 : 880}px;max-height:92dvh;overflow-y:auto;border-radius:28px;background:#121215;border:1px solid rgba(${mg},0.28);padding:24px;box-shadow:0 0 88px -22px rgba(${mg},0.34),0 36px 96px rgba(0,0,0,0.9);`;
     const modalFrameStyle = `border-radius:16px;padding:3px;background:linear-gradient(155deg,rgba(255,255,255,0.22),rgba(14,14,18,0.96) 45%,rgba(${mg},0.42));box-shadow:0 0 42px -12px rgba(${mg},0.36),0 18px 44px rgba(0,0,0,0.72);`;
     const modalGridStyle = isModalWide ? 'grid-template-columns:1fr;gap:20px;' : '';
-    const modalImgStyle = this.state.modalImg
-      ? `width:100%;aspect-ratio:${mw}/${mh};max-height:${isModalWide ? '62dvh' : '74dvh'};border-radius:13px;overflow:hidden;background:#08080a url('${this.state.modalImg}') center/contain no-repeat;`
-      : `width:100%;aspect-ratio:3/4;border-radius:13px;background:#08080a;`;
+    const mSlug = this.state.modalSlug;
+    const modalBaseSet = mSlug
+      ? `image-set(url('assets/creatives/thumbs/${mSlug}-sm.jpg?v=hq') 1x,url('assets/creatives/thumbs/${mSlug}-md.jpg?v=hq') 1.5x,url('assets/creatives/thumbs/${mSlug}-md.jpg?v=hq') 2x,url('assets/creatives/thumbs/${mSlug}-hd.jpg?v=hq') 3x)`
+      : 'none';
+    const modalStageStyle = `position:relative;width:100%;aspect-ratio:${mw}/${mh};max-height:${isModalWide ? '62dvh' : '74dvh'};border-radius:13px;overflow:hidden;background:#08080a;`;
+    const modalBaseStyle = mSlug
+      ? `position:absolute;inset:0;background-image:${modalBaseSet};background-position:center;background-size:contain;background-repeat:no-repeat;`
+      : 'position:absolute;inset:0;';
+    const modalHiStyle = (this.state.modalImg && this.state.modalHiReady)
+      ? `position:absolute;inset:0;background-image:url('${this.state.modalImg}');background-position:center;background-size:contain;background-repeat:no-repeat;opacity:1;transition:opacity .12s ease;`
+      : 'position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .12s ease;';
 
     return {
       heroTiles, heroWallStyle,
-      modalBoxStyle, modalFrameStyle, modalGridStyle, modalImgStyle,
+      modalBoxStyle, modalFrameStyle, modalGridStyle, modalStageStyle, modalBaseStyle, modalHiStyle,
       menuOpen: this.state.menuOpen,
       modalOpen: this.state.modalOpen,
       modalBrand: this.state.modalBrand,
