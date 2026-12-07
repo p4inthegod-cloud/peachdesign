@@ -116,30 +116,93 @@
     }
     #top > .wrap,#top > .wrap-wall{position:relative;z-index:1;}
     .hero-wall-stage{
-      position:relative;margin:38px auto 0;
-      background:radial-gradient(66% 44% at 50% 34%,rgba(255,255,255,0.055) 0%,rgba(0,0,0,0) 74%);
+      position:relative;margin:22px auto 0;
+      background:
+        radial-gradient(58% 36% at 50% 18%,rgba(255,255,255,0.048) 0%,rgba(0,0,0,0) 70%),
+        radial-gradient(46% 32% at 22% 46%,rgba(232,120,96,0.045) 0%,rgba(0,0,0,0) 72%),
+        radial-gradient(46% 32% at 78% 58%,rgba(128,116,255,0.045) 0%,rgba(0,0,0,0) 72%);
     }
-    /* Justified Row Mosaic (exact native aspect ratios, 0% crop, 0 gaps, 100% flush edges) */
+    /* Art-Director Table: tactile glowing cards with organic tilt/stagger (0% crop) */
     .hero-justified{
       display:flex;flex-wrap:wrap;align-items:flex-start;
-      max-width:1352px;margin:0 auto;padding:6px 0 18px;
+      max-width:1368px;margin:0 auto;padding:24px 16px 46px;
+      position:relative;
     }
     .j-tile{
-      position:relative;border-radius:14px;overflow:hidden;
-      background:#0e0e11;flex-shrink:0;
-      box-shadow:0 0 0 1px rgba(255,255,255,0.12),0 18px 42px rgba(0,0,0,0.72);
+      position:relative;box-sizing:border-box;
+      border-radius:16px;padding:3px;
+      overflow:visible;flex-shrink:0;
+      z-index:var(--z,1);
+      background:linear-gradient(155deg,rgba(255,255,255,0.22) 0%,rgba(24,24,30,0.96) 28%,rgba(12,12,16,0.98) 68%,rgba(var(--glow,255,255,255),0.40) 100%);
+      box-shadow:
+        0 14px 34px rgba(0,0,0,0.78),
+        0 4px 12px rgba(0,0,0,0.56),
+        0 0 28px -6px rgba(var(--glow,255,255,255),0.34);
+      transform:translate3d(var(--tx,0px),var(--ty,0px),0) rotate(var(--rot,0deg)) scale(var(--sc,1));
+      outline:1px solid transparent;
       cursor:pointer;
-      transition:transform .3s cubic-bezier(.22,.61,.36,1),box-shadow .26s ease,opacity .3s ease,filter .3s ease;
+      transition:
+        transform .42s cubic-bezier(.22,1,.36,1),
+        box-shadow .36s cubic-bezier(.22,1,.36,1),
+        opacity .3s ease,
+        filter .3s ease,
+        background .32s ease;
+      will-change:transform;
+    }
+    .j-tile::before{
+      content:"";position:absolute;inset:-20px -18px -24px;border-radius:34px;
+      background:radial-gradient(ellipse at 50% 54%,rgba(var(--glow,255,255,255),0.38) 0%,rgba(var(--glow,255,255,255),0.13) 44%,rgba(0,0,0,0) 74%);
+      opacity:0.46;pointer-events:none;z-index:-1;
+      transform:scale(0.96);
+      transition:opacity .38s cubic-bezier(.22,1,.36,1),transform .44s cubic-bezier(.22,1,.36,1);
+    }
+    .j-frame{
+      position:relative;width:100%;border-radius:13px;overflow:hidden;
+      background:#0e0e11;outline:1px solid transparent;
+      box-shadow:inset 0 0 0 1px rgba(255,255,255,0.08);
+    }
+    .j-frame::after{
+      content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+      background:linear-gradient(158deg,rgba(255,255,255,0.09) 0%,rgba(255,255,255,0.02) 22%,rgba(255,255,255,0) 48%,rgba(var(--glow,255,255,255),0.06) 100%);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,0.22);
+      opacity:0.72;
+      transition:opacity .32s ease;
+    }
+    .j-tile:active{
+      transform:translate3d(var(--tx,0px),calc(var(--ty,0px) - 3px),0) rotate(0deg) scale(1.025);
     }
     @media (hover:hover){
-      .hero-justified:hover .j-tile:not(:hover){opacity:0.44;filter:saturate(0.75);}
+      .hero-justified:hover .j-tile:not(:hover){
+        opacity:0.80;
+        filter:brightness(0.90) saturate(0.92);
+      }
+      .hero-justified:hover .j-tile:not(:hover)::before{
+        opacity:0.16;
+      }
       .j-tile:hover{
-        transform:translateY(-5px);
-        box-shadow:0 0 0 1.5px rgba(255,255,255,0.48),0 26px 60px rgba(0,0,0,0.92);
-        z-index:4;opacity:1;filter:none;
+        transform:translate3d(var(--tx,0px),calc(var(--ty,0px) - 10px),0) rotate(0deg) scale(1.065);
+        background:linear-gradient(155deg,rgba(255,255,255,0.55) 0%,rgba(var(--glow,255,255,255),0.44) 36%,rgba(16,16,22,0.96) 66%,rgba(var(--glow,255,255,255),0.78) 100%);
+        box-shadow:
+          0 0 0 1px rgba(255,255,255,0.28),
+          0 0 30px -2px rgba(var(--glow,255,255,255),0.64),
+          0 0 72px -6px rgba(var(--glow,255,255,255),0.36),
+          0 28px 64px rgba(0,0,0,0.88);
+        z-index:40 !important;
+        opacity:1 !important;
+        filter:none !important;
+      }
+      .j-tile:hover::before{
+        opacity:1 !important;
+        transform:scale(1.11);
+      }
+      .j-tile:hover .j-frame::after{
+        opacity:1;
       }
     }
-    .j-img{width:100%;height:100%;background-size:100% 100%;background-position:center;background-repeat:no-repeat;}
+    @media (prefers-reduced-motion:reduce){
+      .j-tile,.j-tile::before,.j-frame::after{transition:none !important;}
+    }
+    .j-img{width:100%;height:100%;background-size:100% 100%;background-position:center;background-repeat:no-repeat;transform:translateZ(0);}
 
     .work-fmt{
       font-size:11px;font-weight:500;letter-spacing:0.01em;
@@ -189,7 +252,10 @@
     }
 
     @media (max-width:640px){
-      .j-tile{border-radius:11px !important;}
+      .hero-justified{padding:14px 4px 28px !important;}
+      .j-tile{border-radius:12px !important;padding:2.5px !important;}
+      .j-tile::before{inset:-12px -10px -14px !important;opacity:0.38;}
+      .j-frame{border-radius:9.5px !important;}
       .bento-2{grid-template-columns:1fr !important;}
       .hero-btns{flex-direction:column !important;width:100% !important;max-width:320px;margin-left:auto;margin-right:auto;}
       .hero-btns button{width:100% !important;}
@@ -251,17 +317,19 @@
       </div>
     </div>
 
-    <!-- JUSTIFIED MULTI-FORMAT ROW MOSAIC (ALL 30 CREATIVES: 12 FRESH TOP ROWS + 18 CLASSIC, 0% CROP) -->
+    <!-- ART-DIRECTOR GLOW CARD TABLE (ALL 30 CREATIVES: 12 FRESH TOP ROWS + 18 CLASSIC, 0% CROP) -->
     <div class="hero-wall-stage enter-4">
       <div class="wrap-wall">
         <div id="hero-mosaic" class="hero-justified" style="{{ heroWallStyle }}">
           <sc-for list="{{ heroTiles }}" as="tile" hint-placeholder-count="30">
             <div class="j-tile" onClick="{{ tile.onClick }}" title="{{ tile.title }}" style="{{ tile.boxStyle }}">
-              <div class="j-img" style="{{ tile.imgStyle }}"></div>
+              <div class="j-frame" style="{{ tile.frameStyle }}">
+                <div class="j-img" style="{{ tile.imgStyle }}"></div>
+              </div>
             </div>
           </sc-for>
         </div>
-        <p style="margin:8px auto 0;text-align:center;font-size:12.5px;color:#6e6e73;letter-spacing:-0.005em;">Наведите на макет для фокуса · Нажмите, чтобы открыть целиком или заказать в этом стиле</p>
+        <p style="margin:6px auto 0;text-align:center;font-size:12.5px;color:#6e6e73;letter-spacing:-0.005em;">Наведите на карточку для фокуса · Нажмите, чтобы открыть целиком или заказать в этом стиле</p>
       </div>
     </div>
   </section>
@@ -484,7 +552,7 @@
       <div onClick="{{ stopProp }}" style="{{ modalBoxStyle }}">
         <button onClick="{{ closeModal }}" aria-label="Закрыть" style="position:absolute;top:14px;right:14px;z-index:5;width:36px;height:36px;border-radius:99px;background:rgba(255,255,255,0.12);border:none;color:#f5f5f7;font-size:20px;line-height:1;cursor:pointer;">×</button>
         <div class="modal-split" style="{{ modalGridStyle }}">
-          <div style="border-radius:16px;overflow:hidden;background:#08080a;border:1px solid var(--line);">
+          <div style="{{ modalFrameStyle }}">
             <div style="{{ modalImgStyle }}"></div>
           </div>
           <div style="padding:6px 4px;display:flex;flex-direction:column;gap:18px;">
@@ -526,7 +594,8 @@ class Component extends DCLogic {
     modalFmt: '',
     modalW: 764,
     modalH: 1024,
-    modalOrient: 'portrait'
+    modalOrient: 'portrait',
+    modalGlow: '255,255,255'
   };
 
   componentDidMount() {
@@ -631,11 +700,14 @@ class Component extends DCLogic {
       modalFmt: c.fmt,
       modalW: c.w,
       modalH: c.h,
-      modalOrient: c.orient
+      modalOrient: c.orient,
+      modalGlow: c.glow || '255,255,255'
     });
   }
 
-  packJustifiedRows(list, containerW, gap, targetH, forceSoloWide) {
+  packJustifiedRows(list, containerW, gap, rowGap, targetH, mode) {
+    const isMob = mode === 'mob';
+    const isTab = mode === 'tab';
     const rows = [];
     let cur = [];
     let sumAr = 0;
@@ -647,7 +719,7 @@ class Component extends DCLogic {
         sumAr = ar;
         continue;
       }
-      if (forceSoloWide && (c.orient === 'wide' || cur[0].orient === 'wide')) {
+      if (isMob && (c.orient === 'wide' || cur[0].orient === 'wide')) {
         rows.push({ items: cur, sumAr });
         cur = [c];
         sumAr = ar;
@@ -666,7 +738,37 @@ class Component extends DCLogic {
     }
     if (cur.length) rows.push({ items: cur, sumAr });
 
+    /* Curated Option B chaos offsets: [rotDeg, tyPx, txPx, scale, z] */
+    const HERO_CHAOS = [
+      /* Row 1 (gaming-club, buket, kuhni, krossovki) */
+      [-1.5,   6,  -8, 1.015, 3],
+      [ 2.4, -15, -10, 0.965, 2],
+      [-2.0,  14,   2, 1.020, 4],
+      [ 2.5, -11,   8, 0.975, 2],
+      /* Row 2 (ryby, ribay, tort, pc-purple) */
+      [ 2.2,  11,   9, 0.970, 3],
+      [-1.3,  -9,  -2, 1.020, 5],
+      [ 2.5,  13,   5, 0.960, 2],
+      [-2.3, -13,   7, 1.015, 4],
+      /* Row 3 (dom, barbershop, pc-green, ramen) */
+      [-2.1, -10,  -7, 1.010, 3],
+      [ 2.3,  14,  -5, 0.965, 2],
+      [-2.5, -13,   4, 1.020, 4],
+      [ 1.4,   8,   9, 1.010, 3]
+    ];
+    const ROT_SEQ = [-2.3, 1.9, -1.6, 2.6, -2.1, 1.5, 2.4, -2.5, 1.7, -1.8, 2.2];
+    const TY_SEQ  = [-13, 12, -9, 15, -14, 10, -11, 14, -8];
+    const TX_SEQ  = [-7, 5, -9, 8, -4, 6, -6, 9, 3, -8, 4, -3, 7];
+    const SC_SEQ  = [1.015, 0.968, 1.020, 0.962, 1.010, 0.975, 1.018];
+    const Z_SEQ   = [3, 2, 4, 2, 5, 3, 4];
+
+    const rotMul = isMob ? 0.42 : (isTab ? 0.62 : 1.0);
+    const tyMul  = isMob ? 0.36 : (isTab ? 0.62 : 1.0);
+    const txMul  = isMob ? 0.0  : (isTab ? 0.45 : 1.0);
+    const scMul  = isMob ? 0.35 : (isTab ? 0.65 : 1.0);
+
     const out = [];
+    let gIdx = 0;
     for (let r = 0; r < rows.length; r++) {
       const row = rows[r];
       const n = row.items.length;
@@ -682,13 +784,37 @@ class Component extends DCLogic {
         const ar = c.w / c.h;
         const share = (ar / denomAr).toFixed(6);
         const mr = (k < n - 1) ? gap : 0;
-        const mb = isLastRow ? 0 : gap;
+        const mb = isLastRow ? 0 : rowGap;
+
+        let rot, ty, tx, sc, z;
+        if (gIdx < HERO_CHAOS.length) {
+          [rot, ty, tx, sc, z] = HERO_CHAOS[gIdx];
+        } else {
+          const j = gIdx - HERO_CHAOS.length;
+          rot = ROT_SEQ[(j * 3 + r) % ROT_SEQ.length];
+          if (c.orient === 'wide') rot *= 0.65;
+          ty = TY_SEQ[(j * 2 + r * 3) % TY_SEQ.length];
+          tx = TX_SEQ[(j * 5 + k) % TX_SEQ.length];
+          sc = SC_SEQ[(j + r * 2) % SC_SEQ.length];
+          z  = Z_SEQ[(j * 2 + k) % Z_SEQ.length];
+        }
+        /* Keep first/last card shifts gentle on mobile solo wide cards */
+        const fRot = (rot * rotMul).toFixed(2);
+        const fTy  = Math.round(ty * tyMul);
+        const fTx  = Math.round(tx * txMul);
+        let fScNum = 1 + (sc - 1) * scMul;
+        if (isMob && n === 1 && fScNum > 0.992) fScNum = 0.992;
+        const fSc  = fScNum.toFixed(3);
+        const glow = c.glow || '255,255,255';
+
         out.push({
           title: c.brand + ' · ' + c.niche + ' (' + c.fmt + ')',
-          boxStyle: `width:calc((100% - ${(totalGap + 0.5).toFixed(1)}px) * ${share});aspect-ratio:${c.w}/${c.h};margin-right:${mr}px;margin-bottom:${mb}px;`,
+          boxStyle: `width:calc((100% - ${(totalGap + 0.5).toFixed(1)}px) * ${share});margin-right:${mr}px;margin-bottom:${mb}px;--rot:${fRot}deg;--ty:${fTy}px;--tx:${fTx}px;--sc:${fSc};--z:${z};--glow:${glow};`,
+          frameStyle: `aspect-ratio:${c.w}/${c.h};`,
           imgStyle: `background-color:#0e0e11;background-image:image-set(url('assets/creatives/thumbs/${c.slug}-sm.jpg?v=hq') 1x,url('assets/creatives/thumbs/${c.slug}-md.jpg?v=hq') 1.5x,url('assets/creatives/thumbs/${c.slug}-md.jpg?v=hq') 2x,url('assets/creatives/thumbs/${c.slug}-hd.jpg?v=hq') 3x);`,
           onClick: () => this.openCreativeModal(c)
         });
+        gIdx++;
       }
     }
     return out;
@@ -702,68 +828,72 @@ class Component extends DCLogic {
     */
     const creatives = [
       /* === FRESH BATCH (TOP ROWS) === */
-      { slug:'gaming-club',       w:1024, h:571,  fmt:'16:9', orient:'wide',     cat:'tech', brand:'CYBER CLUB',        niche:'Компьютерный клуб',   desc:'Эмоция командной ночи, железо RTX 5090 / 360 Гц и бесплатный первый час снимают барьер первого визита.' },
-      { slug:'buket-60min',       w:1024, h:1024, fmt:'1:1',  orient:'square',   cat:'life', brand:'ЦВЕТЫ ЗА 60 МИН',   niche:'Доставка цветов',     desc:'Яркий контраст коралловых пионов на синем фоне и гарантия «фото до доставки» убирают страх онлайн-заказа.' },
-      { slug:'kuhni-pod-klyuch',  w:1024, h:1024, fmt:'1:1',  orient:'square',   cat:'auto', brand:'КУХНИ ПОД КЛЮЧ',    niche:'Мебель и ремонт',     desc:'Тёплый интерьер с мраморным островом и фиксация цены в договоре закрывают главную боль — скрытые доплаты.' },
-      { slug:'krossovki',         w:1024, h:1024, fmt:'1:1',  orient:'square',   cat:'life', brand:'SNEAKER CLEAN',     niche:'Химчистка обуви',     desc:'Разрез «до / после» прямо на одном кроссовке за полсекунды доказывает результат лучше любых отзывов.' },
+      { slug:'gaming-club',       w:1024, h:571,  fmt:'16:9', orient:'wide',     cat:'tech', glow:'255,68,90',   brand:'CYBER CLUB',        niche:'Компьютерный клуб',   desc:'Эмоция командной ночи, железо RTX 5090 / 360 Гц и бесплатный первый час снимают барьер первого визита.' },
+      { slug:'buket-60min',       w:1024, h:1024, fmt:'1:1',  orient:'square',   cat:'life', glow:'58,120,255',  brand:'ЦВЕТЫ ЗА 60 МИН',   niche:'Доставка цветов',     desc:'Яркий контраст коралловых пионов на синем фоне и гарантия «фото до доставки» убирают страх онлайн-заказа.' },
+      { slug:'kuhni-pod-klyuch',  w:1024, h:1024, fmt:'1:1',  orient:'square',   cat:'auto', glow:'234,166,104', brand:'КУХНИ ПОД КЛЮЧ',    niche:'Мебель и ремонт',     desc:'Тёплый интерьер с мраморным островом и фиксация цены в договоре закрывают главную боль — скрытые доплаты.' },
+      { slug:'krossovki',         w:1024, h:1024, fmt:'1:1',  orient:'square',   cat:'life', glow:'198,240,46',  brand:'SNEAKER CLEAN',     niche:'Химчистка обуви',     desc:'Разрез «до / после» прямо на одном кроссовке за полсекунды доказывает результат лучше любых отзывов.' },
 
-      { slug:'ryby-bolshe-risa',  w:1024, h:1024, fmt:'1:1',  orient:'square',   cat:'food', brand:'ДОСТАВКА РОЛЛОВ',   niche:'Доставка еды',        desc:'Дерзкий заголовок «Рыбы больше, чем риса», аппетитный крупный план и скидка −30% мгновенно выделяются в ленте.' },
-      { slug:'ribay-steakhouse',  w:1024, h:571,  fmt:'16:9', orient:'wide',     cat:'food', brand:'СТЕЙК-ХАУС',        niche:'Ресторан',            desc:'Живой пар, прожарка Medium Rare и пятничный триггер «Пятница заслужила настоящий рибай» продают вечер целиком.' },
-      { slug:'tort',              w:1024, h:1024, fmt:'1:1',  orient:'square',   cat:'food', brand:'КОНДИТЕРСКАЯ',      niche:'Торты на заказ',      desc:'Разрез с ягодной начинкой на глубоком бордовом фоне и доставка день в день работают на импульсный заказ.' },
-      { slug:'pc-purple',         w:1024, h:1024, fmt:'1:1',  orient:'square',   cat:'tech', brand:'CUSTOM PC',         niche:'Сборка ПК',           desc:'Удар по боли «Хватит играть на минималках», плашка 4K · 240 FPS и неоновая водянка сразу цепляют геймеров.' },
+      { slug:'ryby-bolshe-risa',  w:1024, h:1024, fmt:'1:1',  orient:'square',   cat:'food', glow:'46,226,212',  brand:'ДОСТАВКА РОЛЛОВ',   niche:'Доставка еды',        desc:'Дерзкий заголовок «Рыбы больше, чем риса», аппетитный крупный план и скидка −30% мгновенно выделяются в ленте.' },
+      { slug:'ribay-steakhouse',  w:1024, h:571,  fmt:'16:9', orient:'wide',     cat:'food', glow:'242,134,82',  brand:'СТЕЙК-ХАУС',        niche:'Ресторан',            desc:'Живой пар, прожарка Medium Rare и пятничный триггер «Пятница заслужила настоящий рибай» продают вечер целиком.' },
+      { slug:'tort',              w:1024, h:1024, fmt:'1:1',  orient:'square',   cat:'food', glow:'232,96,118',  brand:'КОНДИТЕРСКАЯ',      niche:'Торты на заказ',      desc:'Разрез с ягодной начинкой на глубоком бордовом фоне и доставка день в день работают на импульсный заказ.' },
+      { slug:'pc-purple',         w:1024, h:1024, fmt:'1:1',  orient:'square',   cat:'tech', glow:'188,68,255',  brand:'CUSTOM PC',         niche:'Сборка ПК',           desc:'Удар по боли «Хватит играть на минималках», плашка 4K · 240 FPS и неоновая водянка сразу цепляют геймеров.' },
 
-      { slug:'dom-45dney',        w:1024, h:1024, fmt:'1:1',  orient:'square',   cat:'auto', brand:'МОДУЛЬНЫЕ ДОМА',    niche:'Строительство',       desc:'Срок 45 дней вместо долгостроя, прозрачная цена от 3,9 млн ₽ и уютный свет барнхауса в лесу.' },
-      { slug:'barbershop',        w:1024, h:1024, fmt:'1:1',  orient:'square',   cat:'med',  brand:'BARBERSHOP',        niche:'Барбершоп',           desc:'Практичное обещание «стрижка, которая лежит без укладки», чистый фейд и скидка −25% на первый визит.' },
-      { slug:'pc-green',          w:764,  h:1024, fmt:'3:4',  orient:'portrait', cat:'tech', brand:'CUSTOM PC · PRO',   niche:'Сборка ПК',           desc:'Конкретика доверия для высокого чека: RTX 5090, гарантия 3 года и обязательный 24-часовой стресс-тест.' },
-      { slug:'ramen-rolly-dark',  w:1024, h:571,  fmt:'16:9', orient:'wide',     cat:'food', brand:'РАМЕН И РОЛЛЫ',     niche:'Доставка еды',        desc:'Обещание «привезём кипящим за 30 минут», бесплатная доставка и −30% на первый заказ закрывают все возражения.' },
+      { slug:'dom-45dney',        w:1024, h:1024, fmt:'1:1',  orient:'square',   cat:'auto', glow:'120,174,242', brand:'МОДУЛЬНЫЕ ДОМА',    niche:'Строительство',       desc:'Срок 45 дней вместо долгостроя, прозрачная цена от 3,9 млн ₽ и уютный свет барнхауса в лесу.' },
+      { slug:'barbershop',        w:1024, h:1024, fmt:'1:1',  orient:'square',   cat:'med',  glow:'234,154,94',  brand:'BARBERSHOP',        niche:'Барбершоп',           desc:'Практичное обещание «стрижка, которая лежит без укладки», чистый фейд и скидка −25% на первый визит.' },
+      { slug:'pc-green',          w:764,  h:1024, fmt:'3:4',  orient:'portrait', cat:'tech', glow:'110,236,70',  brand:'CUSTOM PC · PRO',   niche:'Сборка ПК',           desc:'Конкретика доверия для высокого чека: RTX 5090, гарантия 3 года и обязательный 24-часовой стресс-тест.' },
+      { slug:'ramen-rolly-dark',  w:1024, h:571,  fmt:'16:9', orient:'wide',     cat:'food', glow:'244,106,52',  brand:'РАМЕН И РОЛЛЫ',     niche:'Доставка еды',        desc:'Обещание «привезём кипящим за 30 минут», бесплатная доставка и −30% на первый заказ закрывают все возражения.' },
 
       /* === CLASSIC 3:4 COLLECTION (ROWS BELOW) === */
-      { slug:'monolith-studio',   w:764,  h:1024, fmt:'3:4',  orient:'portrait', cat:'life', brand:'MONOLITH STUDIO',   niche:'Одежда',              desc:'Лупа на фактуре шерсти мериноса и бесплатная примерка перед оплатой убирают риск онлайн-покупки.' },
-      { slug:'werk-detailing',    w:764,  h:1024, fmt:'3:4',  orient:'portrait', cat:'auto', brand:'WERK DETAILING',    niche:'Автодетейлинг',       desc:'Процесс оклейки плёнкой XPEL крупным планом подтверждает работу без стыков и 10-летнюю гарантию.' },
-      { slug:'the-fluent',        w:764,  h:1024, fmt:'3:4',  orient:'portrait', cat:'life', brand:'THE FLUENT',        niche:'Английский B1–C1',    desc:'Контраст неловкой фразы и уверенной речи на Live Call попадает точно в боль рабочих созвонов.' },
-      { slug:'aura-audio',        w:764,  h:1024, fmt:'3:4',  orient:'portrait', cat:'tech', brand:'AURA AUDIO',        niche:'Электроника',         desc:'Тумблер шумоподавления −45 дБ на фоне ночного трафика визуально объясняет главную фишку за полсекунды.' },
-      { slug:'nude-lab',          w:764,  h:1024, fmt:'3:4',  orient:'portrait', cat:'med',  brand:'NUDE LAB',          niche:'Косметика',           desc:'Рейтинг 4.9 по 1 420 отзывам, текстура сыворотки крупным планом и скидка на быструю доставку.' },
-      { slug:'blanc-dental',      w:764,  h:1024, fmt:'3:4',  orient:'portrait', cat:'med',  brand:'BLANC DENTAL',      niche:'Стоматология',        desc:'Ювелирная подача прозрачных элайнеров с бесплатным 3D-прогнозом улыбки снимает страх заметных брекетов.' },
+      { slug:'monolith-studio',   w:764,  h:1024, fmt:'3:4',  orient:'portrait', cat:'life', glow:'226,226,220', brand:'MONOLITH STUDIO',   niche:'Одежда',              desc:'Лупа на фактуре шерсти мериноса и бесплатная примерка перед оплатой убирают риск онлайн-покупки.' },
+      { slug:'werk-detailing',    w:764,  h:1024, fmt:'3:4',  orient:'portrait', cat:'auto', glow:'238,72,64',   brand:'WERK DETAILING',    niche:'Автодетейлинг',       desc:'Процесс оклейки плёнкой XPEL крупным планом подтверждает работу без стыков и 10-летнюю гарантию.' },
+      { slug:'the-fluent',        w:764,  h:1024, fmt:'3:4',  orient:'portrait', cat:'life', glow:'230,184,172', brand:'THE FLUENT',        niche:'Английский B1–C1',    desc:'Контраст неловкой фразы и уверенной речи на Live Call попадает точно в боль рабочих созвонов.' },
+      { slug:'aura-audio',        w:764,  h:1024, fmt:'3:4',  orient:'portrait', cat:'tech', glow:'114,188,242', brand:'AURA AUDIO',        niche:'Электроника',         desc:'Тумблер шумоподавления −45 дБ на фоне ночного трафика визуально объясняет главную фишку за полсекунды.' },
+      { slug:'nude-lab',          w:764,  h:1024, fmt:'3:4',  orient:'portrait', cat:'med',  glow:'234,200,162', brand:'NUDE LAB',          niche:'Косметика',           desc:'Рейтинг 4.9 по 1 420 отзывам, текстура сыворотки крупным планом и скидка на быструю доставку.' },
+      { slug:'blanc-dental',      w:764,  h:1024, fmt:'3:4',  orient:'portrait', cat:'med',  glow:'110,232,180', brand:'BLANC DENTAL',      niche:'Стоматология',        desc:'Ювелирная подача прозрачных элайнеров с бесплатным 3D-прогнозом улыбки снимает страх заметных брекетов.' },
 
-      { slug:'marina-crest',      w:764,  h:1024, fmt:'3:4',  orient:'portrait', cat:'auto', brand:'MARINA CREST',      niche:'Недвижимость · Дубай',desc:'Вход от $51 000, рассрочка 0% и доходность до 12% в USD считываются за секунду на фоне вида на марину.' },
-      { slug:'base-club',         w:764,  h:1024, fmt:'3:4',  orient:'portrait', cat:'life', brand:'BASE CLUB',         niche:'Онлайн-фитнес',       desc:'Гиря рядом с шампанским и круассаном за секунду объясняет формат тренировок без жёстких диет.' },
-      { slug:'forno-express',     w:764,  h:1024, fmt:'3:4',  orient:'portrait', cat:'food', brand:'FORNO EXPRESS',     niche:'Доставка еды',        desc:'Тянущаяся буррата, доставка за 35 минут и скидка −25% по промокоду работают на мгновенный заказ.' },
-      { slug:'klinika-vera',      w:764,  h:1024, fmt:'3:4',  orient:'portrait', cat:'med',  brand:'КЛИНИКА VERA',      niche:'Аппаратный уход',     desc:'Чистый портрет без ретуши доказывает результат BBL Hero и ведёт на запись без реабилитации.' },
-      { slug:'shift-design',      w:764,  h:1024, fmt:'3:4',  orient:'portrait', cat:'life', brand:'SHIFT',             niche:'Школа UX/UI',         desc:'Три готовых мобильных кейса в рамке Figma показывают конкретный результат за 4 месяца обучения.' },
-      { slug:'synth-lab',         w:764,  h:1024, fmt:'3:4',  orient:'portrait', cat:'life', brand:'SYNTH LAB',         niche:'AI-буткемп',          desc:'Схема автоматизации из 5 рабочих AI-систем делает сложный продукт понятным и практичным за секунду.' },
+      { slug:'marina-crest',      w:764,  h:1024, fmt:'3:4',  orient:'portrait', cat:'auto', glow:'74,148,246',  brand:'MARINA CREST',      niche:'Недвижимость · Дубай',desc:'Вход от $51 000, рассрочка 0% и доходность до 12% в USD считываются за секунду на фоне вида на марину.' },
+      { slug:'base-club',         w:764,  h:1024, fmt:'3:4',  orient:'portrait', cat:'life', glow:'68,112,248',  brand:'BASE CLUB',         niche:'Онлайн-фитнес',       desc:'Гиря рядом с шампанским и круассаном за секунду объясняет формат тренировок без жёстких диет.' },
+      { slug:'forno-express',     w:764,  h:1024, fmt:'3:4',  orient:'portrait', cat:'food', glow:'238,124,72',  brand:'FORNO EXPRESS',     niche:'Доставка еды',        desc:'Тянущаяся буррата, доставка за 35 минут и скидка −25% по промокоду работают на мгновенный заказ.' },
+      { slug:'klinika-vera',      w:764,  h:1024, fmt:'3:4',  orient:'portrait', cat:'med',  glow:'234,178,142', brand:'КЛИНИКА VERA',      niche:'Аппаратный уход',     desc:'Чистый портрет без ретуши доказывает результат BBL Hero и ведёт на запись без реабилитации.' },
+      { slug:'shift-design',      w:764,  h:1024, fmt:'3:4',  orient:'portrait', cat:'life', glow:'238,172,82',  brand:'SHIFT',             niche:'Школа UX/UI',         desc:'Три готовых мобильных кейса в рамке Figma показывают конкретный результат за 4 месяца обучения.' },
+      { slug:'synth-lab',         w:764,  h:1024, fmt:'3:4',  orient:'portrait', cat:'life', glow:'194,234,56',  brand:'SYNTH LAB',         niche:'AI-буткемп',          desc:'Схема автоматизации из 5 рабочих AI-систем делает сложный продукт понятным и практичным за секунду.' },
 
-      { slug:'forma-studio',      w:764,  h:1024, fmt:'3:4',  orient:'portrait', cat:'life', brand:'FORMA STUDIO',      niche:'Студия пилатеса',     desc:'Локация в 4 минутах от метро, формат мини-групп и пробное занятие за 1 900 ₽ дают лёгкий первый шаг.' },
-      { slug:'bavaria-tech',      w:764,  h:1024, fmt:'3:4',  orient:'portrait', cat:'auto', brand:'BAVARIA TECH',      niche:'Автосервис',          desc:'Диагностика по 42 пунктам с фотоотчётом и сметой заранее снимает страх навязанного ремонта.' },
-      { slug:'kontur-clinic',     w:764,  h:1024, fmt:'3:4',  orient:'portrait', cat:'med',  brand:'KONTUR CLINIC',     niche:'Косметология',        desc:'Визуальные линии подтяжки SMAS на живом портрете показывают эффект лифтинга за 1 визит без операции.' },
-      { slug:'andaman-residences',w:764,  h:1024, fmt:'3:4',  orient:'portrait', cat:'auto', brand:'ANDAMAN RESIDENCES',niche:'Виллы · Пхукет',      desc:'Ограничение в 4 свободные виллы на январь и тёплый кадр бассейна продают состояние отдыха, а не метры.' },
-      { slug:'muse-color-lab',    w:764,  h:1024, fmt:'3:4',  orient:'portrait', cat:'med',  brand:'MUSE COLOR LAB',    niche:'Салон красоты',       desc:'Живой кадр естественного Airtouch с фиксированной ценой от 11 900 ₽ и быстрым расчётом по фото.' },
-      { slug:'medliniya',         w:764,  h:1024, fmt:'3:4',  orient:'portrait', cat:'med',  brand:'МЕДЛИНИЯ',          niche:'Медицина',            desc:'Состав чек-апа, длительность 3 часа и честная цена 8 900 ₽ сразу закрывают все вопросы перед записью.' }
+      { slug:'forma-studio',      w:764,  h:1024, fmt:'3:4',  orient:'portrait', cat:'life', glow:'234,194,150', brand:'FORMA STUDIO',      niche:'Студия пилатеса',     desc:'Локация в 4 минутах от метро, формат мини-групп и пробное занятие за 1 900 ₽ дают лёгкий первый шаг.' },
+      { slug:'bavaria-tech',      w:764,  h:1024, fmt:'3:4',  orient:'portrait', cat:'auto', glow:'246,178,42',  brand:'BAVARIA TECH',      niche:'Автосервис',          desc:'Диагностика по 42 пунктам с фотоотчётом и сметой заранее снимает страх навязанного ремонта.' },
+      { slug:'kontur-clinic',     w:764,  h:1024, fmt:'3:4',  orient:'portrait', cat:'med',  glow:'234,152,106', brand:'KONTUR CLINIC',     niche:'Косметология',        desc:'Визуальные линии подтяжки SMAS на живом портрете показывают эффект лифтинга за 1 визит без операции.' },
+      { slug:'andaman-residences',w:764,  h:1024, fmt:'3:4',  orient:'portrait', cat:'auto', glow:'124,172,242', brand:'ANDAMAN RESIDENCES',niche:'Виллы · Пхукет',      desc:'Ограничение в 4 свободные виллы на январь и тёплый кадр бассейна продают состояние отдыха, а не метры.' },
+      { slug:'muse-color-lab',    w:764,  h:1024, fmt:'3:4',  orient:'portrait', cat:'med',  glow:'234,204,172', brand:'MUSE COLOR LAB',    niche:'Салон красоты',       desc:'Живой кадр естественного Airtouch с фиксированной ценой от 11 900 ₽ и быстрым расчётом по фото.' },
+      { slug:'medliniya',         w:764,  h:1024, fmt:'3:4',  orient:'portrait', cat:'med',  glow:'228,180,148', brand:'МЕДЛИНИЯ',          niche:'Медицина',            desc:'Состав чек-апа, длительность 3 часа и честная цена 8 900 ₽ сразу закрывают все вопросы перед записью.' }
     ];
 
-    /* 1. Compute dynamic Hero Justified Row Mosaic for current viewport width */
+    /* 1. Compute dynamic Art-Director Glow Card Table for current viewport width */
     const vw = this.state.vw || 1440;
     const isMob = vw <= 640;
     const isTab = vw > 640 && vw <= 1080;
-    const wallPad = isMob ? 32 : 64;
-    const wallW = Math.min(1352, Math.max(280, vw - wallPad));
-    const wallGap = isMob ? 8 : (isTab ? 10 : 12);
-    const targetH = isMob ? 195 : (isTab ? 235 : 278);
-    const heroTiles = this.packJustifiedRows(creatives, wallW, wallGap, targetH, isMob);
-    const heroWallStyle = `max-width:1352px;`;
+    const mode = isMob ? 'mob' : (isTab ? 'tab' : 'desk');
+    const wallPad = isMob ? 40 : (isTab ? 72 : 96);
+    const wallW = Math.min(1336, Math.max(272, vw - wallPad));
+    const wallGap = isMob ? 10 : (isTab ? 14 : 18);
+    const rowGap = isMob ? 16 : (isTab ? 24 : 32);
+    const targetH = isMob ? 190 : (isTab ? 228 : 266);
+    const heroTiles = this.packJustifiedRows(creatives, wallW, wallGap, rowGap, targetH, mode);
+    const heroWallStyle = `max-width:1368px;`;
 
-    /* 2. Adaptive Lightbox Modal styles (wide stacked vs square/vertical split) */
+    /* 2. Adaptive Lightbox Modal styles (wide stacked vs square/vertical split + color-matched glow) */
     const isModalWide = this.state.modalOrient === 'wide';
     const mw = this.state.modalW || 764;
     const mh = this.state.modalH || 1024;
-    const modalBoxStyle = `position:relative;width:100%;max-width:${isModalWide ? 920 : 880}px;max-height:92dvh;overflow-y:auto;border-radius:28px;background:#121215;border:1px solid var(--line-strong);padding:24px;box-shadow:0 36px 96px rgba(0,0,0,0.88);`;
+    const mg = this.state.modalGlow || '255,255,255';
+    const modalBoxStyle = `position:relative;width:100%;max-width:${isModalWide ? 920 : 880}px;max-height:92dvh;overflow-y:auto;border-radius:28px;background:#121215;border:1px solid rgba(${mg},0.28);padding:24px;box-shadow:0 0 88px -22px rgba(${mg},0.34),0 36px 96px rgba(0,0,0,0.9);`;
+    const modalFrameStyle = `border-radius:16px;padding:3px;background:linear-gradient(155deg,rgba(255,255,255,0.22),rgba(14,14,18,0.96) 45%,rgba(${mg},0.42));box-shadow:0 0 42px -12px rgba(${mg},0.36),0 18px 44px rgba(0,0,0,0.72);`;
     const modalGridStyle = isModalWide ? 'grid-template-columns:1fr;gap:20px;' : '';
     const modalImgStyle = this.state.modalImg
-      ? `width:100%;aspect-ratio:${mw}/${mh};max-height:${isModalWide ? '62dvh' : '74dvh'};background:#08080a url('${this.state.modalImg}') center/contain no-repeat;`
-      : `width:100%;aspect-ratio:3/4;background:#08080a;`;
+      ? `width:100%;aspect-ratio:${mw}/${mh};max-height:${isModalWide ? '62dvh' : '74dvh'};border-radius:13px;overflow:hidden;background:#08080a url('${this.state.modalImg}') center/contain no-repeat;`
+      : `width:100%;aspect-ratio:3/4;border-radius:13px;background:#08080a;`;
 
     return {
       heroTiles, heroWallStyle,
-      modalBoxStyle, modalGridStyle, modalImgStyle,
+      modalBoxStyle, modalFrameStyle, modalGridStyle, modalImgStyle,
       menuOpen: this.state.menuOpen,
       modalOpen: this.state.modalOpen,
       modalBrand: this.state.modalBrand,
