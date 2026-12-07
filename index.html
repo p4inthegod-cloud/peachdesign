@@ -122,17 +122,22 @@
         radial-gradient(46% 32% at 22% 46%,rgba(232,120,96,0.045) 0%,rgba(0,0,0,0) 72%),
         radial-gradient(46% 32% at 78% 58%,rgba(128,116,255,0.045) 0%,rgba(0,0,0,0) 72%);
     }
-    /* Art-Director Table: tactile glowing cards with organic tilt/stagger (0% crop) */
+    /* Art-Director Table: tactile glowing cards with organic tilt/stagger + scroll micro-parallax (0% crop) */
     .hero-justified{
       display:flex;flex-wrap:wrap;align-items:flex-start;
-      max-width:1368px;margin:0 auto;padding:24px 16px 46px;
+      max-width:1368px;margin:0 auto;padding:26px 16px 52px;
       position:relative;
     }
-    .j-tile{
-      position:relative;box-sizing:border-box;
-      border-radius:16px;padding:3px;
-      overflow:visible;flex-shrink:0;
+    .j-slot{
+      position:relative;flex-shrink:0;
       z-index:var(--z,1);
+      transform:translate3d(0,var(--py,0px),0);
+      will-change:transform;
+    }
+    .j-tile{
+      position:relative;width:100%;box-sizing:border-box;
+      border-radius:16px;padding:3px;
+      overflow:visible;
       background:linear-gradient(155deg,rgba(255,255,255,0.22) 0%,rgba(24,24,30,0.96) 28%,rgba(12,12,16,0.98) 68%,rgba(var(--glow,255,255,255),0.40) 100%);
       box-shadow:
         0 14px 34px rgba(0,0,0,0.78),
@@ -172,6 +177,7 @@
       transform:translate3d(var(--tx,0px),calc(var(--ty,0px) - 3px),0) rotate(0deg) scale(1.025);
     }
     @media (hover:hover){
+      .j-slot:hover{z-index:40 !important;}
       .hero-justified:hover .j-tile:not(:hover){
         opacity:0.80;
         filter:brightness(0.90) saturate(0.92);
@@ -200,6 +206,7 @@
       }
     }
     @media (prefers-reduced-motion:reduce){
+      .j-slot{transform:none !important;}
       .j-tile,.j-tile::before,.j-frame::after{transition:none !important;}
     }
     .j-img{width:100%;height:100%;background-size:100% 100%;background-position:center;background-repeat:no-repeat;transform:translateZ(0);}
@@ -317,14 +324,16 @@
       </div>
     </div>
 
-    <!-- ART-DIRECTOR GLOW CARD TABLE (ALL 30 CREATIVES: 12 FRESH TOP ROWS + 18 CLASSIC, 0% CROP) -->
+    <!-- ART-DIRECTOR GLOW CARD TABLE + MICRO-PARALLAX (ALL 30 CREATIVES: 12 FRESH TOP ROWS + 18 CLASSIC, 0% CROP) -->
     <div class="hero-wall-stage enter-4">
       <div class="wrap-wall">
         <div id="hero-mosaic" class="hero-justified" style="{{ heroWallStyle }}">
           <sc-for list="{{ heroTiles }}" as="tile" hint-placeholder-count="30">
-            <div class="j-tile" onClick="{{ tile.onClick }}" title="{{ tile.title }}" style="{{ tile.boxStyle }}">
-              <div class="j-frame" style="{{ tile.frameStyle }}">
-                <div class="j-img" style="{{ tile.imgStyle }}"></div>
+            <div class="j-slot" data-ps="{{ tile.ps }}" style="{{ tile.slotStyle }}">
+              <div class="j-tile" onClick="{{ tile.onClick }}" title="{{ tile.title }}" style="{{ tile.boxStyle }}">
+                <div class="j-frame" style="{{ tile.frameStyle }}">
+                  <div class="j-img" style="{{ tile.imgStyle }}"></div>
+                </div>
               </div>
             </div>
           </sc-for>
@@ -649,6 +658,59 @@ class Component extends DCLogic {
         this._cancelHeroRaf = () => { if (raf) cancelAnimationFrame(raf); };
       }, 60);
     }
+    /* Smooth inertial scroll micro-parallax for .j-slot cards (decoupled from hover transform) */
+    if (typeof window !== 'undefined' && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+      let pRaf = 0;
+      const runParallax = (instant) => {
+        pRaf = 0;
+        const wall = document.getElementById('hero-mosaic');
+        if (!wall) return;
+        const slots = wall.querySelectorAll('.j-slot');
+        if (!slots.length) return;
+        const vw = window.innerWidth || 1440;
+        const vh = window.innerHeight || 900;
+        const maxAmp = vw <= 640 ? 7 : (vw <= 1080 ? 12 : 18);
+        const denom = Math.max(320, vh * 0.66);
+        const midY = vh * 0.5;
+        let moving = false;
+        for (let i = 0; i < slots.length; i++) {
+          const el = slots[i];
+          const ps = parseFloat(el.getAttribute('data-ps') || '0');
+          if (!ps) continue;
+          const cur = typeof el.__py === 'number' ? el.__py : 0;
+          const r = el.getBoundingClientRect();
+          /* Skip cards far outside viewport for zero wasted style writes */
+          if (r.bottom < -vh * 0.6 || r.top > vh * 1.6) {
+            if (cur !== 0 && instant) {
+              el.__py = 0;
+              el.style.setProperty('--py', '0px');
+            }
+            continue;
+          }
+          const natCenter = (r.top - cur) + r.height * 0.5;
+          const norm = Math.max(-1, Math.min(1, (natCenter - midY) / denom));
+          const target = norm * ps * maxAmp;
+          const next = instant ? target : (cur + (target - cur) * 0.14);
+          if (Math.abs(target - next) > 0.06) moving = true;
+          const finalPy = Math.abs(target - next) <= 0.06 ? target : next;
+          if (Math.abs(finalPy - cur) > 0.02 || instant) {
+            el.__py = finalPy;
+            el.style.setProperty('--py', finalPy.toFixed(2) + 'px');
+          }
+        }
+        if (moving) pRaf = requestAnimationFrame(() => runParallax(false));
+      };
+      this._onParallaxScroll = () => {
+        if (!pRaf) pRaf = requestAnimationFrame(() => runParallax(false));
+      };
+      this._onParallaxResize = () => {
+        if (!pRaf) pRaf = requestAnimationFrame(() => runParallax(true));
+      };
+      window.addEventListener('scroll', this._onParallaxScroll, { passive: true });
+      window.addEventListener('resize', this._onParallaxResize, { passive: true });
+      this._cancelParallaxRaf = () => { if (pRaf) cancelAnimationFrame(pRaf); pRaf = 0; };
+      setTimeout(() => runParallax(true), 80);
+    }
     if (typeof IntersectionObserver !== 'undefined') {
       this._io = new IntersectionObserver((entries) => {
         entries.forEach((en) => {
@@ -676,6 +738,9 @@ class Component extends DCLogic {
       this._heroEl.removeEventListener('mouseleave', this._heroLeave);
     }
     if (this._cancelHeroRaf) this._cancelHeroRaf();
+    if (this._onParallaxScroll) window.removeEventListener('scroll', this._onParallaxScroll);
+    if (this._onParallaxResize) window.removeEventListener('resize', this._onParallaxResize);
+    if (this._cancelParallaxRaf) this._cancelParallaxRaf();
   }
   scrollToId(id) {
     if (this.state.menuOpen) this.setState({ menuOpen: false });
@@ -738,29 +803,30 @@ class Component extends DCLogic {
     }
     if (cur.length) rows.push({ items: cur, sumAr });
 
-    /* Curated Option B chaos offsets: [rotDeg, tyPx, txPx, scale, z] */
+    /* Curated Option B chaos offsets: [rotDeg, tyPx, txPx, scale, z, parallaxSpeed] */
     const HERO_CHAOS = [
       /* Row 1 (gaming-club, buket, kuhni, krossovki) */
-      [-1.5,   6,  -8, 1.015, 3],
-      [ 2.4, -15, -10, 0.965, 2],
-      [-2.0,  14,   2, 1.020, 4],
-      [ 2.5, -11,   8, 0.975, 2],
+      [-1.5,   6,  -8, 1.015, 3,  0.56],
+      [ 2.4, -15, -10, 0.965, 2, -0.82],
+      [-2.0,  14,   2, 1.020, 4,  0.94],
+      [ 2.5, -11,   8, 0.975, 2, -0.76],
       /* Row 2 (ryby, ribay, tort, pc-purple) */
-      [ 2.2,  11,   9, 0.970, 3],
-      [-1.3,  -9,  -2, 1.020, 5],
-      [ 2.5,  13,   5, 0.960, 2],
-      [-2.3, -13,   7, 1.015, 4],
+      [ 2.2,  11,   9, 0.970, 3, -0.62],
+      [-1.3,  -9,  -2, 1.020, 5,  1.00],
+      [ 2.5,  13,   5, 0.960, 2, -0.86],
+      [-2.3, -13,   7, 1.015, 4,  0.84],
       /* Row 3 (dom, barbershop, pc-green, ramen) */
-      [-2.1, -10,  -7, 1.010, 3],
-      [ 2.3,  14,  -5, 0.965, 2],
-      [-2.5, -13,   4, 1.020, 4],
-      [ 1.4,   8,   9, 1.010, 3]
+      [-2.1, -10,  -7, 1.010, 3,  0.64],
+      [ 2.3,  14,  -5, 0.965, 2, -0.84],
+      [-2.5, -13,   4, 1.020, 4,  0.90],
+      [ 1.4,   8,   9, 1.010, 3, -0.60]
     ];
     const ROT_SEQ = [-2.3, 1.9, -1.6, 2.6, -2.1, 1.5, 2.4, -2.5, 1.7, -1.8, 2.2];
     const TY_SEQ  = [-13, 12, -9, 15, -14, 10, -11, 14, -8];
     const TX_SEQ  = [-7, 5, -9, 8, -4, 6, -6, 9, 3, -8, 4, -3, 7];
     const SC_SEQ  = [1.015, 0.968, 1.020, 0.962, 1.010, 0.975, 1.018];
     const Z_SEQ   = [3, 2, 4, 2, 5, 3, 4];
+    const PS_MAG  = [0.64, 0.88, 0.54, 0.96, 0.72, 0.82, 0.60];
 
     const rotMul = isMob ? 0.42 : (isTab ? 0.62 : 1.0);
     const tyMul  = isMob ? 0.36 : (isTab ? 0.62 : 1.0);
@@ -786,9 +852,9 @@ class Component extends DCLogic {
         const mr = (k < n - 1) ? gap : 0;
         const mb = isLastRow ? 0 : rowGap;
 
-        let rot, ty, tx, sc, z;
+        let rot, ty, tx, sc, z, ps;
         if (gIdx < HERO_CHAOS.length) {
-          [rot, ty, tx, sc, z] = HERO_CHAOS[gIdx];
+          [rot, ty, tx, sc, z, ps] = HERO_CHAOS[gIdx];
         } else {
           const j = gIdx - HERO_CHAOS.length;
           rot = ROT_SEQ[(j * 3 + r) % ROT_SEQ.length];
@@ -797,6 +863,8 @@ class Component extends DCLogic {
           tx = TX_SEQ[(j * 5 + k) % TX_SEQ.length];
           sc = SC_SEQ[(j + r * 2) % SC_SEQ.length];
           z  = Z_SEQ[(j * 2 + k) % Z_SEQ.length];
+          const sign = ((k + r) % 2 === 0) ? 1 : -1;
+          ps = sign * PS_MAG[(j * 3 + k) % PS_MAG.length];
         }
         /* Keep first/last card shifts gentle on mobile solo wide cards */
         const fRot = (rot * rotMul).toFixed(2);
@@ -809,7 +877,9 @@ class Component extends DCLogic {
 
         out.push({
           title: c.brand + ' · ' + c.niche + ' (' + c.fmt + ')',
-          boxStyle: `width:calc((100% - ${(totalGap + 0.5).toFixed(1)}px) * ${share});margin-right:${mr}px;margin-bottom:${mb}px;--rot:${fRot}deg;--ty:${fTy}px;--tx:${fTx}px;--sc:${fSc};--z:${z};--glow:${glow};`,
+          ps: ps.toFixed(2),
+          slotStyle: `width:calc((100% - ${(totalGap + 0.5).toFixed(1)}px) * ${share});margin-right:${mr}px;margin-bottom:${mb}px;--z:${z};`,
+          boxStyle: `--rot:${fRot}deg;--ty:${fTy}px;--tx:${fTx}px;--sc:${fSc};--glow:${glow};`,
           frameStyle: `aspect-ratio:${c.w}/${c.h};`,
           imgStyle: `background-color:#0e0e11;background-image:image-set(url('assets/creatives/thumbs/${c.slug}-sm.jpg?v=hq') 1x,url('assets/creatives/thumbs/${c.slug}-md.jpg?v=hq') 1.5x,url('assets/creatives/thumbs/${c.slug}-md.jpg?v=hq') 2x,url('assets/creatives/thumbs/${c.slug}-hd.jpg?v=hq') 3x);`,
           onClick: () => this.openCreativeModal(c)
@@ -874,7 +944,7 @@ class Component extends DCLogic {
     const wallPad = isMob ? 40 : (isTab ? 72 : 96);
     const wallW = Math.min(1336, Math.max(272, vw - wallPad));
     const wallGap = isMob ? 10 : (isTab ? 14 : 18);
-    const rowGap = isMob ? 16 : (isTab ? 24 : 32);
+    const rowGap = isMob ? 18 : (isTab ? 26 : 36);
     const targetH = isMob ? 190 : (isTab ? 228 : 266);
     const heroTiles = this.packJustifiedRows(creatives, wallW, wallGap, rowGap, targetH, mode);
     const heroWallStyle = `max-width:1368px;`;
