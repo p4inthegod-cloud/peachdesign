@@ -136,39 +136,12 @@
     }
     .j-img{width:100%;height:100%;background-size:100% 100%;background-position:center;background-repeat:no-repeat;}
 
-    /* Practical Niche & Format Smart Masonry Catalog (span-2 for wide 16:9, zero empty holes) */
-    .filters-stack{display:flex;flex-direction:column;align-items:flex-end;gap:10px;max-width:100%;}
-    .filter-bar{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;background:#141418;border:1px solid var(--line);border-radius:980px;}
-    .fmt-bar{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px;}
-    .work-grid{
-      display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
-      column-gap:20px;row-gap:0;grid-auto-rows:4px;grid-auto-flow:dense;
-      align-items:start;
-    }
-    .work-card{margin:0;padding-bottom:20px;min-width:0;}
-    .work-card-in{
-      display:flex;flex-direction:column;
-      background:var(--card);border:1px solid var(--line);border-radius:22px;
-      padding:12px 12px 18px;cursor:pointer;
-      box-shadow:inset 0 1px 0 rgba(255,255,255,0.04);
-      transition:background .28s ease,border-color .28s ease,transform .3s cubic-bezier(.22,.61,.36,1);
-    }
-    .work-card-in:hover{background:var(--card-hover);border-color:rgba(255,255,255,0.24);transform:translateY(-4px);}
-    .work-art-wrap{
-      border-radius:14px;overflow:hidden;background:#0a0a0c;
-      box-shadow:0 0 0 1px rgba(255,255,255,0.08);
-      width:100%;
-    }
-    .work-art{width:100%;height:100%;background-size:100% 100%;background-position:center;background-repeat:no-repeat;}
-    .work-meta{padding:14px 6px 0;display:flex;flex-direction:column;gap:6px;}
-    .work-top{display:flex;align-items:center;justify-content:space-between;gap:10px;}
     .work-fmt{
       font-size:11px;font-weight:500;letter-spacing:0.01em;
       color:var(--txt-soft);background:rgba(255,255,255,0.06);
       border:1px solid rgba(255,255,255,0.08);border-radius:980px;
       padding:2px 8px;white-space:nowrap;flex-shrink:0;
     }
-    .work-desc{margin:0;font-size:13.5px;line-height:1.45;color:var(--txt-muted);}
 
     /* Bento Grids */
     .bento-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;}
@@ -199,14 +172,6 @@
 
     .footer-cols{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:32px;padding-bottom:40px;border-bottom:1px solid var(--line);}
 
-    @media (max-width:1040px){
-      .filters-stack{align-items:flex-start;}
-    }
-
-    @media (max-width:980px){
-      .work-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;column-gap:16px !important;}
-    }
-
     @media (max-width:920px){
       .bento-3{grid-template-columns:1fr !important;max-width:540px;margin-left:auto;margin-right:auto;}
       .footer-cols{grid-template-columns:1fr !important;gap:28px !important;}
@@ -219,10 +184,7 @@
     }
 
     @media (max-width:640px){
-      .filter-bar{border-radius:18px !important;padding:6px !important;width:100% !important;}
       .j-tile{border-radius:11px !important;}
-      .work-grid{display:flex !important;flex-direction:column !important;gap:16px !important;max-width:440px;margin-left:auto;margin-right:auto;}
-      .work-card{padding-bottom:0 !important;grid-column:auto !important;grid-row-end:auto !important;width:100% !important;}
       .bento-2{grid-template-columns:1fr !important;}
       .hero-btns{flex-direction:column !important;width:100% !important;max-width:320px;margin-left:auto;margin-right:auto;}
       .hero-btns button{width:100% !important;}
@@ -267,8 +229,8 @@
     </div>
   </sc-if>
 
-  <!-- HERO: Apple Pro Space Black Exhibition Wall (All 18 Creatives) -->
-  <section id="top" data-screen-label="Hero" style="padding:78px 0 68px;background:radial-gradient(60% 42% at 50% 10%,rgba(255,255,255,0.038) 0%,rgba(0,0,0,0) 72%);">
+  <!-- HERO: Apple Pro Space Black Exhibition Wall (All 30 Creatives) -->
+  <section id="top" data-screen-label="Hero" style="padding:78px 0 84px;background:radial-gradient(60% 42% at 50% 10%,rgba(255,255,255,0.038) 0%,rgba(0,0,0,0) 72%);">
     <div class="hero-spotlight" aria-hidden="true"></div>
     <div class="wrap" style="text-align:center;">
       <p class="eyebrow enter-1" style="margin:0 0 10px;">Студия рекламного дизайна</p>
@@ -280,7 +242,7 @@
       </p>
       <div class="hero-btns enter-3" style="display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;">
         <button class="btn-primary" onClick="{{ contact }}">Написать в Telegram</button>
-        <button class="btn-secondary" onClick="{{ navWorks }}">Выбрать по нише</button>
+        <button class="btn-secondary" onClick="{{ navPricing }}">Форматы и цены</button>
       </div>
     </div>
 
@@ -294,61 +256,13 @@
             </div>
           </sc-for>
         </div>
-        <p style="margin:6px auto 0;text-align:center;font-size:12.5px;color:#6e6e73;letter-spacing:-0.005em;">Наведите на макет для фокуса · Нажмите, чтобы открыть целиком или заказать в этом стиле</p>
+        <p style="margin:8px auto 0;text-align:center;font-size:12.5px;color:#6e6e73;letter-spacing:-0.005em;">Наведите на макет для фокуса · Нажмите, чтобы открыть целиком или заказать в этом стиле</p>
       </div>
     </div>
   </section>
 
-  <!-- SEC 01: PRACTICAL NICHE & FORMAT SMART MASONRY CATALOG (newest first, 16:9 spans 2 cols, 1-sentence caption) -->
-  <section id="works" data-screen-label="Работы по нишам" style="padding:100px 0 112px;background:var(--bg-alt);border-top:1px solid var(--line);">
-    <div class="wrap">
-      <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:38px;">
-        <div style="max-width:500px;">
-          <p class="eyebrow">Портфолио студии</p>
-          <h2 class="sec-title">Работы по нишам</h2>
-          <p class="sec-sub">Свежие макеты сверху. Нажмите на любой, чтобы рассмотреть в полном размере или заказать похожую подачу.</p>
-        </div>
-
-        <div class="filters-stack">
-          <!-- Apple Segmented Niche Filter Control -->
-          <div class="filter-bar">
-            <sc-for list="{{ filterTabs }}" as="tab" hint-placeholder-count="6">
-              <button onClick="{{ tab.onClick }}" style="{{ tab.style }}">{{ tab.label }}</button>
-            </sc-for>
-          </div>
-          <!-- Format Filter Chips (auto-generated from available aspect ratios) -->
-          <div class="fmt-bar">
-            <sc-for list="{{ formatTabs }}" as="ft" hint-placeholder-count="4">
-              <button onClick="{{ ft.onClick }}" style="{{ ft.style }}">{{ ft.label }}</button>
-            </sc-for>
-          </div>
-        </div>
-      </div>
-
-      <!-- SMART MASONRY GRID (16:9 spans 2 cols, zero holes) -->
-      <div id="work-masonry" class="work-grid">
-        <sc-for list="{{ filteredCreatives }}" as="item" hint-placeholder-count="30">
-          <div class="work-card" style="{{ item.cardStyle }}">
-            <div class="work-card-in" onClick="{{ item.onClick }}">
-              <div class="work-art-wrap" style="{{ item.wrapStyle }}">
-                <div class="work-art" style="{{ item.imgStyle }}"></div>
-              </div>
-              <div class="work-meta">
-                <div class="work-top">
-                  <span style="font-size:12px;font-weight:600;letter-spacing:0.01em;color:var(--txt);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{{ item.brand }} <span style="font-weight:400;color:var(--txt-muted);">· {{ item.niche }}</span></span>
-                  <span class="work-fmt">{{ item.fmt }}</span>
-                </div>
-                <p class="work-desc">{{ item.desc }}</p>
-              </div>
-            </div>
-          </div>
-        </sc-for>
-      </div>
-    </div>
-  </section>
-
-  <!-- SEC 02: WHY CREATIVES BURN OUT + WHO BENEFITS (Business & Targetologists) -->
-  <section id="logic" data-screen-label="Зачем это нужно" style="padding:104px 0;background:var(--bg);border-top:1px solid var(--line);">
+  <!-- SEC 01: WHY CREATIVES BURN OUT + WHO BENEFITS (Business & Targetologists) -->
+  <section id="logic" data-screen-label="Зачем это нужно" style="padding:104px 0;background:var(--bg-alt);border-top:1px solid var(--line);">
     <div class="wrap">
       <div style="max-width:660px;margin-bottom:48px;">
         <p class="eyebrow">Экономика рекламного дизайна</p>
@@ -598,8 +512,6 @@
 class Component extends DCLogic {
   state = {
     menuOpen: false,
-    filter: 'all',
-    fmtFilter: 'all',
     vw: (typeof window !== 'undefined' && window.innerWidth) ? window.innerWidth : 1440,
     modalOpen: false,
     modalImg: '',
@@ -612,33 +524,6 @@ class Component extends DCLogic {
     modalOrient: 'portrait'
   };
 
-  measureMasonry() {
-    if (typeof document === 'undefined' || typeof window === 'undefined') return;
-    const grid = document.getElementById('work-masonry');
-    if (!grid) return;
-    const cards = grid.querySelectorAll('.work-card');
-    if (window.innerWidth <= 640) {
-      cards.forEach((c) => { c.style.gridRowEnd = 'auto'; });
-      return;
-    }
-    cards.forEach((c) => {
-      const inner = c.firstElementChild;
-      if (!inner) return;
-      const h = inner.getBoundingClientRect().height;
-      if (h > 0) {
-        c.style.gridRowEnd = 'span ' + Math.ceil((h + 20) / 4);
-      }
-    });
-  }
-
-  scheduleMasonry() {
-    if (typeof window === 'undefined') return;
-    if (this._mTimer) clearTimeout(this._mTimer);
-    this._mTimer = setTimeout(() => {
-      requestAnimationFrame(() => this.measureMasonry());
-    }, 24);
-  }
-
   componentDidMount() {
     if (typeof window !== 'undefined') {
       const syncWidth = () => {
@@ -646,7 +531,6 @@ class Component extends DCLogic {
         if (Math.abs(w - this.state.vw) >= 16) {
           this.setState({ vw: w });
         }
-        this.scheduleMasonry();
       };
       this._onResize = () => {
         if (this._rTimer) clearTimeout(this._rTimer);
@@ -656,12 +540,7 @@ class Component extends DCLogic {
       setTimeout(() => {
         const w = window.innerWidth || 1440;
         if (w !== this.state.vw) this.setState({ vw: w });
-        this.measureMasonry();
       }, 60);
-      setTimeout(() => this.measureMasonry(), 280);
-      if (document.fonts && document.fonts.ready) {
-        document.fonts.ready.then(() => this.measureMasonry());
-      }
     }
     if (typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(pointer: fine)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       setTimeout(() => {
@@ -718,7 +597,6 @@ class Component extends DCLogic {
     if (this._io) this._io.disconnect();
     if (this._onResize) window.removeEventListener('resize', this._onResize);
     if (this._rTimer) clearTimeout(this._rTimer);
-    if (this._mTimer) clearTimeout(this._mTimer);
     if (this._heroEl && this._heroMove) {
       this._heroEl.removeEventListener('mousemove', this._heroMove);
       this._heroEl.removeEventListener('mouseleave', this._heroLeave);
@@ -729,7 +607,8 @@ class Component extends DCLogic {
     if (this.state.menuOpen) this.setState({ menuOpen: false });
     const el = document.getElementById(id);
     if (!el) return;
-    const y = id === 'top' ? 0 : el.getBoundingClientRect().top + window.pageYOffset - 56;
+    const offset = id === 'hero-mosaic' ? 72 : 56;
+    const y = id === 'top' ? 0 : el.getBoundingClientRect().top + window.pageYOffset - offset;
     window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
   }
   openTelegram(text) {
@@ -740,7 +619,7 @@ class Component extends DCLogic {
   openCreativeModal(c) {
     this.setState({
       modalOpen: true,
-      modalImg: 'assets/creatives/' + c.slug + '.jpg',
+      modalImg: 'assets/creatives/thumbs/' + c.slug + '-hd.jpg?v=hq',
       modalBrand: c.brand,
       modalNiche: c.niche,
       modalDesc: c.desc,
@@ -802,7 +681,7 @@ class Component extends DCLogic {
         out.push({
           title: c.brand + ' · ' + c.niche + ' (' + c.fmt + ')',
           boxStyle: `width:calc((100% - ${(totalGap + 0.5).toFixed(1)}px) * ${share});aspect-ratio:${c.w}/${c.h};margin-right:${mr}px;margin-bottom:${mb}px;`,
-          imgStyle: `background-color:#0e0e11;background-image:image-set(url('assets/creatives/thumbs/${c.slug}-sm.jpg') 1x,url('assets/creatives/thumbs/${c.slug}-md.jpg') 1.5x,url('assets/creatives/thumbs/${c.slug}-lg.jpg') 2x,url('assets/creatives/${c.slug}.jpg') 3x);`,
+          imgStyle: `background-color:#0e0e11;background-image:image-set(url('assets/creatives/thumbs/${c.slug}-sm.jpg?v=hq') 1x,url('assets/creatives/thumbs/${c.slug}-md.jpg?v=hq') 1.5x,url('assets/creatives/thumbs/${c.slug}-md.jpg?v=hq') 2x,url('assets/creatives/thumbs/${c.slug}-hd.jpg?v=hq') 3x);`,
           onClick: () => this.openCreativeModal(c)
         });
       }
@@ -867,64 +746,7 @@ class Component extends DCLogic {
     const heroTiles = this.packJustifiedRows(creatives, wallW, wallGap, targetH, isMob);
     const heroWallStyle = `max-width:1352px;`;
 
-    /* 2. Niche & Format filters for #works */
-    const filterDefs = [
-      { id: 'all',  label: 'Все ' + creatives.length },
-      { id: 'food', label: 'Еда' },
-      { id: 'tech', label: 'Гейминг и tech' },
-      { id: 'med',  label: 'Бьюти и медицина' },
-      { id: 'auto', label: 'Дом и авто' },
-      { id: 'life', label: 'Товары и курсы' }
-    ];
-
-    const filterTabs = filterDefs.map(t => {
-      const isAct = this.state.filter === t.id;
-      return {
-        label: t.label,
-        onClick: () => { this.setState({ filter: t.id, fmtFilter: 'all' }); this.scheduleMasonry(); },
-        style: `cursor:pointer;border-radius:980px;padding:7px 14px;font-family:var(--sf);font-size:12.5px;font-weight:500;border:none;white-space:nowrap;transition:all .2s ease;background:${isAct ? '#f5f5f7' : 'transparent'};color:${isAct ? '#000000' : '#a1a1a6'};`
-      };
-    });
-
-    const nicheList = creatives.filter(c => this.state.filter === 'all' || c.cat === this.state.filter);
-    const availFmts = ['16:9', '1:1', '3:4', '9:16', '4:3'].filter(f => nicheList.some(c => c.fmt === f));
-    const activeFmt = (this.state.fmtFilter === 'all' || availFmts.indexOf(this.state.fmtFilter) !== -1) ? this.state.fmtFilter : 'all';
-    const fmtDefs = [{ id: 'all', label: 'Все форматы' }].concat(availFmts.map(f => ({ id: f, label: f + ' · ' + nicheList.filter(c => c.fmt === f).length })));
-    const formatTabs = fmtDefs.map(t => {
-      const isAct = activeFmt === t.id;
-      return {
-        label: t.label,
-        onClick: () => { this.setState({ fmtFilter: t.id }); this.scheduleMasonry(); },
-        style: `cursor:pointer;border-radius:980px;padding:5px 11px;font-family:var(--sf);font-size:11.5px;font-weight:500;white-space:nowrap;transition:all .2s ease;border:1px solid ${isAct ? 'rgba(255,255,255,0.34)' : 'rgba(255,255,255,0.09)'};background:${isAct ? 'rgba(255,255,255,0.12)' : 'transparent'};color:${isAct ? '#ffffff' : '#86868b'};`
-      };
-    });
-
-    /* 3. Smart Masonry Cards (16:9 spans 2 columns on tablet/desktop, accurate initial span before DOM tighten) */
-    const cols = isMob ? 1 : (vw <= 980 ? 2 : 3);
-    const colGap = vw <= 980 ? 16 : 20;
-    const gridW = Math.min(1080, Math.max(280, vw - (isMob ? 40 : 80)));
-    const colW = (gridW - (cols - 1) * colGap) / cols;
-
-    const filteredCreatives = nicheList
-      .filter(c => activeFmt === 'all' || c.fmt === activeFmt)
-      .map(c => {
-        const isWide = c.orient === 'wide' && cols >= 2;
-        const cardW = isWide ? (colW * 2 + colGap) : colW;
-        const artH = (cardW - 24) * (c.h / c.w);
-        const estUnits = Math.ceil((artH + 118 + 20) / 4);
-        const cardStyle = isMob
-          ? ''
-          : `grid-column:${isWide ? 'span 2' : 'span 1'};grid-row-end:span ${estUnits};`;
-        return {
-          ...c,
-          cardStyle,
-          wrapStyle: `aspect-ratio:${c.w}/${c.h};`,
-          imgStyle: `background-color:#0a0a0c;background-image:image-set(url('assets/creatives/thumbs/${c.slug}-md.jpg') 1x,url('assets/creatives/thumbs/${c.slug}-lg.jpg') 1.5x,url('assets/creatives/${c.slug}.jpg') 2x);`,
-          onClick: () => this.openCreativeModal(c)
-        };
-      });
-
-    /* 4. Adaptive Lightbox Modal styles (wide stacked vs square/vertical split) */
+    /* 2. Adaptive Lightbox Modal styles (wide stacked vs square/vertical split) */
     const isModalWide = this.state.modalOrient === 'wide';
     const mw = this.state.modalW || 764;
     const mh = this.state.modalH || 1024;
@@ -935,7 +757,7 @@ class Component extends DCLogic {
       : `width:100%;aspect-ratio:3/4;background:#08080a;`;
 
     return {
-      heroTiles, heroWallStyle, filterTabs, formatTabs, filteredCreatives,
+      heroTiles, heroWallStyle,
       modalBoxStyle, modalGridStyle, modalImgStyle,
       menuOpen: this.state.menuOpen,
       modalOpen: this.state.modalOpen,
@@ -949,7 +771,7 @@ class Component extends DCLogic {
       closeModal: () => this.setState({ modalOpen: false }),
       stopProp: (e) => { if (e && e.stopPropagation) e.stopPropagation(); },
       navHome: () => this.scrollToId('top'),
-      navWorks: () => this.scrollToId('works'),
+      navWorks: () => this.scrollToId('hero-mosaic'),
       navLogic: () => this.scrollToId('logic'),
       navPricing: () => this.scrollToId('pricing'),
       navProcess: () => this.scrollToId('process'),
