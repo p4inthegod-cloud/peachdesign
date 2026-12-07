@@ -9,7 +9,7 @@
 <x-dc>
 <helmet>
   <title>PEACH — Студия рекламного дизайна</title>
-  <meta name="description" content="Студия рекламного дизайна PEACH. Сильные рекламные креативы для бизнеса, таргетологов и трафик-команд. 18 готовых работ по нишам.">
+  <meta name="description" content="Студия рекламного дизайна PEACH. Сильные рекламные креативы разных форматов для бизнеса, таргетологов и трафик-команд. 30 готовых работ по нишам.">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=2">
   <meta property="og:title" content="PEACH — Студия рекламного дизайна">
   <meta property="og:description" content="Рекламные креативы, которые невозможно пролистать. Портфолио студии по нишам.">
@@ -111,76 +111,63 @@
     }
     #top > .wrap,#top > .wrap-wall{position:relative;z-index:1;}
     .hero-wall-stage{
-      position:relative;margin:40px auto 0;
-      background:radial-gradient(66% 52% at 50% 42%,rgba(255,255,255,0.058) 0%,rgba(0,0,0,0) 74%);
+      position:relative;margin:38px auto 0;
+      background:radial-gradient(66% 44% at 50% 34%,rgba(255,255,255,0.055) 0%,rgba(0,0,0,0) 74%);
     }
-    .hero-wall{
-      display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;
-      align-items:start;max-width:1352px;margin:0 auto;padding:6px 0 46px;
+    /* Justified Row Mosaic (exact native aspect ratios, 0% crop, 0 gaps, 100% flush edges) */
+    .hero-justified{
+      display:flex;flex-wrap:wrap;align-items:flex-start;
+      max-width:1352px;margin:0 auto;padding:6px 0 18px;
     }
-    .wall-card{
-      position:relative;aspect-ratio:212/284;border-radius:14px;overflow:hidden;
-      background:#0e0e11;
-      box-shadow:0 0 0 1px rgba(255,255,255,0.12),0 20px 46px rgba(0,0,0,0.72);
+    .j-tile{
+      position:relative;border-radius:14px;overflow:hidden;
+      background:#0e0e11;flex-shrink:0;
+      box-shadow:0 0 0 1px rgba(255,255,255,0.12),0 18px 42px rgba(0,0,0,0.72);
       cursor:pointer;
-      transform:translateY(var(--y,0px));
-      transition:transform .34s cubic-bezier(.22,.61,.36,1),box-shadow .28s ease,opacity .32s ease,filter .32s ease;
+      transition:transform .3s cubic-bezier(.22,.61,.36,1),box-shadow .26s ease,opacity .3s ease,filter .3s ease;
     }
-    .wall-card:nth-child(6n+1){--y:26px;}
-    .wall-card:nth-child(6n+2){--y:0px;}
-    .wall-card:nth-child(6n+3){--y:38px;}
-    .wall-card:nth-child(6n+4){--y:10px;}
-    .wall-card:nth-child(6n+5){--y:32px;}
-    .wall-card:nth-child(6n+6){--y:4px;}
     @media (hover:hover){
-      .hero-wall:hover .wall-card:not(:hover){opacity:0.46;filter:saturate(0.75);}
-      .wall-card:hover{
-        transform:translateY(calc(var(--y,0px) - 6px));
-        box-shadow:0 0 0 1.5px rgba(255,255,255,0.46),0 28px 64px rgba(0,0,0,0.92);
+      .hero-justified:hover .j-tile:not(:hover){opacity:0.44;filter:saturate(0.75);}
+      .j-tile:hover{
+        transform:translateY(-5px);
+        box-shadow:0 0 0 1.5px rgba(255,255,255,0.48),0 26px 60px rgba(0,0,0,0.92);
         z-index:4;opacity:1;filter:none;
       }
     }
-    .wall-img{width:100%;height:100%;background-size:100% 100%;background-position:center;background-repeat:no-repeat;}
-    .w-werk{background-image:url('assets/creatives/thumbs/werk-detailing-424.jpg');background-image:-webkit-image-set(url('assets/creatives/thumbs/werk-detailing-212.jpg') 1x,url('assets/creatives/thumbs/werk-detailing-318.jpg') 1.5x,url('assets/creatives/thumbs/werk-detailing-424.jpg') 2x,url('assets/creatives/werk-detailing.jpg') 3x);background-image:image-set(url('assets/creatives/thumbs/werk-detailing-212.jpg') 1x,url('assets/creatives/thumbs/werk-detailing-318.jpg') 1.5x,url('assets/creatives/thumbs/werk-detailing-424.jpg') 2x,url('assets/creatives/werk-detailing.jpg') 3x);}
-    .w-monolith{background-image:url('assets/creatives/thumbs/monolith-studio-424.jpg');background-image:-webkit-image-set(url('assets/creatives/thumbs/monolith-studio-212.jpg') 1x,url('assets/creatives/thumbs/monolith-studio-318.jpg') 1.5x,url('assets/creatives/thumbs/monolith-studio-424.jpg') 2x,url('assets/creatives/monolith-studio.jpg') 3x);background-image:image-set(url('assets/creatives/thumbs/monolith-studio-212.jpg') 1x,url('assets/creatives/thumbs/monolith-studio-318.jpg') 1.5x,url('assets/creatives/thumbs/monolith-studio-424.jpg') 2x,url('assets/creatives/monolith-studio.jpg') 3x);}
-    .w-aura{background-image:url('assets/creatives/thumbs/aura-audio-424.jpg');background-image:-webkit-image-set(url('assets/creatives/thumbs/aura-audio-212.jpg') 1x,url('assets/creatives/thumbs/aura-audio-318.jpg') 1.5x,url('assets/creatives/thumbs/aura-audio-424.jpg') 2x,url('assets/creatives/aura-audio.jpg') 3x);background-image:image-set(url('assets/creatives/thumbs/aura-audio-212.jpg') 1x,url('assets/creatives/thumbs/aura-audio-318.jpg') 1.5x,url('assets/creatives/thumbs/aura-audio-424.jpg') 2x,url('assets/creatives/aura-audio.jpg') 3x);}
-    .w-fluent{background-image:url('assets/creatives/thumbs/the-fluent-424.jpg');background-image:-webkit-image-set(url('assets/creatives/thumbs/the-fluent-212.jpg') 1x,url('assets/creatives/thumbs/the-fluent-318.jpg') 1.5x,url('assets/creatives/thumbs/the-fluent-424.jpg') 2x,url('assets/creatives/the-fluent.jpg') 3x);background-image:image-set(url('assets/creatives/thumbs/the-fluent-212.jpg') 1x,url('assets/creatives/thumbs/the-fluent-318.jpg') 1.5x,url('assets/creatives/thumbs/the-fluent-424.jpg') 2x,url('assets/creatives/the-fluent.jpg') 3x);}
-    .w-blanc{background-image:url('assets/creatives/thumbs/blanc-dental-424.jpg');background-image:-webkit-image-set(url('assets/creatives/thumbs/blanc-dental-212.jpg') 1x,url('assets/creatives/thumbs/blanc-dental-318.jpg') 1.5x,url('assets/creatives/thumbs/blanc-dental-424.jpg') 2x,url('assets/creatives/blanc-dental.jpg') 3x);background-image:image-set(url('assets/creatives/thumbs/blanc-dental-212.jpg') 1x,url('assets/creatives/thumbs/blanc-dental-318.jpg') 1.5x,url('assets/creatives/thumbs/blanc-dental-424.jpg') 2x,url('assets/creatives/blanc-dental.jpg') 3x);}
-    .w-nude{background-image:url('assets/creatives/thumbs/nude-lab-424.jpg');background-image:-webkit-image-set(url('assets/creatives/thumbs/nude-lab-212.jpg') 1x,url('assets/creatives/thumbs/nude-lab-318.jpg') 1.5x,url('assets/creatives/thumbs/nude-lab-424.jpg') 2x,url('assets/creatives/nude-lab.jpg') 3x);background-image:image-set(url('assets/creatives/thumbs/nude-lab-212.jpg') 1x,url('assets/creatives/thumbs/nude-lab-318.jpg') 1.5x,url('assets/creatives/thumbs/nude-lab-424.jpg') 2x,url('assets/creatives/nude-lab.jpg') 3x);}
-    .w-base{background-image:url('assets/creatives/thumbs/base-club-424.jpg');background-image:-webkit-image-set(url('assets/creatives/thumbs/base-club-212.jpg') 1x,url('assets/creatives/thumbs/base-club-318.jpg') 1.5x,url('assets/creatives/thumbs/base-club-424.jpg') 2x,url('assets/creatives/base-club.jpg') 3x);background-image:image-set(url('assets/creatives/thumbs/base-club-212.jpg') 1x,url('assets/creatives/thumbs/base-club-318.jpg') 1.5x,url('assets/creatives/thumbs/base-club-424.jpg') 2x,url('assets/creatives/base-club.jpg') 3x);}
-    .w-marina{background-image:url('assets/creatives/thumbs/marina-crest-424.jpg');background-image:-webkit-image-set(url('assets/creatives/thumbs/marina-crest-212.jpg') 1x,url('assets/creatives/thumbs/marina-crest-318.jpg') 1.5x,url('assets/creatives/thumbs/marina-crest-424.jpg') 2x,url('assets/creatives/marina-crest.jpg') 3x);background-image:image-set(url('assets/creatives/thumbs/marina-crest-212.jpg') 1x,url('assets/creatives/thumbs/marina-crest-318.jpg') 1.5x,url('assets/creatives/thumbs/marina-crest-424.jpg') 2x,url('assets/creatives/marina-crest.jpg') 3x);}
-    .w-vera{background-image:url('assets/creatives/thumbs/klinika-vera-424.jpg');background-image:-webkit-image-set(url('assets/creatives/thumbs/klinika-vera-212.jpg') 1x,url('assets/creatives/thumbs/klinika-vera-318.jpg') 1.5x,url('assets/creatives/thumbs/klinika-vera-424.jpg') 2x,url('assets/creatives/klinika-vera.jpg') 3x);background-image:image-set(url('assets/creatives/thumbs/klinika-vera-212.jpg') 1x,url('assets/creatives/thumbs/klinika-vera-318.jpg') 1.5x,url('assets/creatives/thumbs/klinika-vera-424.jpg') 2x,url('assets/creatives/klinika-vera.jpg') 3x);}
-    .w-forno{background-image:url('assets/creatives/thumbs/forno-express-424.jpg');background-image:-webkit-image-set(url('assets/creatives/thumbs/forno-express-212.jpg') 1x,url('assets/creatives/thumbs/forno-express-318.jpg') 1.5x,url('assets/creatives/thumbs/forno-express-424.jpg') 2x,url('assets/creatives/forno-express.jpg') 3x);background-image:image-set(url('assets/creatives/thumbs/forno-express-212.jpg') 1x,url('assets/creatives/thumbs/forno-express-318.jpg') 1.5x,url('assets/creatives/thumbs/forno-express-424.jpg') 2x,url('assets/creatives/forno-express.jpg') 3x);}
-    .w-synth{background-image:url('assets/creatives/thumbs/synth-lab-424.jpg');background-image:-webkit-image-set(url('assets/creatives/thumbs/synth-lab-212.jpg') 1x,url('assets/creatives/thumbs/synth-lab-318.jpg') 1.5x,url('assets/creatives/thumbs/synth-lab-424.jpg') 2x,url('assets/creatives/synth-lab.jpg') 3x);background-image:image-set(url('assets/creatives/thumbs/synth-lab-212.jpg') 1x,url('assets/creatives/thumbs/synth-lab-318.jpg') 1.5x,url('assets/creatives/thumbs/synth-lab-424.jpg') 2x,url('assets/creatives/synth-lab.jpg') 3x);}
-    .w-shift{background-image:url('assets/creatives/thumbs/shift-design-424.jpg');background-image:-webkit-image-set(url('assets/creatives/thumbs/shift-design-212.jpg') 1x,url('assets/creatives/thumbs/shift-design-318.jpg') 1.5x,url('assets/creatives/thumbs/shift-design-424.jpg') 2x,url('assets/creatives/shift-design.jpg') 3x);background-image:image-set(url('assets/creatives/thumbs/shift-design-212.jpg') 1x,url('assets/creatives/thumbs/shift-design-318.jpg') 1.5x,url('assets/creatives/thumbs/shift-design-424.jpg') 2x,url('assets/creatives/shift-design.jpg') 3x);}
-    .w-bavaria{background-image:url('assets/creatives/thumbs/bavaria-tech-424.jpg');background-image:-webkit-image-set(url('assets/creatives/thumbs/bavaria-tech-212.jpg') 1x,url('assets/creatives/thumbs/bavaria-tech-318.jpg') 1.5x,url('assets/creatives/thumbs/bavaria-tech-424.jpg') 2x,url('assets/creatives/bavaria-tech.jpg') 3x);background-image:image-set(url('assets/creatives/thumbs/bavaria-tech-212.jpg') 1x,url('assets/creatives/thumbs/bavaria-tech-318.jpg') 1.5x,url('assets/creatives/thumbs/bavaria-tech-424.jpg') 2x,url('assets/creatives/bavaria-tech.jpg') 3x);}
-    .w-forma{background-image:url('assets/creatives/thumbs/forma-studio-424.jpg');background-image:-webkit-image-set(url('assets/creatives/thumbs/forma-studio-212.jpg') 1x,url('assets/creatives/thumbs/forma-studio-318.jpg') 1.5x,url('assets/creatives/thumbs/forma-studio-424.jpg') 2x,url('assets/creatives/forma-studio.jpg') 3x);background-image:image-set(url('assets/creatives/thumbs/forma-studio-212.jpg') 1x,url('assets/creatives/thumbs/forma-studio-318.jpg') 1.5x,url('assets/creatives/thumbs/forma-studio-424.jpg') 2x,url('assets/creatives/forma-studio.jpg') 3x);}
-    .w-andaman{background-image:url('assets/creatives/thumbs/andaman-residences-424.jpg');background-image:-webkit-image-set(url('assets/creatives/thumbs/andaman-residences-212.jpg') 1x,url('assets/creatives/thumbs/andaman-residences-318.jpg') 1.5x,url('assets/creatives/thumbs/andaman-residences-424.jpg') 2x,url('assets/creatives/andaman-residences.jpg') 3x);background-image:image-set(url('assets/creatives/thumbs/andaman-residences-212.jpg') 1x,url('assets/creatives/thumbs/andaman-residences-318.jpg') 1.5x,url('assets/creatives/thumbs/andaman-residences-424.jpg') 2x,url('assets/creatives/andaman-residences.jpg') 3x);}
-    .w-kontur{background-image:url('assets/creatives/thumbs/kontur-clinic-424.jpg');background-image:-webkit-image-set(url('assets/creatives/thumbs/kontur-clinic-212.jpg') 1x,url('assets/creatives/thumbs/kontur-clinic-318.jpg') 1.5x,url('assets/creatives/thumbs/kontur-clinic-424.jpg') 2x,url('assets/creatives/kontur-clinic.jpg') 3x);background-image:image-set(url('assets/creatives/thumbs/kontur-clinic-212.jpg') 1x,url('assets/creatives/thumbs/kontur-clinic-318.jpg') 1.5x,url('assets/creatives/thumbs/kontur-clinic-424.jpg') 2x,url('assets/creatives/kontur-clinic.jpg') 3x);}
-    .w-medliniya{background-image:url('assets/creatives/thumbs/medliniya-424.jpg');background-image:-webkit-image-set(url('assets/creatives/thumbs/medliniya-212.jpg') 1x,url('assets/creatives/thumbs/medliniya-318.jpg') 1.5x,url('assets/creatives/thumbs/medliniya-424.jpg') 2x,url('assets/creatives/medliniya.jpg') 3x);background-image:image-set(url('assets/creatives/thumbs/medliniya-212.jpg') 1x,url('assets/creatives/thumbs/medliniya-318.jpg') 1.5x,url('assets/creatives/thumbs/medliniya-424.jpg') 2x,url('assets/creatives/medliniya.jpg') 3x);}
-    .w-muse{background-image:url('assets/creatives/thumbs/muse-color-lab-424.jpg');background-image:-webkit-image-set(url('assets/creatives/thumbs/muse-color-lab-212.jpg') 1x,url('assets/creatives/thumbs/muse-color-lab-318.jpg') 1.5x,url('assets/creatives/thumbs/muse-color-lab-424.jpg') 2x,url('assets/creatives/muse-color-lab.jpg') 3x);background-image:image-set(url('assets/creatives/thumbs/muse-color-lab-212.jpg') 1x,url('assets/creatives/thumbs/muse-color-lab-318.jpg') 1.5x,url('assets/creatives/thumbs/muse-color-lab-424.jpg') 2x,url('assets/creatives/muse-color-lab.jpg') 3x);}
+    .j-img{width:100%;height:100%;background-size:100% 100%;background-position:center;background-repeat:no-repeat;}
 
-    /* Practical Niche Portfolio Grid (3-col studio cards, 1-sentence caption) */
+    /* Practical Niche & Format Smart Masonry Catalog (span-2 for wide 16:9, zero empty holes) */
+    .filters-stack{display:flex;flex-direction:column;align-items:flex-end;gap:10px;max-width:100%;}
     .filter-bar{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;background:#141418;border:1px solid var(--line);border-radius:980px;}
-    .work-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;}
-    .work-card{
+    .fmt-bar{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px;}
+    .work-grid{
+      display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+      column-gap:20px;row-gap:0;grid-auto-rows:4px;grid-auto-flow:dense;
+      align-items:start;
+    }
+    .work-card{margin:0;padding-bottom:20px;min-width:0;}
+    .work-card-in{
       display:flex;flex-direction:column;
       background:var(--card);border:1px solid var(--line);border-radius:22px;
       padding:12px 12px 18px;cursor:pointer;
       box-shadow:inset 0 1px 0 rgba(255,255,255,0.04);
-      transition:background .28s ease,border-color .28s ease,transform .32s cubic-bezier(.22,.61,.36,1);
+      transition:background .28s ease,border-color .28s ease,transform .3s cubic-bezier(.22,.61,.36,1);
     }
-    .work-card:hover{background:var(--card-hover);border-color:rgba(255,255,255,0.24);transform:translateY(-4px);}
+    .work-card-in:hover{background:var(--card-hover);border-color:rgba(255,255,255,0.24);transform:translateY(-4px);}
     .work-art-wrap{
       border-radius:14px;overflow:hidden;background:#0a0a0c;
       box-shadow:0 0 0 1px rgba(255,255,255,0.08);
-      aspect-ratio:212/284;width:100%;
+      width:100%;
     }
     .work-art{width:100%;height:100%;background-size:100% 100%;background-position:center;background-repeat:no-repeat;}
     .work-meta{padding:14px 6px 0;display:flex;flex-direction:column;gap:6px;}
     .work-top{display:flex;align-items:center;justify-content:space-between;gap:10px;}
-    .work-open{font-size:11.5px;font-weight:500;color:var(--txt-soft);opacity:0.7;transition:opacity .2s ease,color .2s ease;white-space:nowrap;}
-    .work-card:hover .work-open{opacity:1;color:#ffffff;}
+    .work-fmt{
+      font-size:11px;font-weight:500;letter-spacing:0.01em;
+      color:var(--txt-soft);background:rgba(255,255,255,0.06);
+      border:1px solid rgba(255,255,255,0.08);border-radius:980px;
+      padding:2px 8px;white-space:nowrap;flex-shrink:0;
+    }
     .work-desc{margin:0;font-size:13.5px;line-height:1.45;color:var(--txt-muted);}
 
     /* Bento Grids */
@@ -213,11 +200,11 @@
     .footer-cols{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:32px;padding-bottom:40px;border-bottom:1px solid var(--line);}
 
     @media (max-width:1040px){
-      .hero-wall{grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:14px !important;max-width:740px !important;padding-bottom:32px !important;}
-      .wall-card:nth-child(n){--y:0px;}
-      .wall-card:nth-child(3n+2){--y:24px;}
-      .wall-card:nth-child(3n+3){--y:10px;}
-      .work-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;}
+      .filters-stack{align-items:flex-start;}
+    }
+
+    @media (max-width:980px){
+      .work-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;column-gap:16px !important;}
     }
 
     @media (max-width:920px){
@@ -233,11 +220,9 @@
 
     @media (max-width:640px){
       .filter-bar{border-radius:18px !important;padding:6px !important;width:100% !important;}
-      .hero-wall{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:10px !important;max-width:440px !important;padding-bottom:28px !important;}
-      .wall-card{border-radius:12px !important;}
-      .wall-card:nth-child(n){--y:0px;}
-      .wall-card:nth-child(2n+2){--y:20px;}
-      .work-grid{grid-template-columns:1fr !important;max-width:420px;margin-left:auto;margin-right:auto;}
+      .j-tile{border-radius:11px !important;}
+      .work-grid{display:flex !important;flex-direction:column !important;gap:16px !important;max-width:440px;margin-left:auto;margin-right:auto;}
+      .work-card{padding-bottom:0 !important;grid-column:auto !important;grid-row-end:auto !important;width:100% !important;}
       .bento-2{grid-template-columns:1fr !important;}
       .hero-btns{flex-direction:column !important;width:100% !important;max-width:320px;margin-left:auto;margin-right:auto;}
       .hero-btns button{width:100% !important;}
@@ -299,67 +284,62 @@
       </div>
     </div>
 
-    <!-- 6x3 STAGGERED ARCHITECTURAL EXHIBITION WALL OF ALL 18 CREATIVES -->
+    <!-- JUSTIFIED MULTI-FORMAT ROW MOSAIC (ALL 30 CREATIVES: 12 FRESH TOP ROWS + 18 CLASSIC, 0% CROP) -->
     <div class="hero-wall-stage enter-4">
       <div class="wrap-wall">
-        <div class="hero-wall">
-          <div class="wall-card" onClick="{{ openHero0 }}" title="WERK DETAILING · Автодетейлинг"><div class="wall-img w-werk"></div></div>
-          <div class="wall-card" onClick="{{ openHero1 }}" title="MONOLITH STUDIO · Одежда"><div class="wall-img w-monolith"></div></div>
-          <div class="wall-card" onClick="{{ openHero2 }}" title="AURA AUDIO · Электроника"><div class="wall-img w-aura"></div></div>
-          <div class="wall-card" onClick="{{ openHero3 }}" title="THE FLUENT · Английский B1–C1"><div class="wall-img w-fluent"></div></div>
-          <div class="wall-card" onClick="{{ openHero4 }}" title="BLANC DENTAL · Стоматология"><div class="wall-img w-blanc"></div></div>
-          <div class="wall-card" onClick="{{ openHero5 }}" title="NUDE LAB · Косметика"><div class="wall-img w-nude"></div></div>
-
-          <div class="wall-card" onClick="{{ openHero6 }}" title="BASE CLUB · Онлайн-фитнес"><div class="wall-img w-base"></div></div>
-          <div class="wall-card" onClick="{{ openHero7 }}" title="MARINA CREST · Недвижимость · Дубай"><div class="wall-img w-marina"></div></div>
-          <div class="wall-card" onClick="{{ openHero8 }}" title="КЛИНИКА VERA · Аппаратный уход"><div class="wall-img w-vera"></div></div>
-          <div class="wall-card" onClick="{{ openHero9 }}" title="FORNO EXPRESS · Доставка еды"><div class="wall-img w-forno"></div></div>
-          <div class="wall-card" onClick="{{ openHero10 }}" title="SYNTH LAB · AI-буткемп"><div class="wall-img w-synth"></div></div>
-          <div class="wall-card" onClick="{{ openHero11 }}" title="SHIFT · Школа UX/UI"><div class="wall-img w-shift"></div></div>
-
-          <div class="wall-card" onClick="{{ openHero12 }}" title="BAVARIA TECH · Автосервис"><div class="wall-img w-bavaria"></div></div>
-          <div class="wall-card" onClick="{{ openHero13 }}" title="FORMA STUDIO · Пилатес"><div class="wall-img w-forma"></div></div>
-          <div class="wall-card" onClick="{{ openHero14 }}" title="ANDAMAN RESIDENCES · Виллы · Пхукет"><div class="wall-img w-andaman"></div></div>
-          <div class="wall-card" onClick="{{ openHero15 }}" title="KONTUR CLINIC · Косметология"><div class="wall-img w-kontur"></div></div>
-          <div class="wall-card" onClick="{{ openHero16 }}" title="МЕДЛИНИЯ · Медицина"><div class="wall-img w-medliniya"></div></div>
-          <div class="wall-card" onClick="{{ openHero17 }}" title="MUSE COLOR LAB · Салон красоты"><div class="wall-img w-muse"></div></div>
+        <div id="hero-mosaic" class="hero-justified" style="{{ heroWallStyle }}">
+          <sc-for list="{{ heroTiles }}" as="tile" hint-placeholder-count="30">
+            <div class="j-tile" onClick="{{ tile.onClick }}" title="{{ tile.title }}" style="{{ tile.boxStyle }}">
+              <div class="j-img" style="{{ tile.imgStyle }}"></div>
+            </div>
+          </sc-for>
         </div>
         <p style="margin:6px auto 0;text-align:center;font-size:12.5px;color:#6e6e73;letter-spacing:-0.005em;">Наведите на макет для фокуса · Нажмите, чтобы открыть целиком или заказать в этом стиле</p>
       </div>
     </div>
   </section>
 
-  <!-- SEC 01: PRACTICAL NICHE PORTFOLIO CATALOG (1-sentence practical descriptions, click to open or order similar) -->
+  <!-- SEC 01: PRACTICAL NICHE & FORMAT SMART MASONRY CATALOG (newest first, 16:9 spans 2 cols, 1-sentence caption) -->
   <section id="works" data-screen-label="Работы по нишам" style="padding:100px 0 112px;background:var(--bg-alt);border-top:1px solid var(--line);">
     <div class="wrap">
-      <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:42px;">
-        <div style="max-width:560px;">
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:38px;">
+        <div style="max-width:500px;">
           <p class="eyebrow">Портфолио студии</p>
           <h2 class="sec-title">Работы по нишам</h2>
-          <p class="sec-sub">Нажмите на любой макет, чтобы посмотреть его в полном размере или заказать похожую подачу под ваш проект.</p>
+          <p class="sec-sub">Свежие макеты сверху. Нажмите на любой, чтобы рассмотреть в полном размере или заказать похожую подачу.</p>
         </div>
 
-        <!-- Apple Segmented Niche Filter Control -->
-        <div class="filter-bar">
-          <sc-for list="{{ filterTabs }}" as="tab" hint-placeholder-count="5">
-            <button onClick="{{ tab.onClick }}" style="{{ tab.style }}">{{ tab.label }}</button>
-          </sc-for>
+        <div class="filters-stack">
+          <!-- Apple Segmented Niche Filter Control -->
+          <div class="filter-bar">
+            <sc-for list="{{ filterTabs }}" as="tab" hint-placeholder-count="6">
+              <button onClick="{{ tab.onClick }}" style="{{ tab.style }}">{{ tab.label }}</button>
+            </sc-for>
+          </div>
+          <!-- Format Filter Chips (auto-generated from available aspect ratios) -->
+          <div class="fmt-bar">
+            <sc-for list="{{ formatTabs }}" as="ft" hint-placeholder-count="4">
+              <button onClick="{{ ft.onClick }}" style="{{ ft.style }}">{{ ft.label }}</button>
+            </sc-for>
+          </div>
         </div>
       </div>
 
-      <!-- 3-COLUMN PRACTICAL GALLERY GRID -->
-      <div class="work-grid">
-        <sc-for list="{{ filteredCreatives }}" as="item" hint-placeholder-count="18">
-          <div class="work-card" onClick="{{ item.onClick }}">
-            <div class="work-art-wrap">
-              <div class="work-art" style="{{ item.imgStyle }}"></div>
-            </div>
-            <div class="work-meta">
-              <div class="work-top">
-                <span style="font-size:12px;font-weight:600;letter-spacing:0.01em;color:var(--txt);">{{ item.brand }} <span style="font-weight:400;color:var(--txt-muted);">· {{ item.niche }}</span></span>
-                <span class="work-open">Открыть</span>
+      <!-- SMART MASONRY GRID (16:9 spans 2 cols, zero holes) -->
+      <div id="work-masonry" class="work-grid">
+        <sc-for list="{{ filteredCreatives }}" as="item" hint-placeholder-count="30">
+          <div class="work-card" style="{{ item.cardStyle }}">
+            <div class="work-card-in" onClick="{{ item.onClick }}">
+              <div class="work-art-wrap" style="{{ item.wrapStyle }}">
+                <div class="work-art" style="{{ item.imgStyle }}"></div>
               </div>
-              <p class="work-desc">{{ item.desc }}</p>
+              <div class="work-meta">
+                <div class="work-top">
+                  <span style="font-size:12px;font-weight:600;letter-spacing:0.01em;color:var(--txt);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{{ item.brand }} <span style="font-weight:400;color:var(--txt-muted);">· {{ item.niche }}</span></span>
+                  <span class="work-fmt">{{ item.fmt }}</span>
+                </div>
+                <p class="work-desc">{{ item.desc }}</p>
+              </div>
             </div>
           </div>
         </sc-for>
@@ -489,7 +469,7 @@
         </div>
       </div>
 
-      <p style="margin:32px auto 0;max-width:640px;text-align:center;font-size:13px;line-height:1.55;color:var(--ink-muted);">Работа строится по предоплате 50%. Все 18 примеров исполнения открыты в портфолио выше. Для таргетологов и агентств действуют партнёрские условия.</p>
+      <p style="margin:32px auto 0;max-width:640px;text-align:center;font-size:13px;line-height:1.55;color:var(--ink-muted);">Работа строится по предоплате 50%. Все 30 примеров исполнения открыты в портфолио выше. Для таргетологов и агентств действуют партнёрские условия.</p>
     </div>
   </section>
 
@@ -579,24 +559,27 @@
     </div>
   </footer>
 
-  <!-- PRACTICAL QUICK-ORDER LIGHTBOX MODAL -->
+  <!-- ADAPTIVE PRACTICAL QUICK-ORDER LIGHTBOX MODAL (16:9 wide stacked vs 1:1 / 3:4 split) -->
   <sc-if value="{{ modalOpen }}" hint-placeholder-val="{{ false }}">
-    <div onClick="{{ closeModal }}" style="position:fixed;inset:0;z-index:100;background:rgba(0,0,0,0.9);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);display:flex;align-items:center;justify-content:center;padding:24px;">
-      <div onClick="{{ stopProp }}" style="position:relative;width:100%;max-width:880px;max-height:90dvh;overflow-y:auto;border-radius:28px;background:#121215;border:1px solid var(--line-strong);padding:26px;box-shadow:0 36px 96px rgba(0,0,0,0.88);">
-        <button onClick="{{ closeModal }}" aria-label="Закрыть" style="position:absolute;top:16px;right:16px;z-index:5;width:36px;height:36px;border-radius:99px;background:rgba(255,255,255,0.1);border:none;color:#f5f5f7;font-size:20px;line-height:1;cursor:pointer;">×</button>
-        <div class="modal-split">
-          <div style="border-radius:18px;overflow:hidden;background:#08080a;border:1px solid var(--line);">
+    <div onClick="{{ closeModal }}" style="position:fixed;inset:0;z-index:100;background:rgba(0,0,0,0.9);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);display:flex;align-items:center;justify-content:center;padding:20px;">
+      <div onClick="{{ stopProp }}" style="{{ modalBoxStyle }}">
+        <button onClick="{{ closeModal }}" aria-label="Закрыть" style="position:absolute;top:14px;right:14px;z-index:5;width:36px;height:36px;border-radius:99px;background:rgba(255,255,255,0.12);border:none;color:#f5f5f7;font-size:20px;line-height:1;cursor:pointer;">×</button>
+        <div class="modal-split" style="{{ modalGridStyle }}">
+          <div style="border-radius:16px;overflow:hidden;background:#08080a;border:1px solid var(--line);">
             <div style="{{ modalImgStyle }}"></div>
           </div>
-          <div style="padding:8px 8px 8px 4px;display:flex;flex-direction:column;gap:22px;">
+          <div style="padding:6px 4px;display:flex;flex-direction:column;gap:18px;">
             <div>
-              <div style="font-size:13px;font-weight:500;color:var(--txt-muted);margin-bottom:8px;">{{ modalNiche }}</div>
-              <h3 style="margin:0 0 14px;font-size:28px;font-weight:600;letter-spacing:-0.025em;line-height:1.12;color:#f5f5f7;">{{ modalBrand }}</h3>
-              <p style="margin:0;font-size:16px;line-height:1.52;color:var(--txt-soft);">{{ modalDesc }}</p>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+                <span style="font-size:13px;font-weight:500;color:var(--txt-muted);">{{ modalNiche }}</span>
+                <span class="work-fmt">{{ modalFmt }}</span>
+              </div>
+              <h3 style="margin:0 0 12px;font-size:26px;font-weight:600;letter-spacing:-0.025em;line-height:1.12;color:#f5f5f7;">{{ modalBrand }}</h3>
+              <p style="margin:0;font-size:15.5px;line-height:1.5;color:var(--txt-soft);">{{ modalDesc }}</p>
             </div>
 
-            <div style="border-top:1px solid var(--line);padding-top:18px;font-size:13.5px;line-height:1.5;color:var(--txt-muted);">
-              Сделаем серию в таком уровне под ваш продукт, оффер и площадки за 2–4 дня.
+            <div style="border-top:1px solid var(--line);padding-top:14px;font-size:13px;line-height:1.5;color:var(--txt-muted);">
+              Соберём серию в таком уровне под ваш продукт и нужные форматы (16:9, 1:1, 3:4, 9:16) от 48 часов.
             </div>
 
             <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
@@ -616,14 +599,70 @@ class Component extends DCLogic {
   state = {
     menuOpen: false,
     filter: 'all',
+    fmtFilter: 'all',
+    vw: (typeof window !== 'undefined' && window.innerWidth) ? window.innerWidth : 1440,
     modalOpen: false,
     modalImg: '',
     modalBrand: '',
     modalNiche: '',
-    modalDesc: ''
+    modalDesc: '',
+    modalFmt: '',
+    modalW: 764,
+    modalH: 1024,
+    modalOrient: 'portrait'
   };
 
+  measureMasonry() {
+    if (typeof document === 'undefined' || typeof window === 'undefined') return;
+    const grid = document.getElementById('work-masonry');
+    if (!grid) return;
+    const cards = grid.querySelectorAll('.work-card');
+    if (window.innerWidth <= 640) {
+      cards.forEach((c) => { c.style.gridRowEnd = 'auto'; });
+      return;
+    }
+    cards.forEach((c) => {
+      const inner = c.firstElementChild;
+      if (!inner) return;
+      const h = inner.getBoundingClientRect().height;
+      if (h > 0) {
+        c.style.gridRowEnd = 'span ' + Math.ceil((h + 20) / 4);
+      }
+    });
+  }
+
+  scheduleMasonry() {
+    if (typeof window === 'undefined') return;
+    if (this._mTimer) clearTimeout(this._mTimer);
+    this._mTimer = setTimeout(() => {
+      requestAnimationFrame(() => this.measureMasonry());
+    }, 24);
+  }
+
   componentDidMount() {
+    if (typeof window !== 'undefined') {
+      const syncWidth = () => {
+        const w = window.innerWidth || 1440;
+        if (Math.abs(w - this.state.vw) >= 16) {
+          this.setState({ vw: w });
+        }
+        this.scheduleMasonry();
+      };
+      this._onResize = () => {
+        if (this._rTimer) clearTimeout(this._rTimer);
+        this._rTimer = setTimeout(syncWidth, 90);
+      };
+      window.addEventListener('resize', this._onResize, { passive: true });
+      setTimeout(() => {
+        const w = window.innerWidth || 1440;
+        if (w !== this.state.vw) this.setState({ vw: w });
+        this.measureMasonry();
+      }, 60);
+      setTimeout(() => this.measureMasonry(), 280);
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => this.measureMasonry());
+      }
+    }
     if (typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(pointer: fine)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       setTimeout(() => {
         const hero = document.getElementById('top');
@@ -677,6 +716,9 @@ class Component extends DCLogic {
   }
   componentWillUnmount() {
     if (this._io) this._io.disconnect();
+    if (this._onResize) window.removeEventListener('resize', this._onResize);
+    if (this._rTimer) clearTimeout(this._rTimer);
+    if (this._mTimer) clearTimeout(this._mTimer);
     if (this._heroEl && this._heroMove) {
       this._heroEl.removeEventListener('mousemove', this._heroMove);
       this._heroEl.removeEventListener('mouseleave', this._heroLeave);
@@ -698,217 +740,204 @@ class Component extends DCLogic {
   openCreativeModal(c) {
     this.setState({
       modalOpen: true,
-      modalImg: c.img,
+      modalImg: 'assets/creatives/' + c.slug + '.jpg',
       modalBrand: c.brand,
       modalNiche: c.niche,
-      modalDesc: c.desc
+      modalDesc: c.desc,
+      modalFmt: c.fmt,
+      modalW: c.w,
+      modalH: c.h,
+      modalOrient: c.orient
     });
   }
 
-  renderVals() {
-    /* Ordered in curated 6x3 Hero alternating dark/light rhythm */
-    const creatives = [
-      {
-        cat: 'auto',
-        slug: 'werk-detailing',
-        brand: 'WERK DETAILING',
-        niche: 'Автодетейлинг',
-        img: 'assets/creatives/werk-detailing.jpg',
-        desc: 'Процесс оклейки плёнкой XPEL крупным планом подтверждает работу без стыков и 10-летнюю гарантию.'
-      },
-      {
-        cat: 'biz',
-        slug: 'monolith-studio',
-        brand: 'MONOLITH STUDIO',
-        niche: 'Одежда',
-        img: 'assets/creatives/monolith-studio.jpg',
-        desc: 'Лупа на фактуре шерсти мериноса и бесплатная примерка перед оплатой убирают риск онлайн-покупки.'
-      },
-      {
-        cat: 'biz',
-        slug: 'aura-audio',
-        brand: 'AURA AUDIO',
-        niche: 'Электроника',
-        img: 'assets/creatives/aura-audio.jpg',
-        desc: 'Тумблер шумоподавления −45 дБ на фоне ночного трафика визуально объясняет главную фишку за полсекунды.'
-      },
-      {
-        cat: 'edu',
-        slug: 'the-fluent',
-        brand: 'THE FLUENT',
-        niche: 'Английский B1–C1',
-        img: 'assets/creatives/the-fluent.jpg',
-        desc: 'Контраст неловкой фразы и уверенной речи на Live Call попадает точно в боль рабочих созвонов.'
-      },
-      {
-        cat: 'med',
-        slug: 'blanc-dental',
-        brand: 'BLANC DENTAL',
-        niche: 'Стоматология',
-        img: 'assets/creatives/blanc-dental.jpg',
-        desc: 'Ювелирная подача прозрачных элайнеров с бесплатным 3D-прогнозом улыбки снимает страх заметных брекетов.'
-      },
-      {
-        cat: 'med',
-        slug: 'nude-lab',
-        brand: 'NUDE LAB',
-        niche: 'Косметика',
-        img: 'assets/creatives/nude-lab.jpg',
-        desc: 'Рейтинг 4.9 по 1 420 отзывам, текстура сыворотки крупным планом и скидка на быструю доставку.'
-      },
-      {
-        cat: 'edu',
-        slug: 'base-club',
-        brand: 'BASE CLUB',
-        niche: 'Онлайн-фитнес',
-        img: 'assets/creatives/base-club.jpg',
-        desc: 'Гиря рядом с шампанским и круассаном за секунду объясняет формат тренировок без жёстких диет.'
-      },
-      {
-        cat: 'auto',
-        slug: 'marina-crest',
-        brand: 'MARINA CREST',
-        niche: 'Недвижимость · Дубай',
-        img: 'assets/creatives/marina-crest.jpg',
-        desc: 'Вход от $51 000, рассрочка 0% и доходность до 12% в USD считываются за секунду на фоне вида на марину.'
-      },
-      {
-        cat: 'med',
-        slug: 'klinika-vera',
-        brand: 'КЛИНИКА VERA',
-        niche: 'Аппаратный уход',
-        img: 'assets/creatives/klinika-vera.jpg',
-        desc: 'Чистый портрет без ретуши доказывает результат BBL Hero и ведёт на запись без реабилитации.'
-      },
-      {
-        cat: 'biz',
-        slug: 'forno-express',
-        brand: 'FORNO EXPRESS',
-        niche: 'Доставка еды',
-        img: 'assets/creatives/forno-express.jpg',
-        desc: 'Тянущаяся буррата, доставка за 35 минут и скидка −25% по промокоду работают на мгновенный заказ.'
-      },
-      {
-        cat: 'edu',
-        slug: 'synth-lab',
-        brand: 'SYNTH LAB',
-        niche: 'AI-буткемп',
-        img: 'assets/creatives/synth-lab.jpg',
-        desc: 'Схема автоматизации из 5 рабочих AI-систем делает сложный продукт понятным и практичным за секунду.'
-      },
-      {
-        cat: 'edu',
-        slug: 'shift-design',
-        brand: 'SHIFT',
-        niche: 'Школа UX/UI',
-        img: 'assets/creatives/shift-design.jpg',
-        desc: 'Три готовых мобильных кейса в рамке Figma показывают конкретный результат за 4 месяца обучения.'
-      },
-      {
-        cat: 'auto',
-        slug: 'bavaria-tech',
-        brand: 'BAVARIA TECH',
-        niche: 'Автосервис',
-        img: 'assets/creatives/bavaria-tech.jpg',
-        desc: 'Диагностика по 42 пунктам с фотоотчётом и сметой заранее снимает страх навязанного ремонта.'
-      },
-      {
-        cat: 'biz',
-        slug: 'forma-studio',
-        brand: 'FORMA STUDIO',
-        niche: 'Студия пилатеса',
-        img: 'assets/creatives/forma-studio.jpg',
-        desc: 'Локация в 4 минутах от метро, формат мини-групп и пробное занятие за 1 900 ₽ дают лёгкий первый шаг.'
-      },
-      {
-        cat: 'auto',
-        slug: 'andaman-residences',
-        brand: 'ANDAMAN RESIDENCES',
-        niche: 'Виллы · Пхукет',
-        img: 'assets/creatives/andaman-residences.jpg',
-        desc: 'Ограничение в 4 свободные виллы на январь и тёплый кадр бассейна продают состояние отдыха, а не метры.'
-      },
-      {
-        cat: 'med',
-        slug: 'kontur-clinic',
-        brand: 'KONTUR CLINIC',
-        niche: 'Косметология',
-        img: 'assets/creatives/kontur-clinic.jpg',
-        desc: 'Визуальные линии подтяжки SMAS на живом портрете показывают эффект лифтинга за 1 визит без операции.'
-      },
-      {
-        cat: 'med',
-        slug: 'medliniya',
-        brand: 'МЕДЛИНИЯ',
-        niche: 'Медицина',
-        img: 'assets/creatives/medliniya.jpg',
-        desc: 'Состав чек-апа, длительность 3 часа и честная цена 8 900 ₽ сразу закрывают все вопросы перед записью.'
-      },
-      {
-        cat: 'med',
-        slug: 'muse-color-lab',
-        brand: 'MUSE COLOR LAB',
-        niche: 'Салон красоты',
-        img: 'assets/creatives/muse-color-lab.jpg',
-        desc: 'Живой кадр естественного Airtouch с фиксированной ценой от 11 900 ₽ и быстрым расчётом по фото.'
+  packJustifiedRows(list, containerW, gap, targetH) {
+    const rows = [];
+    let cur = [];
+    let sumAr = 0;
+    for (let i = 0; i < list.length; i++) {
+      const c = list[i];
+      const ar = c.w / c.h;
+      if (cur.length === 0) {
+        cur.push(c);
+        sumAr = ar;
+        continue;
       }
+      const hPrev = (containerW - gap * (cur.length - 1)) / sumAr;
+      const hWith = (containerW - gap * cur.length) / (sumAr + ar);
+      if (Math.abs(hWith - targetH) <= Math.abs(hPrev - targetH)) {
+        cur.push(c);
+        sumAr += ar;
+      } else {
+        rows.push({ items: cur, sumAr });
+        cur = [c];
+        sumAr = ar;
+      }
+    }
+    if (cur.length) rows.push({ items: cur, sumAr });
+
+    const out = [];
+    for (let r = 0; r < rows.length; r++) {
+      const row = rows[r];
+      const n = row.items.length;
+      const isLastRow = r === rows.length - 1;
+      const totalGap = (n - 1) * gap;
+      const rawH = (containerW - totalGap) / row.sumAr;
+      /* Prevent sparse trailing orphan row from blowing up too tall */
+      const denomAr = (isLastRow && rawH > targetH * 1.42)
+        ? Math.max(row.sumAr, (containerW - totalGap) / targetH)
+        : row.sumAr;
+      for (let k = 0; k < n; k++) {
+        const c = row.items[k];
+        const ar = c.w / c.h;
+        const share = (ar / denomAr).toFixed(6);
+        const mr = (k < n - 1) ? gap : 0;
+        const mb = isLastRow ? 0 : gap;
+        out.push({
+          title: c.brand + ' · ' + c.niche + ' (' + c.fmt + ')',
+          boxStyle: `width:calc((100% - ${(totalGap + 0.5).toFixed(1)}px) * ${share});aspect-ratio:${c.w}/${c.h};margin-right:${mr}px;margin-bottom:${mb}px;`,
+          imgStyle: `background-color:#0e0e11;background-image:image-set(url('assets/creatives/thumbs/${c.slug}-sm.jpg') 1x,url('assets/creatives/thumbs/${c.slug}-md.jpg') 1.5x,url('assets/creatives/thumbs/${c.slug}-lg.jpg') 2x,url('assets/creatives/${c.slug}.jpg') 3x);`,
+          onClick: () => this.openCreativeModal(c)
+        });
+      }
+    }
+    return out;
+  }
+
+  renderVals() {
+    /*
+      Unified creative catalog: run .\build-creatives.ps1 after dropping new files in assets/creatives/.
+      Order: 12 FRESH multi-format creatives FIRST (diagonal 16:9 sweep: LEFT -> CENTER -> RIGHT),
+      followed by 18 classic 3:4 creatives in alternating light/dark rhythm.
+    */
+    const creatives = [
+      /* === FRESH BATCH (TOP ROWS) === */
+      { slug:'gaming-club',       w:1024, h:571,  fmt:'16:9', orient:'wide',     cat:'tech', brand:'CYBER CLUB',        niche:'Компьютерный клуб',   desc:'Эмоция командной ночи, железо RTX 5090 / 360 Гц и бесплатный первый час снимают барьер первого визита.' },
+      { slug:'buket-60min',       w:1024, h:1024, fmt:'1:1',  orient:'square',   cat:'life', brand:'ЦВЕТЫ ЗА 60 МИН',   niche:'Доставка цветов',     desc:'Яркий контраст коралловых пионов на синем фоне и гарантия «фото до доставки» убирают страх онлайн-заказа.' },
+      { slug:'kuhni-pod-klyuch',  w:1024, h:1024, fmt:'1:1',  orient:'square',   cat:'auto', brand:'КУХНИ ПОД КЛЮЧ',    niche:'Мебель и ремонт',     desc:'Тёплый интерьер с мраморным островом и фиксация цены в договоре закрывают главную боль — скрытые доплаты.' },
+      { slug:'krossovki',         w:1024, h:1024, fmt:'1:1',  orient:'square',   cat:'life', brand:'SNEAKER CLEAN',     niche:'Химчистка обуви',     desc:'Разрез «до / после» прямо на одном кроссовке за полсекунды доказывает результат лучше любых отзывов.' },
+
+      { slug:'ryby-bolshe-risa',  w:1024, h:1024, fmt:'1:1',  orient:'square',   cat:'food', brand:'ДОСТАВКА РОЛЛОВ',   niche:'Доставка еды',        desc:'Дерзкий заголовок «Рыбы больше, чем риса», аппетитный крупный план и скидка −30% мгновенно выделяются в ленте.' },
+      { slug:'ribay-steakhouse',  w:1024, h:571,  fmt:'16:9', orient:'wide',     cat:'food', brand:'СТЕЙК-ХАУС',        niche:'Ресторан',            desc:'Живой пар, прожарка Medium Rare и пятничный триггер «Пятница заслужила настоящий рибай» продают вечер целиком.' },
+      { slug:'tort',              w:1024, h:1024, fmt:'1:1',  orient:'square',   cat:'food', brand:'КОНДИТЕРСКАЯ',      niche:'Торты на заказ',      desc:'Разрез с ягодной начинкой на глубоком бордовом фоне и доставка день в день работают на импульсный заказ.' },
+      { slug:'pc-purple',         w:1024, h:1024, fmt:'1:1',  orient:'square',   cat:'tech', brand:'CUSTOM PC',         niche:'Сборка ПК',           desc:'Удар по боли «Хватит играть на минималках», плашка 4K · 240 FPS и неоновая водянка сразу цепляют геймеров.' },
+
+      { slug:'dom-45dney',        w:1024, h:1024, fmt:'1:1',  orient:'square',   cat:'auto', brand:'МОДУЛЬНЫЕ ДОМА',    niche:'Строительство',       desc:'Срок 45 дней вместо долгостроя, прозрачная цена от 3,9 млн ₽ и уютный свет барнхауса в лесу.' },
+      { slug:'barbershop',        w:1024, h:1024, fmt:'1:1',  orient:'square',   cat:'med',  brand:'BARBERSHOP',        niche:'Барбершоп',           desc:'Практичное обещание «стрижка, которая лежит без укладки», чистый фейд и скидка −25% на первый визит.' },
+      { slug:'pc-green',          w:764,  h:1024, fmt:'3:4',  orient:'portrait', cat:'tech', brand:'CUSTOM PC · PRO',   niche:'Сборка ПК',           desc:'Конкретика доверия для высокого чека: RTX 5090, гарантия 3 года и обязательный 24-часовой стресс-тест.' },
+      { slug:'ramen-rolly-dark',  w:1024, h:571,  fmt:'16:9', orient:'wide',     cat:'food', brand:'РАМЕН И РОЛЛЫ',     niche:'Доставка еды',        desc:'Обещание «привезём кипящим за 30 минут», бесплатная доставка и −30% на первый заказ закрывают все возражения.' },
+
+      /* === CLASSIC 3:4 COLLECTION (ROWS BELOW) === */
+      { slug:'monolith-studio',   w:764,  h:1024, fmt:'3:4',  orient:'portrait', cat:'life', brand:'MONOLITH STUDIO',   niche:'Одежда',              desc:'Лупа на фактуре шерсти мериноса и бесплатная примерка перед оплатой убирают риск онлайн-покупки.' },
+      { slug:'werk-detailing',    w:764,  h:1024, fmt:'3:4',  orient:'portrait', cat:'auto', brand:'WERK DETAILING',    niche:'Автодетейлинг',       desc:'Процесс оклейки плёнкой XPEL крупным планом подтверждает работу без стыков и 10-летнюю гарантию.' },
+      { slug:'the-fluent',        w:764,  h:1024, fmt:'3:4',  orient:'portrait', cat:'life', brand:'THE FLUENT',        niche:'Английский B1–C1',    desc:'Контраст неловкой фразы и уверенной речи на Live Call попадает точно в боль рабочих созвонов.' },
+      { slug:'aura-audio',        w:764,  h:1024, fmt:'3:4',  orient:'portrait', cat:'tech', brand:'AURA AUDIO',        niche:'Электроника',         desc:'Тумблер шумоподавления −45 дБ на фоне ночного трафика визуально объясняет главную фишку за полсекунды.' },
+      { slug:'nude-lab',          w:764,  h:1024, fmt:'3:4',  orient:'portrait', cat:'med',  brand:'NUDE LAB',          niche:'Косметика',           desc:'Рейтинг 4.9 по 1 420 отзывам, текстура сыворотки крупным планом и скидка на быструю доставку.' },
+      { slug:'blanc-dental',      w:764,  h:1024, fmt:'3:4',  orient:'portrait', cat:'med',  brand:'BLANC DENTAL',      niche:'Стоматология',        desc:'Ювелирная подача прозрачных элайнеров с бесплатным 3D-прогнозом улыбки снимает страх заметных брекетов.' },
+
+      { slug:'marina-crest',      w:764,  h:1024, fmt:'3:4',  orient:'portrait', cat:'auto', brand:'MARINA CREST',      niche:'Недвижимость · Дубай',desc:'Вход от $51 000, рассрочка 0% и доходность до 12% в USD считываются за секунду на фоне вида на марину.' },
+      { slug:'base-club',         w:764,  h:1024, fmt:'3:4',  orient:'portrait', cat:'life', brand:'BASE CLUB',         niche:'Онлайн-фитнес',       desc:'Гиря рядом с шампанским и круассаном за секунду объясняет формат тренировок без жёстких диет.' },
+      { slug:'forno-express',     w:764,  h:1024, fmt:'3:4',  orient:'portrait', cat:'food', brand:'FORNO EXPRESS',     niche:'Доставка еды',        desc:'Тянущаяся буррата, доставка за 35 минут и скидка −25% по промокоду работают на мгновенный заказ.' },
+      { slug:'klinika-vera',      w:764,  h:1024, fmt:'3:4',  orient:'portrait', cat:'med',  brand:'КЛИНИКА VERA',      niche:'Аппаратный уход',     desc:'Чистый портрет без ретуши доказывает результат BBL Hero и ведёт на запись без реабилитации.' },
+      { slug:'shift-design',      w:764,  h:1024, fmt:'3:4',  orient:'portrait', cat:'life', brand:'SHIFT',             niche:'Школа UX/UI',         desc:'Три готовых мобильных кейса в рамке Figma показывают конкретный результат за 4 месяца обучения.' },
+      { slug:'synth-lab',         w:764,  h:1024, fmt:'3:4',  orient:'portrait', cat:'life', brand:'SYNTH LAB',         niche:'AI-буткемп',          desc:'Схема автоматизации из 5 рабочих AI-систем делает сложный продукт понятным и практичным за секунду.' },
+
+      { slug:'forma-studio',      w:764,  h:1024, fmt:'3:4',  orient:'portrait', cat:'life', brand:'FORMA STUDIO',      niche:'Студия пилатеса',     desc:'Локация в 4 минутах от метро, формат мини-групп и пробное занятие за 1 900 ₽ дают лёгкий первый шаг.' },
+      { slug:'bavaria-tech',      w:764,  h:1024, fmt:'3:4',  orient:'portrait', cat:'auto', brand:'BAVARIA TECH',      niche:'Автосервис',          desc:'Диагностика по 42 пунктам с фотоотчётом и сметой заранее снимает страх навязанного ремонта.' },
+      { slug:'kontur-clinic',     w:764,  h:1024, fmt:'3:4',  orient:'portrait', cat:'med',  brand:'KONTUR CLINIC',     niche:'Косметология',        desc:'Визуальные линии подтяжки SMAS на живом портрете показывают эффект лифтинга за 1 визит без операции.' },
+      { slug:'andaman-residences',w:764,  h:1024, fmt:'3:4',  orient:'portrait', cat:'auto', brand:'ANDAMAN RESIDENCES',niche:'Виллы · Пхукет',      desc:'Ограничение в 4 свободные виллы на январь и тёплый кадр бассейна продают состояние отдыха, а не метры.' },
+      { slug:'muse-color-lab',    w:764,  h:1024, fmt:'3:4',  orient:'portrait', cat:'med',  brand:'MUSE COLOR LAB',    niche:'Салон красоты',       desc:'Живой кадр естественного Airtouch с фиксированной ценой от 11 900 ₽ и быстрым расчётом по фото.' },
+      { slug:'medliniya',         w:764,  h:1024, fmt:'3:4',  orient:'portrait', cat:'med',  brand:'МЕДЛИНИЯ',          niche:'Медицина',            desc:'Состав чек-апа, длительность 3 часа и честная цена 8 900 ₽ сразу закрывают все вопросы перед записью.' }
     ];
 
+    /* 1. Compute dynamic Hero Justified Row Mosaic for current viewport width */
+    const vw = this.state.vw || 1440;
+    const isMob = vw <= 640;
+    const isTab = vw > 640 && vw <= 1080;
+    const wallPad = isMob ? 32 : 64;
+    const wallW = Math.min(1352, Math.max(280, vw - wallPad));
+    const wallGap = isMob ? 8 : (isTab ? 10 : 12);
+    const targetH = isMob ? 195 : (isTab ? 235 : 278);
+    const heroTiles = this.packJustifiedRows(creatives, wallW, wallGap, targetH);
+    const heroWallStyle = `max-width:1352px;`;
+
+    /* 2. Niche & Format filters for #works */
     const filterDefs = [
-      { id: 'all', label: 'Все 18' },
-      { id: 'med', label: 'Бьюти и медицина' },
-      { id: 'auto', label: 'Авто и недвижимость' },
-      { id: 'biz', label: 'Товары и сервисы' },
-      { id: 'edu', label: 'Обучение и спорт' }
+      { id: 'all',  label: 'Все ' + creatives.length },
+      { id: 'food', label: 'Еда' },
+      { id: 'tech', label: 'Гейминг и tech' },
+      { id: 'med',  label: 'Бьюти и медицина' },
+      { id: 'auto', label: 'Дом и авто' },
+      { id: 'life', label: 'Товары и курсы' }
     ];
 
     const filterTabs = filterDefs.map(t => {
       const isAct = this.state.filter === t.id;
       return {
         label: t.label,
-        onClick: () => this.setState({ filter: t.id }),
+        onClick: () => { this.setState({ filter: t.id }); this.scheduleMasonry(); },
         style: `cursor:pointer;border-radius:980px;padding:7px 14px;font-family:var(--sf);font-size:12.5px;font-weight:500;border:none;white-space:nowrap;transition:all .2s ease;background:${isAct ? '#f5f5f7' : 'transparent'};color:${isAct ? '#000000' : '#a1a1a6'};`
       };
     });
 
-    const filteredCreatives = creatives
-      .filter(c => this.state.filter === 'all' || c.cat === this.state.filter)
-      .map(c => ({
-        ...c,
-        imgStyle: `background-color:#0a0a0c;background-image:image-set(url('assets/creatives/thumbs/${c.slug}-318.jpg') 1x,url('assets/creatives/thumbs/${c.slug}-486.jpg') 1.5x,url('${c.img}') 2x);`,
-        onClick: () => this.openCreativeModal(c)
-      }));
+    const nicheList = creatives.filter(c => this.state.filter === 'all' || c.cat === this.state.filter);
+    const availFmts = ['16:9', '1:1', '3:4', '9:16', '4:3'].filter(f => nicheList.some(c => c.fmt === f));
+    const activeFmt = (this.state.fmtFilter === 'all' || availFmts.indexOf(this.state.fmtFilter) !== -1) ? this.state.fmtFilter : 'all';
+    const fmtDefs = [{ id: 'all', label: 'Все форматы' }].concat(availFmts.map(f => ({ id: f, label: f + ' · ' + nicheList.filter(c => c.fmt === f).length })));
+    const formatTabs = fmtDefs.map(t => {
+      const isAct = activeFmt === t.id;
+      return {
+        label: t.label,
+        onClick: () => { this.setState({ fmtFilter: t.id }); this.scheduleMasonry(); },
+        style: `cursor:pointer;border-radius:980px;padding:5px 11px;font-family:var(--sf);font-size:11.5px;font-weight:500;white-space:nowrap;transition:all .2s ease;border:1px solid ${isAct ? 'rgba(255,255,255,0.34)' : 'rgba(255,255,255,0.09)'};background:${isAct ? 'rgba(255,255,255,0.12)' : 'transparent'};color:${isAct ? '#ffffff' : '#86868b'};`
+      };
+    });
 
+    /* 3. Smart Masonry Cards (16:9 spans 2 columns on tablet/desktop, accurate initial span before DOM tighten) */
+    const cols = isMob ? 1 : (vw <= 980 ? 2 : 3);
+    const colGap = vw <= 980 ? 16 : 20;
+    const gridW = Math.min(1080, Math.max(280, vw - (isMob ? 40 : 80)));
+    const colW = (gridW - (cols - 1) * colGap) / cols;
+
+    const filteredCreatives = nicheList
+      .filter(c => activeFmt === 'all' || c.fmt === activeFmt)
+      .map(c => {
+        const isWide = c.orient === 'wide' && cols >= 2;
+        const cardW = isWide ? (colW * 2 + colGap) : colW;
+        const artH = (cardW - 24) * (c.h / c.w);
+        const estUnits = Math.ceil((artH + 118 + 20) / 4);
+        const cardStyle = isMob
+          ? ''
+          : `grid-column:${isWide ? 'span 2' : 'span 1'};grid-row-end:span ${estUnits};`;
+        return {
+          ...c,
+          cardStyle,
+          wrapStyle: `aspect-ratio:${c.w}/${c.h};`,
+          imgStyle: `background-color:#0a0a0c;background-image:image-set(url('assets/creatives/thumbs/${c.slug}-md.jpg') 1x,url('assets/creatives/thumbs/${c.slug}-lg.jpg') 1.5x,url('assets/creatives/${c.slug}.jpg') 2x);`,
+          onClick: () => this.openCreativeModal(c)
+        };
+      });
+
+    /* 4. Adaptive Lightbox Modal styles (wide stacked vs square/vertical split) */
+    const isModalWide = this.state.modalOrient === 'wide';
+    const mw = this.state.modalW || 764;
+    const mh = this.state.modalH || 1024;
+    const modalBoxStyle = `position:relative;width:100%;max-width:${isModalWide ? 920 : 880}px;max-height:92dvh;overflow-y:auto;border-radius:28px;background:#121215;border:1px solid var(--line-strong);padding:24px;box-shadow:0 36px 96px rgba(0,0,0,0.88);`;
+    const modalGridStyle = isModalWide ? 'grid-template-columns:1fr;gap:20px;' : '';
     const modalImgStyle = this.state.modalImg
-      ? `width:100%;aspect-ratio:212/284;max-height:74dvh;background:#08080a url('${this.state.modalImg}') center/contain no-repeat;`
-      : 'width:100%;aspect-ratio:212/284;background:#08080a;';
+      ? `width:100%;aspect-ratio:${mw}/${mh};max-height:${isModalWide ? '62dvh' : '74dvh'};background:#08080a url('${this.state.modalImg}') center/contain no-repeat;`
+      : `width:100%;aspect-ratio:3/4;background:#08080a;`;
 
     return {
-      filterTabs, filteredCreatives, modalImgStyle,
-      openHero0: () => this.openCreativeModal(creatives[0]),
-      openHero1: () => this.openCreativeModal(creatives[1]),
-      openHero2: () => this.openCreativeModal(creatives[2]),
-      openHero3: () => this.openCreativeModal(creatives[3]),
-      openHero4: () => this.openCreativeModal(creatives[4]),
-      openHero5: () => this.openCreativeModal(creatives[5]),
-      openHero6: () => this.openCreativeModal(creatives[6]),
-      openHero7: () => this.openCreativeModal(creatives[7]),
-      openHero8: () => this.openCreativeModal(creatives[8]),
-      openHero9: () => this.openCreativeModal(creatives[9]),
-      openHero10: () => this.openCreativeModal(creatives[10]),
-      openHero11: () => this.openCreativeModal(creatives[11]),
-      openHero12: () => this.openCreativeModal(creatives[12]),
-      openHero13: () => this.openCreativeModal(creatives[13]),
-      openHero14: () => this.openCreativeModal(creatives[14]),
-      openHero15: () => this.openCreativeModal(creatives[15]),
-      openHero16: () => this.openCreativeModal(creatives[16]),
-      openHero17: () => this.openCreativeModal(creatives[17]),
+      heroTiles, heroWallStyle, filterTabs, formatTabs, filteredCreatives,
+      modalBoxStyle, modalGridStyle, modalImgStyle,
       menuOpen: this.state.menuOpen,
       modalOpen: this.state.modalOpen,
       modalBrand: this.state.modalBrand,
       modalNiche: this.state.modalNiche,
       modalDesc: this.state.modalDesc,
-      orderSimilar: () => this.openTelegram('Привет! Понравился макет «' + this.state.modalBrand + '» (' + this.state.modalNiche + ') — хочу обсудить серию креативов в таком стиле под свой проект.'),
+      modalFmt: this.state.modalFmt,
+      orderSimilar: () => this.openTelegram('Привет! Понравился макет «' + this.state.modalBrand + '» (' + this.state.modalNiche + ', формат ' + this.state.modalFmt + ') — хочу обсудить серию креативов в таком стиле под свой проект.'),
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
       closeMenu: () => this.setState({ menuOpen: false }),
       closeModal: () => this.setState({ modalOpen: false }),
