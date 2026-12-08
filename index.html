@@ -331,7 +331,7 @@
     <div class="hero-wall-stage enter-4">
       <div class="wrap-wall">
         <div id="hero-mosaic" class="hero-justified" style="{{ heroWallStyle }}">
-          <sc-for list="{{ heroTiles }}" as="tile" hint-placeholder-count="30">
+          <sc-for list="{{ heroTiles }}" as="tile" hint-placeholder-count="31">
             <div class="j-slot" data-ps="{{ tile.ps }}" style="{{ tile.slotStyle }}">
               <div class="j-tile" data-hd="{{ tile.hdUrl }}" onClick="{{ tile.onClick }}" title="{{ tile.title }}" style="{{ tile.boxStyle }}">
                 <div class="j-frame" style="{{ tile.frameStyle }}">
@@ -468,7 +468,7 @@
         </div>
       </div>
 
-      <p style="margin:32px auto 0;max-width:640px;text-align:center;font-size:13px;line-height:1.55;color:var(--ink-muted);">Работа строится по предоплате 50%. Все 30 примеров исполнения открыты в портфолио выше. Для таргетологов и агентств действуют партнёрские условия.</p>
+      <p style="margin:32px auto 0;max-width:640px;text-align:center;font-size:13px;line-height:1.55;color:var(--ink-muted);">Работа строится по предоплате 50%. Все примеры исполнения открыты в портфолио выше. Для таргетологов и агентств действуют партнёрские условия.</p>
     </div>
   </section>
 
@@ -948,6 +948,30 @@ class Component extends DCLogic {
     }
     if (cur.length) rows.push({ items: cur, sumAr });
 
+    /* Prevent lonely 1-card trailing row on desktop/tablet */
+    if (!isMob && rows.length >= 2) {
+      const last = rows[rows.length - 1];
+      const prev = rows[rows.length - 2];
+      if (last.items.length === 1 && prev.items.length >= 4) {
+        const mergedSumAr = prev.sumAr + last.sumAr;
+        const mergedH = (containerW - gap * prev.items.length) / mergedSumAr;
+        if (mergedH >= targetH * 0.74) {
+          prev.items.push(last.items[0]);
+          prev.sumAr = mergedSumAr;
+          rows.pop();
+        } else {
+          const moveCount = prev.items.length >= 6 ? 2 : 1;
+          for (let m = 0; m < moveCount; m++) {
+            const moved = prev.items.pop();
+            const mAr = moved.w / moved.h;
+            prev.sumAr -= mAr;
+            last.items.unshift(moved);
+            last.sumAr += mAr;
+          }
+        }
+      }
+    }
+
     /* Curated Option B chaos offsets: [rotDeg, tyPx, txPx, scale, z, parallaxSpeed] */
     const HERO_CHAOS = [
       /* Row 1 (gaming-club, buket, kuhni, krossovki) */
@@ -1069,6 +1093,7 @@ class Component extends DCLogic {
       { slug:'monolith-studio',   w:764,  h:1024, fmt:'3:4',  orient:'portrait', cat:'life', glow:'226,226,220', brand:'MONOLITH STUDIO',   niche:'Одежда',              desc:'Лупа на фактуре шерсти мериноса и бесплатная примерка перед оплатой убирают риск онлайн-покупки.' },
       { slug:'werk-detailing',    w:764,  h:1024, fmt:'3:4',  orient:'portrait', cat:'auto', glow:'238,72,64',   brand:'WERK DETAILING',    niche:'Автодетейлинг',       desc:'Процесс оклейки плёнкой XPEL крупным планом подтверждает работу без стыков и 10-летнюю гарантию.' },
       { slug:'the-fluent',        w:764,  h:1024, fmt:'3:4',  orient:'portrait', cat:'life', glow:'230,184,172', brand:'THE FLUENT',        niche:'Английский B1–C1',    desc:'Контраст неловкой фразы и уверенной речи на Live Call попадает точно в боль рабочих созвонов.' },
+      { slug:'kala-villas',       w:764,  h:1024, fmt:'3:4',  orient:'portrait', cat:'auto', glow:'64,212,186',  brand:'KALA VILLAS',       niche:'Виллы · Бали',        desc:'Контраст «Москва −15° → Бали +30°» в формате посадочного билета и вид на инфинити-бассейн мгновенно продают побег из зимы.' },
       { slug:'aura-audio',        w:764,  h:1024, fmt:'3:4',  orient:'portrait', cat:'tech', glow:'114,188,242', brand:'AURA AUDIO',        niche:'Электроника',         desc:'Тумблер шумоподавления −45 дБ на фоне ночного трафика визуально объясняет главную фишку за полсекунды.' },
       { slug:'nude-lab',          w:764,  h:1024, fmt:'3:4',  orient:'portrait', cat:'med',  glow:'234,200,162', brand:'NUDE LAB',          niche:'Косметика',           desc:'Рейтинг 4.9 по 1 420 отзывам, текстура сыворотки крупным планом и скидка на быструю доставку.' },
       { slug:'blanc-dental',      w:764,  h:1024, fmt:'3:4',  orient:'portrait', cat:'med',  glow:'110,232,180', brand:'BLANC DENTAL',      niche:'Стоматология',        desc:'Ювелирная подача прозрачных элайнеров с бесплатным 3D-прогнозом улыбки снимает страх заметных брекетов.' },

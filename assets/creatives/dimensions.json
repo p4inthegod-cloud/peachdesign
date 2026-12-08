@@ -121,6 +121,17 @@
         "hd":  "1024x571"
     },
     {
+        "slug":  "kala-villas",
+        "file":  "kala-villas.jpg",
+        "w":  764,
+        "h":  1024,
+        "fmt":  "3:4",
+        "orient":  "portrait",
+        "sm":  "340x456",
+        "md":  "560x751",
+        "hd":  "764x1024"
+    },
+    {
         "slug":  "klinika-vera",
         "file":  "klinika-vera.jpg",
         "w":  764,
