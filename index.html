@@ -128,8 +128,8 @@
     .hero-cinema{
       position:relative;z-index:1;
       width:100%;max-width:1440px;
-      margin:-18px auto 0;
-      height:clamp(300px,37vw,515px);
+      margin:4px auto 0;
+      height:clamp(300px,36vw,492px);
       overflow:hidden;background:#000000;
       pointer-events:none;
     }
@@ -495,6 +495,8 @@ class Component extends DCLogic {
         v.muted = true;
         v.defaultMuted = true;
         v.playsInline = true;
+        v.loop = true;
+        v.setAttribute('loop', '');
         const revealVid = () => v.classList.add('is-ready');
         if (v.readyState >= 2) revealVid();
         else v.addEventListener('loadeddata', revealVid, { once: true });
@@ -504,6 +506,9 @@ class Component extends DCLogic {
             const p = v.play();
             if (p && typeof p.catch === 'function') p.catch(() => {});
           };
+          this._onVidEnd = () => { v.currentTime = 0; tryPlay(); };
+          v.addEventListener('ended', this._onVidEnd);
+          this._vidEl = v;
           tryPlay();
           if (typeof IntersectionObserver !== 'undefined') {
             this._vidIo = new IntersectionObserver((entries) => {
@@ -570,6 +575,7 @@ class Component extends DCLogic {
   componentWillUnmount() {
     if (this._io) this._io.disconnect();
     if (this._vidIo) this._vidIo.disconnect();
+    if (this._vidEl && this._onVidEnd) this._vidEl.removeEventListener('ended', this._onVidEnd);
     if (this._heroEl && this._heroMove) {
       this._heroEl.removeEventListener('mousemove', this._heroMove);
       this._heroEl.removeEventListener('mouseleave', this._heroLeave);
