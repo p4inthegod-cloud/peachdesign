@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Примеры работ — PEACH Studio</title>
+<meta name="description" content="Примеры рекламных креативов студии PEACH — RU и EN макеты в форматах 16:9, 1:1 и 3:4. Запуск новой серии за 48 часов.">
+<meta name="theme-color" content="#000000">
+<style>html,body{margin:0;padding:0;background:#000;color:#f5f5f7}x-dc{display:none!important}</style>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=3">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=3">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=3">
+<link rel="preconnect" href="https://unpkg.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="script" href="https://unpkg.com/react@18.3.1/umd/react.production.min.js" integrity="sha384-DGyLxAyjq0f9SPpVevD6IgztCFlnMF6oW/XQGmfe+IsZ8TqEiDrcHkMLKI6fiB/Z" crossorigin="anonymous">
+<link rel="preload" as="script" href="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" integrity="sha384-gTGxhz21lVGYNMcdJOyq01Edg0jhn/c22nsx0kyqP0TxaV5WVdsSH1fSDUf5YJj1" crossorigin="anonymous">
+<link rel="preload" as="image" href="assets/logo.svg?v=4" fetchpriority="high">
+<link rel="preload" as="image" imagesrcset="assets/creatives/thumbs/gaming-club-sm.jpg?v=hq 1x, assets/creatives/thumbs/gaming-club-md.jpg?v=hq 1.5x, assets/creatives/thumbs/gaming-club-md.jpg?v=hq 2x, assets/creatives/thumbs/gaming-club-hd.jpg?v=hq 3x" fetchpriority="high">
+<link rel="preload" as="image" imagesrcset="assets/creatives/thumbs/buket-60min-sm.jpg?v=hq 1x, assets/creatives/thumbs/buket-60min-md.jpg?v=hq 1.5x, assets/creatives/thumbs/buket-60min-md.jpg?v=hq 2x, assets/creatives/thumbs/buket-60min-hd.jpg?v=hq 3x">
+<link rel="preload" as="image" imagesrcset="assets/creatives/thumbs/kuhni-pod-klyuch-sm.jpg?v=hq 1x, assets/creatives/thumbs/kuhni-pod-klyuch-md.jpg?v=hq 1.5x, assets/creatives/thumbs/kuhni-pod-klyuch-md.jpg?v=hq 2x, assets/creatives/thumbs/kuhni-pod-klyuch-hd.jpg?v=hq 3x">
+<link rel="preload" as="image" imagesrcset="assets/creatives/thumbs/krossovki-sm.jpg?v=hq 1x, assets/creatives/thumbs/krossovki-md.jpg?v=hq 1.5x, assets/creatives/thumbs/krossovki-md.jpg?v=hq 2x, assets/creatives/thumbs/krossovki-hd.jpg?v=hq 3x">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&display=swap"></noscript>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <title>Примеры работ — PEACH Studio</title>
+  <meta name="description" content="Примеры рекламных креативов студии PEACH — RU и EN макеты в форматах 16:9, 1:1 и 3:4.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=3">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=3">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=3">
+  <meta property="og:title" content="Примеры работ — PEACH Studio">
+  <meta property="og:description" content="Примеры рекламных креативов PEACH Studio — RU и EN форматы.">
+  <style>
+    :root{
+      --bg:#000000;
+      --bg-alt:#09090b;
+      --card:#121215;
+      --card-hover:#17171c;
+      --txt:#f5f5f7;
+      --txt-muted:#86868b;
+      --txt-soft:#a1a1a6;
+      --line:rgba(255,255,255,0.08);
+      --line-strong:rgba(255,255,255,0.14);
+      --sf:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter","Helvetica Neue",Arial,sans-serif;
+    }
+    html,body{
+      margin:0;padding:0;background:var(--bg);color:var(--txt);
+      font-family:var(--sf);
+      font-optical-sizing:auto;
+      font-feature-settings:"cv11","ss01";
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+    html{scroll-behavior:smooth;}
+    *{box-sizing:border-box;}
+    ::selection{background:#f5f5f7;color:#000;}
+
+    .wrap{width:100%;max-width:1160px;margin:0 auto;padding:0 clamp(20px,4vw,40px);}
+    .wrap-wall{width:100%;max-width:1400px;margin:0 auto;padding:0 clamp(16px,2.5vw,32px);}
+
+    @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+    .enter-1{animation:fadeUp .36s cubic-bezier(.22,1,.36,1) both;}
+    .enter-2{animation:fadeUp .38s cubic-bezier(.22,1,.36,1) .04s both;}
+    .enter-3{animation:fadeUp .40s cubic-bezier(.22,1,.36,1) .07s both;}
+
+    /* Apple Glass Navbar */
+    .topbar{
+      position:fixed;top:0;left:0;right:0;z-index:70;height:52px;
+      background:rgba(0,0,0,0.82);
+      backdrop-filter:saturate(180%) blur(20px);
+      -webkit-backdrop-filter:saturate(180%) blur(20px);
+      border-bottom:1px solid var(--line);
+    }
+    .topbar-in{
+      max-width:1160px;height:100%;margin:0 auto;padding:0 clamp(20px,4vw,40px);
+      display:flex;align-items:center;justify-content:space-between;gap:24px;
+    }
+    .nav-links{display:flex;align-items:center;gap:32px;}
+    .nav-link-a{
+      color:var(--txt-soft);font-family:var(--sf);font-size:13px;font-weight:400;
+      text-decoration:none;transition:color .2s ease;
+    }
+    .nav-link-a:hover{color:#ffffff;}
+    .mob-menu-btn{display:none;}
+
+    .title-grad{
+      background:linear-gradient(180deg,#ffffff 0%,#b8b8bf 100%);
+      -webkit-background-clip:text;background-clip:text;color:transparent;
+    }
+    .eyebrow{font-size:13px;font-weight:500;letter-spacing:-0.005em;color:var(--txt-muted);margin:0 0 10px;}
+
+    .btn-primary{
+      display:inline-flex;align-items:center;justify-content:center;
+      background:#f5f5f7;color:#000;border:none;border-radius:980px;
+      font-family:var(--sf);font-size:15px;font-weight:500;letter-spacing:-0.01em;
+      padding:13px 26px;cursor:pointer;
+      transition:background .2s ease,transform .2s ease;
+    }
+    .btn-primary:hover{background:#ffffff;transform:scale(1.015);}
+    .btn-secondary{
+      display:inline-flex;align-items:center;justify-content:center;
+      background:rgba(255,255,255,0.08);color:#f5f5f7;
+      border:1px solid rgba(255,255,255,0.14);border-radius:980px;
+      font-family:var(--sf);font-size:15px;font-weight:500;letter-spacing:-0.01em;
+      padding:13px 26px;cursor:pointer;
+      transition:background .2s ease,border-color .2s ease;
+    }
+    .btn-secondary:hover{background:rgba(255,255,255,0.13);border-color:rgba(255,255,255,0.24);}
+
+    /* Segmented RU / EN Switcher */
+    .lang-switch{
+      display:inline-flex;align-items:center;gap:4px;
+      padding:4px;border-radius:980px;
+      background:rgba(255,255,255,0.06);
+      border:1px solid rgba(255,255,255,0.10);
+    }
+    .lang-btn{
+      display:inline-flex;align-items:center;gap:8px;
+      border:none;border-radius:980px;cursor:pointer;
+      font-family:var(--sf);font-size:14px;font-weight:500;letter-spacing:-0.01em;
+      padding:9px 20px;background:transparent;color:var(--txt-soft);
+      transition:background .2s ease,color .2s ease;
+    }
+    .lang-btn:hover{color:#ffffff;}
+    .lang-btn.active{background:#f5f5f7;color:#000000;}
+    .lang-count{
+      font-size:12px;font-weight:500;font-variant-numeric:tabular-nums;
+      padding:1px 7px;border-radius:980px;
+      background:rgba(255,255,255,0.08);color:var(--txt-soft);
+    }
+    .lang-btn.active .lang-count{background:rgba(0,0,0,0.08);color:#1d1d1f;}
+
+    /* Straight, Clean, Zero-Glow Justified Grid (~2% border radius, 0% crop) */
+    .works-grid{
+      display:flex;flex-wrap:wrap;align-items:flex-start;
+      max-width:1336px;margin:0 auto;padding:8px 0 28px;
+    }
+    .w-tile{
+      position:relative;flex-shrink:0;box-sizing:border-box;
+      border-radius:6px;overflow:hidden;
+      background:#0c0c0f;
+      border:1px solid rgba(255,255,255,0.09);
+      cursor:pointer;
+      transition:transform .28s cubic-bezier(.22,1,.36,1),border-color .22s ease,box-shadow .26s ease;
+    }
+    @media (hover:hover){
+      .w-tile:hover{
+        transform:translateY(-4px);
+        border-color:rgba(255,255,255,0.28);
+        box-shadow:0 18px 40px rgba(0,0,0,0.68);
+        z-index:5;
+      }
+    }
+    .w-img{
+      width:100%;height:100%;
+      background-color:#0e0e11;
+      background-size:100% 100%;background-position:center;background-repeat:no-repeat;
+    }
+
+    .work-fmt{
+      font-size:11px;font-weight:500;letter-spacing:0.01em;
+      color:var(--txt-soft);background:rgba(255,255,255,0.06);
+      border:1px solid rgba(255,255,255,0.08);border-radius:980px;
+      padding:2px 8px;white-space:nowrap;flex-shrink:0;
+    }
+
+    .modal-split{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;}
+    .footer-cols{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:32px;padding-bottom:40px;border-bottom:1px solid var(--line);}
+
+    @media (max-width:920px){
+      .footer-cols{grid-template-columns:1fr !important;gap:28px !important;}
+    }
+    @media (max-width:820px){
+      .nav-links,.desk-tg-btn{display:none !important;}
+      .mob-menu-btn{display:inline-flex !important;}
+      .modal-split{grid-template-columns:1fr !important;gap:20px !important;}
+    }
+    @media (max-width:640px){
+      .w-tile{border-radius:5px !important;}
+      .lang-btn{padding:8px 15px !important;font-size:13.5px !important;}
+    }
+    @media (prefers-reduced-motion:reduce){
+      .enter-1,.enter-2,.enter-3{animation:none !important;}
+      .w-tile{transition:none !important;}
+    }
+  </style>
+</helmet>
+<div style="background:#000000;min-height:100vh;width:100%;overflow-x:hidden;">
+
+  <!-- SHARED APPLE GLASS TOPBAR -->
+  <header class="topbar" data-screen-label="Header">
+    <div class="topbar-in">
+      <a href="/" aria-label="PEACH — На главную" style="display:inline-flex;align-items:center;margin-left:-16px;text-decoration:none;"><img src="assets/logo.svg?v=4" alt="PEACH" width="132" height="48" style="display:block;height:48px;width:auto;"></a>
+
+      <nav class="nav-links">
+        <a href="/" class="nav-link-a">Главная</a>
+        <span style="color:#ffffff;font-family:var(--sf);font-size:13px;font-weight:500;">Примеры</span>
+        <a href="/#pricing" class="nav-link-a">Форматы</a>
+        <a href="/#process" class="nav-link-a">Процесс</a>
+      </nav>
+
+      <button class="desk-tg-btn" onClick="{{ contact }}" style="background:#f5f5f7;color:#000;border:none;border-radius:980px;cursor:pointer;font-family:var(--sf);font-size:13px;font-weight:500;padding:7px 16px;transition:background .2s ease;" style-hover="background:#ffffff">Telegram</button>
+
+      <button class="mob-menu-btn" onClick="{{ toggleMenu }}" style="align-items:center;gap:8px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.14);border-radius:980px;cursor:pointer;color:#f5f5f7;font-family:var(--sf);font-size:13px;font-weight:500;padding:6px 14px;">Меню</button>
+    </div>
+  </header>
+
+  <!-- MOBILE MENU -->
+  <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;inset:0;z-index:90;background:rgba(0,0,0,0.96);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:36px;gap:18px;">
+      <button onClick="{{ closeMenu }}" aria-label="Закрыть" style="position:absolute;top:14px;right:20px;background:rgba(255,255,255,0.08);border:none;width:36px;height:36px;border-radius:99px;cursor:pointer;color:#f5f5f7;font-size:22px;line-height:1;">×</button>
+      <a href="/" style="text-decoration:none;color:#f5f5f7;font-family:var(--sf);font-size:28px;font-weight:600;letter-spacing:-0.02em;padding:4px 0;">Главная</a>
+      <button onClick="{{ closeMenu }}" style="background:none;border:none;cursor:pointer;color:#ffffff;font-family:var(--sf);font-size:28px;font-weight:600;letter-spacing:-0.02em;padding:4px 0;">Примеры работ</button>
+      <a href="/#pricing" style="text-decoration:none;color:#f5f5f7;font-family:var(--sf);font-size:28px;font-weight:600;letter-spacing:-0.02em;padding:4px 0;">Форматы и цены</a>
+      <a href="/#process" style="text-decoration:none;color:#f5f5f7;font-family:var(--sf);font-size:28px;font-weight:600;letter-spacing:-0.02em;padding:4px 0;">Процесс</a>
+      <button onClick="{{ contact }}" class="btn-primary" style="margin-top:20px;width:100%;">Написать в Telegram</button>
+    </div>
+  </sc-if>
+
+  <!-- GALLERY HEADER & RU/EN SWITCHER -->
+  <section style="padding:88px 0 32px;text-align:center;">
+    <div class="wrap">
+      <p class="eyebrow enter-1">Портфолио студии</p>
+      <h1 class="title-grad enter-2" style="margin:0 auto 12px;max-width:760px;font-size:clamp(30px,4vw,48px);font-weight:600;letter-spacing:-0.03em;line-height:1.08;">
+        Примеры рекламных креативов
+      </h1>
+      <p class="enter-2" style="margin:0 auto 24px;max-width:520px;font-size:clamp(15px,1.2vw,17px);line-height:1.48;color:var(--txt-muted);">
+        Статичные макеты для трафика в форматах 16:9, 1:1 и 3:4. Нажмите на любой креатив, чтобы открыть целиком.
+      </p>
+
+      <div class="lang-switch enter-3" role="tablist" aria-label="Язык креативов">
+        <button class="{{ ruBtnClass }}" role="tab" onClick="{{ selectRu }}">
+          <span>RU креативы</span>
+          <span class="lang-count">{{ ruCount }}</span>
+        </button>
+        <button class="{{ enBtnClass }}" role="tab" onClick="{{ selectEn }}">
+          <span>EN креативы</span>
+          <sc-if value="{{ hasEnCount }}" hint-placeholder-val="{{ false }}">
+            <span class="lang-count">{{ enCount }}</span>
+          </sc-if>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXAMPLES GALLERY GRID -->
+  <section style="padding:4px 0 72px;">
+    <div class="wrap-wall">
+      <sc-if value="{{ showGrid }}" hint-placeholder-val="{{ true }}">
+        <div id="works-grid" class="works-grid">
+          <sc-for list="{{ tiles }}" as="tile" hint-placeholder-count="31">
+            <div class="w-tile" data-hd="{{ tile.hdUrl }}" onClick="{{ tile.onClick }}" title="{{ tile.title }}" style="{{ tile.boxStyle }}">
+              <div class="w-img" data-bg="{{ tile.lazyBg }}" data-fb="{{ tile.fbUrl }}" style="{{ tile.imgStyle }}"></div>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+
+      <!-- EN EMPTY / COMING SOON STATE (automatically hidden once EN creatives are added) -->
+      <sc-if value="{{ showEnEmpty }}" hint-placeholder-val="{{ false }}">
+        <div style="max-width:660px;margin:16px auto 32px;padding:clamp(36px,5vw,56px) clamp(24px,4vw,44px);border-radius:16px;background:#0c0c0f;border:1px solid var(--line-strong);text-align:center;">
+          <p class="eyebrow" style="margin-bottom:10px;">EN · US / EU / Tier-1</p>
+          <h2 class="title-grad" style="margin:0 auto 14px;max-width:480px;font-size:clamp(24px,3vw,34px);font-weight:600;letter-spacing:-0.025em;line-height:1.12;">
+            Подборка EN-креативов пополняется
+          </h2>
+          <p style="margin:0 auto 28px;max-width:480px;font-size:15.5px;line-height:1.55;color:var(--txt-muted);">
+            Создаём статичные рекламные креативы на английском для зарубежных рынков — Meta, TikTok, Google и Telegram Ads. Можем прислать свежие примеры под вашу нишу в Telegram.
+          </p>
+          <div style="display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;">
+            <button class="btn-primary" onClick="{{ orderEn }}">Запросить EN-примеры</button>
+            <button class="btn-secondary" onClick="{{ selectRu }}">Смотреть RU креативы</button>
+          </div>
+        </div>
+      </sc-if>
+    </div>
+  </section>
+
+  <!-- COMPACT CTA BANNER -->
+  <section style="padding:0 0 96px;">
+    <div class="wrap">
+      <div style="border-radius:24px;background:#0c0c0f;border:1px solid var(--line-strong);padding:clamp(36px,5vw,56px) clamp(24px,4vw,48px);text-align:center;">
+        <p class="eyebrow">Запуск серии за 48 часов</p>
+        <h2 class="title-grad" style="margin:0 auto 14px;max-width:560px;font-size:clamp(26px,3.6vw,40px);font-weight:600;letter-spacing:-0.028em;line-height:1.1;">
+          Нужны креативы в таком же уровне под ваш проект?
+        </h2>
+        <p style="margin:0 auto 26px;max-width:480px;font-size:16px;line-height:1.5;color:var(--txt-muted);">
+          Делаем макеты на RU и EN под нужный формат (9:16, 4:5, 1:1 или 16:9). Напишите в Telegram — ответим в течение часа.
+        </p>
+        <div style="display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;">
+          <button class="btn-primary" onClick="{{ contact }}">Написать в Telegram</button>
+          <a href="/#pricing" class="btn-secondary" style="text-decoration:none;">Форматы и цены</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SHARED MINIMAL FOOTER -->
+  <footer style="background:#000000;border-top:1px solid var(--line);padding:56px 0 36px;">
+    <div class="wrap">
+      <div class="footer-cols">
+        <div>
+          <a href="/" style="display:inline-block;text-decoration:none;"><img src="assets/logo.svg?v=4" alt="PEACH" width="165" height="60" style="display:block;height:60px;width:auto;margin-left:-21px;margin-bottom:4px;"></a>
+          <p style="margin:0;max-width:290px;font-size:13px;line-height:1.6;color:var(--txt-muted);">Студия рекламного дизайна. Сильные креативы для бизнеса, таргетологов и команд трафика.</p>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <span style="font-size:12px;font-weight:500;color:var(--txt-soft);margin-bottom:2px;">Навигация</span>
+          <a href="/" style="color:var(--txt-muted);font-size:13px;text-decoration:none;" style-hover="color:#ffffff">Главная</a>
+          <a href="/works" style="color:#ffffff;font-size:13px;text-decoration:none;">Примеры работ</a>
+          <a href="/#pricing" style="color:var(--txt-muted);font-size:13px;text-decoration:none;" style-hover="color:#ffffff">Форматы и цены</a>
+          <a href="/#process" style="color:var(--txt-muted);font-size:13px;text-decoration:none;" style-hover="color:#ffffff">Процесс</a>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <span style="font-size:12px;font-weight:500;color:var(--txt-soft);margin-bottom:2px;">Контакты</span>
+          <button onClick="{{ contact }}" style="text-align:left;background:none;border:none;cursor:pointer;color:var(--txt-muted);font-family:var(--sf);font-size:13px;padding:0;" style-hover="color:#ffffff">Telegram</button>
+          <a href="mailto:hello@peachdesign.art" style="color:var(--txt-muted);font-size:13px;text-decoration:none;" style-hover="color:#ffffff">hello@peachdesign.art</a>
+        </div>
+      </div>
+      <div style="padding-top:24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--txt-muted);">
+        <span>© 2026 PEACH Studio</span>
+        <span>Рекламные креативы · Концепция · Запуск за 48 часов</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CLEAN MONOCHROME LIGHTBOX MODAL (instant 0ms cached base + decoded hi-res upgrade) -->
+  <sc-if value="{{ modalOpen }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ closeModal }}" style="position:fixed;inset:0;z-index:100;background:rgba(0,0,0,0.9);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);display:flex;align-items:center;justify-content:center;padding:20px;">
+      <div onClick="{{ stopProp }}" style="{{ modalBoxStyle }}">
+        <button onClick="{{ closeModal }}" aria-label="Закрыть" style="position:absolute;top:14px;right:14px;z-index:5;width:36px;height:36px;border-radius:99px;background:rgba(255,255,255,0.12);border:none;color:#f5f5f7;font-size:20px;line-height:1;cursor:pointer;">×</button>
+        <div class="modal-split" style="{{ modalGridStyle }}">
+          <div style="{{ modalStageStyle }}">
+            <div style="{{ modalBaseStyle }}"></div>
+            <div style="{{ modalHiStyle }}"></div>
+          </div>
+          <div style="padding:6px 4px;display:flex;flex-direction:column;gap:18px;">
+            <div>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+                <span style="font-size:13px;font-weight:500;color:var(--txt-muted);">{{ modalNiche }}</span>
+                <span class="work-fmt">{{ modalFmt }}</span>
+              </div>
+              <h3 style="margin:0 0 12px;font-size:26px;font-weight:600;letter-spacing:-0.025em;line-height:1.12;color:#f5f5f7;">{{ modalBrand }}</h3>
+              <p style="margin:0;font-size:15.5px;line-height:1.5;color:var(--txt-soft);">{{ modalDesc }}</p>
+            </div>
+
+            <div style="border-top:1px solid var(--line);padding-top:14px;font-size:13px;line-height:1.5;color:var(--txt-muted);">
+              Соберём серию в таком уровне под ваш продукт и нужные форматы (9:16, 4:5, 1:1 или 16:9) от 48 часов.
+            </div>
+
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+              <button class="btn-primary" onClick="{{ orderSimilar }}">Хочу в этом стиле</button>
+              <button class="btn-secondary" onClick="{{ closeModal }}">Закрыть</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:900}}">
+class Component extends DCLogic {
+  state = {
+    menuOpen: false,
+    lang: (typeof window !== 'undefined' && window.location && /[?&]lang=en(?:&|$)/i.test(window.location.search)) ? 'en' : 'ru',
+    vw: (typeof window !== 'undefined' && window.innerWidth) ? window.innerWidth : 1440,
+    modalOpen: false,
+    modalSlug: '',
+    modalImg: '',
+    modalHiReady: false,
+    modalBrand: '',
+    modalNiche: '',
+    modalDesc: '',
+    modalFmt: '',
+    modalW: 764,
+    modalH: 1024,
+    modalOrient: 'portrait'
+  };
+
+  componentDidMount() {
+    if (typeof window !== 'undefined') {
+      const syncWidth = () => {
+        const w = window.innerWidth || 1440;
+        if (Math.abs(w - this.state.vw) >= 16) this.setState({ vw: w });
+      };
+      this._onResize = () => {
+        if (this._rTimer) clearTimeout(this._rTimer);
+        this._rTimer = setTimeout(syncWidth, 90);
+      };
+      window.addEventListener('resize', this._onResize, { passive: true });
+      setTimeout(() => {
+        const w = window.innerWidth || 1440;
+        if (w !== this.state.vw) this.setState({ vw: w });
+      }, 60);
+
+      this._onKeyDown = (e) => {
+        if (e && e.key === 'Escape' && this.state.modalOpen) this.setState({ modalOpen: false });
+      };
+      window.addEventListener('keydown', this._onKeyDown);
+
+      /* 2-stage lazy-loading for offscreen cards */
+      const applyBg = (imgEl) => {
+        if (!imgEl || imgEl.getAttribute('data-loaded') === '1') return;
+        const bg = imgEl.getAttribute('data-bg');
+        if (!bg) return;
+        imgEl.style.backgroundImage = bg;
+        if (!imgEl.style.backgroundImage) {
+          const fb = imgEl.getAttribute('data-fb');
+          if (fb) imgEl.style.backgroundImage = `url('${fb}')`;
+        }
+        imgEl.setAttribute('data-loaded', '1');
+      };
+      const mountLazyObserver = (margin) => {
+        if (this._lazyIo) this._lazyIo.disconnect();
+        const grid = document.getElementById('works-grid');
+        if (!grid) return;
+        const targets = grid.querySelectorAll('.w-img[data-bg]:not([data-loaded="1"])');
+        if (!targets.length) return;
+        if (typeof IntersectionObserver === 'undefined') {
+          targets.forEach(applyBg);
+          return;
+        }
+        this._lazyIo = new IntersectionObserver((entries) => {
+          for (let i = 0; i < entries.length; i++) {
+            const en = entries[i];
+            if (en.isIntersecting) {
+              applyBg(en.target);
+              this._lazyIo && this._lazyIo.unobserve(en.target);
+            }
+          }
+        }, { rootMargin: margin });
+        targets.forEach((el) => {
+          if (el.getAttribute('data-bg')) this._lazyIo.observe(el);
+        });
+      };
+      this._lazyWide = false;
+      this._syncLazy = () => mountLazyObserver(this._lazyWide ? '520px 0px' : '60px 0px');
+      this._onLazyScroll = () => {
+        if (!this._lazyWide && (window.pageYOffset || 0) > 24) {
+          this._lazyWide = true;
+          mountLazyObserver('520px 0px');
+          window.removeEventListener('scroll', this._onLazyScroll);
+        }
+      };
+      window.addEventListener('scroll', this._onLazyScroll, { passive: true });
+      setTimeout(() => this._syncLazy && this._syncLazy(), 40);
+
+      /* Early modal image prefetch (35ms hover + 0ms pointerdown) */
+      let pfTimer = 0;
+      const bindPrefetch = () => {
+        const grid = document.getElementById('works-grid');
+        if (!grid || this._gridEl === grid) return;
+        if (this._gridEl) {
+          if (this._onTileDown) this._gridEl.removeEventListener('pointerdown', this._onTileDown);
+          if (this._onTileOver) this._gridEl.removeEventListener('mouseover', this._onTileOver);
+          if (this._onTileOut) this._gridEl.removeEventListener('mouseleave', this._onTileOut);
+        }
+        const startFromEvent = (e, instant) => {
+          const tile = e.target && e.target.closest ? e.target.closest('.w-tile') : null;
+          if (!tile) return;
+          const url = tile.getAttribute('data-hd');
+          if (!url) return;
+          if (pfTimer) { clearTimeout(pfTimer); pfTimer = 0; }
+          if (instant) {
+            this.prefetchModalImg(url);
+          } else {
+            pfTimer = setTimeout(() => { pfTimer = 0; this.prefetchModalImg(url); }, 35);
+          }
+        };
+        this._onTileDown = (e) => startFromEvent(e, true);
+        grid.addEventListener('pointerdown', this._onTileDown, { passive: true });
+        if (window.matchMedia && window.matchMedia('(pointer: fine)').matches) {
+          this._onTileOver = (e) => startFromEvent(e, false);
+          this._onTileOut = () => { if (pfTimer) { clearTimeout(pfTimer); pfTimer = 0; } };
+          grid.addEventListener('mouseover', this._onTileOver, { passive: true });
+          grid.addEventListener('mouseleave', this._onTileOut, { passive: true });
+        }
+        this._gridEl = grid;
+        this._clearPfTimer = () => { if (pfTimer) clearTimeout(pfTimer); };
+      };
+      this._bindPrefetch = bindPrefetch;
+      setTimeout(bindPrefetch, 60);
+    }
+  }
+  componentDidUpdate() {
+    if (this._syncLazy) this._syncLazy();
+    if (this._bindPrefetch) this._bindPrefetch();
+  }
+  componentWillUnmount() {
+    if (this._lazyIo) this._lazyIo.disconnect();
+    if (this._onLazyScroll) window.removeEventListener('scroll', this._onLazyScroll);
+    if (this._onResize) window.removeEventListener('resize', this._onResize);
+    if (this._rTimer) clearTimeout(this._rTimer);
+    if (this._onKeyDown) window.removeEventListener('keydown', this._onKeyDown);
+    if (this._gridEl) {
+      if (this._onTileDown) this._gridEl.removeEventListener('pointerdown', this._onTileDown);
+      if (this._onTileOver) this._gridEl.removeEventListener('mouseover', this._onTileOver);
+      if (this._onTileOut) this._gridEl.removeEventListener('mouseleave', this._onTileOut);
+    }
+    if (this._clearPfTimer) this._clearPfTimer();
+  }
+
+  setLang(next) {
+    if (this.state.lang === next) return;
+    this.setState({ lang: next });
+    if (typeof window !== 'undefined' && window.history && window.history.replaceState) {
+      const url = next === 'en' ? (window.location.pathname + '?lang=en') : window.location.pathname;
+      window.history.replaceState(null, '', url);
+    }
+  }
+  openTelegram(text) {
+    const base = 'https://t.me/d4nelss';
+    const url = text ? base + '?text=' + encodeURIComponent(text) : base;
+    window.open(url, '_blank', 'noopener,noreferrer');
+  }
+  getModalHiUrl(slug, orient) {
+    if (orient === 'wide') return 'assets/creatives/thumbs/' + slug + '-md.jpg?v=hq';
+    const dpr = (typeof window !== 'undefined' && window.devicePixelRatio) ? window.devicePixelRatio : 1;
+    return 'assets/creatives/thumbs/' + slug + (dpr > 1.25 ? '-hd' : '-md') + '.jpg?v=hq';
+  }
+  prefetchModalImg(url, onReady) {
+    if (!url || typeof window === 'undefined') return;
+    if (!this._hdCache) this._hdCache = new Map();
+    const entry = this._hdCache.get(url);
+    if (entry === 'ready') {
+      if (onReady) onReady();
+      return;
+    }
+    if (entry && entry.cbs) {
+      if (onReady) entry.cbs.push(onReady);
+      return;
+    }
+    const bucket = { cbs: onReady ? [onReady] : [] };
+    this._hdCache.set(url, bucket);
+    const finish = () => {
+      this._hdCache.set(url, 'ready');
+      const cbs = bucket.cbs;
+      bucket.cbs = [];
+      for (let i = 0; i < cbs.length; i++) cbs[i]();
+    };
+    const im = new Image();
+    im.decoding = 'async';
+    im.onload = () => {
+      if (typeof im.decode === 'function') im.decode().then(finish, finish);
+      else finish();
+    };
+    im.onerror = () => { this._hdCache.delete(url); };
+    im.src = url;
+  }
+  openCreativeModal(c) {
+    const hiUrl = this.getModalHiUrl(c.slug, c.orient);
+    const alreadyReady = !!(this._hdCache && this._hdCache.get(hiUrl) === 'ready');
+    const reqId = (this._modalReqId || 0) + 1;
+    this._modalReqId = reqId;
+    this.setState({
+      modalOpen: true,
+      modalSlug: c.slug,
+      modalImg: hiUrl,
+      modalHiReady: alreadyReady,
+      modalBrand: c.brand,
+      modalNiche: c.niche,
+      modalDesc: c.desc,
+      modalFmt: c.fmt,
+      modalW: c.w,
+      modalH: c.h,
+      modalOrient: c.orient
+    });
+    if (!alreadyReady) {
+      this.prefetchModalImg(hiUrl, () => {
+        if (this._modalReqId === reqId && this.state.modalOpen) {
+          this.setState({ modalHiReady: true });
+        }
+      });
+    }
+  }
+
+  packJustifiedRows(list, containerW, gap, targetH, isMob) {
+    const rows = [];
+    let cur = [];
+    let sumAr = 0;
+    for (let i = 0; i < list.length; i++) {
+      const c = list[i];
+      const ar = c.w / c.h;
+      if (cur.length === 0) {
+        cur.push(c);
+        sumAr = ar;
+        continue;
+      }
+      if (isMob && (c.orient === 'wide' || cur[0].orient === 'wide')) {
+        rows.push({ items: cur, sumAr });
+        cur = [c];
+        sumAr = ar;
+        continue;
+      }
+      const hPrev = (containerW - gap * (cur.length - 1)) / sumAr;
+      const hWith = (containerW - gap * cur.length) / (sumAr + ar);
+      if (Math.abs(hWith - targetH) <= Math.abs(hPrev - targetH)) {
+        cur.push(c);
+        sumAr += ar;
+      } else {
+        rows.push({ items: cur, sumAr });
+        cur = [c];
+        sumAr = ar;
+      }
+    }
+    if (cur.length) rows.push({ items: cur, sumAr });
+
+    /* Prevent lonely 1-card trailing row on desktop/tablet */
+    if (!isMob && rows.length >= 2) {
+      const last = rows[rows.length - 1];
+      const prev = rows[rows.length - 2];
+      if (last.items.length === 1 && prev.items.length >= 4) {
+        const mergedSumAr = prev.sumAr + last.sumAr;
+        const mergedH = (containerW - gap * prev.items.length) / mergedSumAr;
+        if (mergedH >= targetH * 0.74) {
+          prev.items.push(last.items[0]);
+          prev.sumAr = mergedSumAr;
+          rows.pop();
+        } else {
+          const moveCount = prev.items.length >= 6 ? 2 : 1;
+          for (let m = 0; m < moveCount; m++) {
+            const moved = prev.items.pop();
+            const mAr = moved.w / moved.h;
+            prev.sumAr -= mAr;
+            last.items.unshift(moved);
+            last.sumAr += mAr;
+          }
+        }
+      }
+    }
+
+    const out = [];
+    let gIdx = 0;
+    const eagerCount = isMob ? 5 : 8;
+    for (let r = 0; r < rows.length; r++) {
+      const row = rows[r];
+      const n = row.items.length;
+      const isLastRow = r === rows.length - 1;
+      const totalGap = (n - 1) * gap;
+      const rawH = (containerW - totalGap) / row.sumAr;
+      const denomAr = (isLastRow && rawH > targetH * 1.42)
+        ? Math.max(row.sumAr, (containerW - totalGap) / targetH)
+        : row.sumAr;
+      for (let k = 0; k < n; k++) {
+        const c = row.items[k];
+        const ar = c.w / c.h;
+        const share = (ar / denomAr).toFixed(6);
+        const mr = (k < n - 1) ? gap : 0;
+        const mb = isLastRow ? 0 : gap;
+        const imgSet = `image-set(url('assets/creatives/thumbs/${c.slug}-sm.jpg?v=hq') 1x,url('assets/creatives/thumbs/${c.slug}-md.jpg?v=hq') 1.5x,url('assets/creatives/thumbs/${c.slug}-md.jpg?v=hq') 2x,url('assets/creatives/thumbs/${c.slug}-hd.jpg?v=hq') 3x)`;
+        const isEager = gIdx < eagerCount;
+        out.push({
+          title: c.brand + ' · ' + c.niche + ' (' + c.fmt + ')',
+          hdUrl: this.getModalHiUrl(c.slug, c.orient),
+          fbUrl: `assets/creatives/thumbs/${c.slug}-md.jpg?v=hq`,
+          lazyBg: isEager ? '' : imgSet,
+          boxStyle: `width:calc((100% - ${(totalGap + 0.5).toFixed(1)}px) * ${share});aspect-ratio:${c.w}/${c.h};margin-right:${mr}px;margin-bottom:${mb}px;`,
+          imgStyle: isEager ? `background-image:${imgSet};` : '',
+          onClick: () => this.openCreativeModal(c)
+        });
+        gIdx++;
+      }
+    }
+    return out;
+  }
+
+  renderVals() {
+    /* RU creatives catalog (31 works: 12 fresh multi-format + 19 classic 3:4) */
+    const ruCreatives = [
+      { slug:'gaming-club',       w:1024, h:571,  fmt:'16:9', orient:'wide',     brand:'CYBER CLUB',        niche:'Компьютерный клуб',   desc:'Эмоция командной ночи, железо RTX 5090 / 360 Гц и бесплатный первый час снимают барьер первого визита.' },
+      { slug:'buket-60min',       w:1024, h:1024, fmt:'1:1',  orient:'square',   brand:'ЦВЕТЫ ЗА 60 МИН',   niche:'Доставка цветов',     desc:'Яркий контраст коралловых пионов на синем фоне и гарантия «фото до доставки» убирают страх онлайн-заказа.' },
+      { slug:'kuhni-pod-klyuch',  w:1024, h:1024, fmt:'1:1',  orient:'square',   brand:'КУХНИ ПОД КЛЮЧ',    niche:'Мебель и ремонт',     desc:'Тёплый интерьер с мраморным островом и фиксация цены в договоре закрывают главную боль — скрытые доплаты.' },
+      { slug:'krossovki',         w:1024, h:1024, fmt:'1:1',  orient:'square',   brand:'SNEAKER CLEAN',     niche:'Химчистка обуви',     desc:'Разрез «до / после» прямо на одном кроссовке за полсекунды доказывает результат лучше любых отзывов.' },
+
+      { slug:'ryby-bolshe-risa',  w:1024, h:1024, fmt:'1:1',  orient:'square',   brand:'ДОСТАВКА РОЛЛОВ',   niche:'Доставка еды',        desc:'Дерзкий заголовок «Рыбы больше, чем риса», аппетитный крупный план и скидка −30% мгновенно выделяются в ленте.' },
+      { slug:'ribay-steakhouse',  w:1024, h:571,  fmt:'16:9', orient:'wide',     brand:'СТЕЙК-ХАУС',        niche:'Ресторан',            desc:'Живой пар, прожарка Medium Rare и пятничный триггер «Пятница заслужила настоящий рибай» продают вечер целиком.' },
+      { slug:'tort',              w:1024, h:1024, fmt:'1:1',  orient:'square',   brand:'КОНДИТЕРСКАЯ',      niche:'Торты на заказ',      desc:'Разрез с ягодной начинкой на глубоком бордовом фоне и доставка день в день работают на импульсный заказ.' },
+      { slug:'pc-purple',         w:1024, h:1024, fmt:'1:1',  orient:'square',   brand:'CUSTOM PC',         niche:'Сборка ПК',           desc:'Удар по боли «Хватит играть на минималках», плашка 4K · 240 FPS и неоновая водянка сразу цепляют геймеров.' },
+
+      { slug:'dom-45dney',        w:1024, h:1024, fmt:'1:1',  orient:'square',   brand:'МОДУЛЬНЫЕ ДОМА',    niche:'Строительство',       desc:'Срок 45 дней вместо долгостроя, прозрачная цена от 3,9 млн ₽ и уютный свет барнхауса в лесу.' },
+      { slug:'barbershop',        w:1024, h:1024, fmt:'1:1',  orient:'square',   brand:'BARBERSHOP',        niche:'Барбершоп',           desc:'Практичное обещание «стрижка, которая лежит без укладки», чистый фейд и скидка −25% на первый визит.' },
+      { slug:'pc-green',          w:764,  h:1024, fmt:'3:4',  orient:'portrait', brand:'CUSTOM PC · PRO',   niche:'Сборка ПК',           desc:'Конкретика доверия для высокого чека: RTX 5090, гарантия 3 года и обязательный 24-часовой стресс-тест.' },
+      { slug:'ramen-rolly-dark',  w:1024, h:571,  fmt:'16:9', orient:'wide',     brand:'РАМЕН И РОЛЛЫ',     niche:'Доставка еды',        desc:'Обещание «привезём кипящим за 30 минут», бесплатная доставка и −30% на первый заказ закрывают все возражения.' },
+
+      { slug:'monolith-studio',   w:764,  h:1024, fmt:'3:4',  orient:'portrait', brand:'MONOLITH STUDIO',   niche:'Одежда',              desc:'Лупа на фактуре шерсти мериноса и бесплатная примерка перед оплатой убирают риск онлайн-покупки.' },
+      { slug:'werk-detailing',    w:764,  h:1024, fmt:'3:4',  orient:'portrait', brand:'WERK DETAILING',    niche:'Автодетейлинг',       desc:'Процесс оклейки плёнкой XPEL крупным планом подтверждает работу без стыков и 10-летнюю гарантию.' },
+      { slug:'the-fluent',        w:764,  h:1024, fmt:'3:4',  orient:'portrait', brand:'THE FLUENT',        niche:'Английский B1–C1',    desc:'Контраст неловкой фразы и уверенной речи на Live Call попадает точно в боль рабочих созвонов.' },
+      { slug:'kala-villas',       w:764,  h:1024, fmt:'3:4',  orient:'portrait', brand:'KALA VILLAS',       niche:'Виллы · Бали',        desc:'Контраст «Москва −15° → Бали +30°» в формате посадочного билета и вид на инфинити-бассейн мгновенно продают побег из зимы.' },
+      { slug:'aura-audio',        w:764,  h:1024, fmt:'3:4',  orient:'portrait', brand:'AURA AUDIO',        niche:'Электроника',         desc:'Тумблер шумоподавления −45 дБ на фоне ночного трафика визуально объясняет главную фишку за полсекунды.' },
+      { slug:'nude-lab',          w:764,  h:1024, fmt:'3:4',  orient:'portrait', brand:'NUDE LAB',          niche:'Косметика',           desc:'Рейтинг 4.9 по 1 420 отзывам, текстура сыворотки крупным планом и скидка на быструю доставку.' },
+      { slug:'blanc-dental',      w:764,  h:1024, fmt:'3:4',  orient:'portrait', brand:'BLANC DENTAL',      niche:'Стоматология',        desc:'Ювелирная подача прозрачных элайнеров с бесплатным 3D-прогнозом улыбки снимает страх заметных брекетов.' },
+
+      { slug:'marina-crest',      w:764,  h:1024, fmt:'3:4',  orient:'portrait', brand:'MARINA CREST',      niche:'Недвижимость · Дубай',desc:'Вход от $51 000, рассрочка 0% и доходность до 12% в USD считываются за секунду на фоне вида на марину.' },
+      { slug:'base-club',         w:764,  h:1024, fmt:'3:4',  orient:'portrait', brand:'BASE CLUB',         niche:'Онлайн-фитнес',       desc:'Гиря рядом с шампанским и круассаном за секунду объясняет формат тренировок без жёстких диет.' },
+      { slug:'forno-express',     w:764,  h:1024, fmt:'3:4',  orient:'portrait', brand:'FORNO EXPRESS',     niche:'Доставка еды',        desc:'Тянущаяся буррата, доставка за 35 минут и скидка −25% по промокоду работают на мгновенный заказ.' },
+      { slug:'klinika-vera',      w:764,  h:1024, fmt:'3:4',  orient:'portrait', brand:'КЛИНИКА VERA',      niche:'Аппаратный уход',     desc:'Чистый портрет без ретуши доказывает результат BBL Hero и ведёт на запись без реабилитации.' },
+      { slug:'shift-design',      w:764,  h:1024, fmt:'3:4',  orient:'portrait', brand:'SHIFT',             niche:'Школа UX/UI',         desc:'Три готовых мобильных кейса в рамке Figma показывают конкретный результат за 4 месяца обучения.' },
+      { slug:'synth-lab',         w:764,  h:1024, fmt:'3:4',  orient:'portrait', brand:'SYNTH LAB',         niche:'AI-буткемп',          desc:'Схема автоматизации из 5 рабочих AI-систем делает сложный продукт понятным и практичным за секунду.' },
+
+      { slug:'forma-studio',      w:764,  h:1024, fmt:'3:4',  orient:'portrait', brand:'FORMA STUDIO',      niche:'Студия пилатеса',     desc:'Локация в 4 минутах от метро, формат мини-групп и пробное занятие за 1 900 ₽ дают лёгкий первый шаг.' },
+      { slug:'bavaria-tech',      w:764,  h:1024, fmt:'3:4',  orient:'portrait', brand:'BAVARIA TECH',      niche:'Автосервис',          desc:'Диагностика по 42 пунктам с фотоотчётом и сметой заранее снимает страх навязанного ремонта.' },
+      { slug:'kontur-clinic',     w:764,  h:1024, fmt:'3:4',  orient:'portrait', brand:'KONTUR CLINIC',     niche:'Косметология',        desc:'Визуальные линии подтяжки SMAS на живом портрете показывают эффект лифтинга за 1 визит без операции.' },
+      { slug:'andaman-residences',w:764,  h:1024, fmt:'3:4',  orient:'portrait', brand:'ANDAMAN RESIDENCES',niche:'Виллы · Пхукет',      desc:'Ограничение в 4 свободные виллы на январь и тёплый кадр бассейна продают состояние отдыха, а не метры.' },
+      { slug:'muse-color-lab',    w:764,  h:1024, fmt:'3:4',  orient:'portrait', brand:'MUSE COLOR LAB',    niche:'Салон красоты',       desc:'Живой кадр естественного Airtouch с фиксированной ценой от 11 900 ₽ и быстрым расчётом по фото.' },
+      { slug:'medliniya',         w:764,  h:1024, fmt:'3:4',  orient:'portrait', brand:'МЕДЛИНИЯ',          niche:'Медицина',            desc:'Состав чек-апа, длительность 3 часа и честная цена 8 900 ₽ сразу закрывают все вопросы перед записью.' }
+    ];
+
+    /* EN creatives catalog (ready for adding English ad creatives — drop into assets/creatives/ and add entries here) */
+    const enCreatives = [];
+
+    const activeList = this.state.lang === 'en' ? enCreatives : ruCreatives;
+    const vw = this.state.vw || 1440;
+    const isMob = vw <= 640;
+    const isTab = vw > 640 && vw <= 1080;
+    const wallPad = isMob ? 32 : 64;
+    const wallW = Math.min(1336, Math.max(280, vw - wallPad));
+    const wallGap = isMob ? 8 : (isTab ? 10 : 14);
+    const targetH = isMob ? 195 : (isTab ? 235 : 272);
+    const tiles = activeList.length ? this.packJustifiedRows(activeList, wallW, wallGap, targetH, isMob) : [];
+
+    const isModalWide = this.state.modalOrient === 'wide';
+    const mw = this.state.modalW || 764;
+    const mh = this.state.modalH || 1024;
+    const modalBoxStyle = `position:relative;width:100%;max-width:${isModalWide ? 920 : 880}px;max-height:92dvh;overflow-y:auto;border-radius:16px;background:#121215;border:1px solid var(--line-strong);padding:24px;box-shadow:0 32px 84px rgba(0,0,0,0.88);`;
+    const modalGridStyle = isModalWide ? 'grid-template-columns:1fr;gap:20px;' : '';
+    const mSlug = this.state.modalSlug;
+    const modalBaseSet = mSlug
+      ? `image-set(url('assets/creatives/thumbs/${mSlug}-sm.jpg?v=hq') 1x,url('assets/creatives/thumbs/${mSlug}-md.jpg?v=hq') 1.5x,url('assets/creatives/thumbs/${mSlug}-md.jpg?v=hq') 2x,url('assets/creatives/thumbs/${mSlug}-hd.jpg?v=hq') 3x)`
+      : 'none';
+    const modalStageStyle = `position:relative;width:100%;aspect-ratio:${mw}/${mh};max-height:${isModalWide ? '62dvh' : '74dvh'};border-radius:6px;overflow:hidden;background:#08080a;border:1px solid rgba(255,255,255,0.10);`;
+    const modalBaseStyle = mSlug
+      ? `position:absolute;inset:0;background-image:${modalBaseSet};background-position:center;background-size:contain;background-repeat:no-repeat;`
+      : 'position:absolute;inset:0;';
+    const modalHiStyle = (this.state.modalImg && this.state.modalHiReady)
+      ? `position:absolute;inset:0;background-image:url('${this.state.modalImg}');background-position:center;background-size:contain;background-repeat:no-repeat;opacity:1;transition:opacity .12s ease;`
+      : 'position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .12s ease;';
+
+    return {
+      tiles,
+      showGrid: activeList.length > 0,
+      showEnEmpty: this.state.lang === 'en' && enCreatives.length === 0,
+      ruCount: ruCreatives.length,
+      enCount: enCreatives.length,
+      hasEnCount: enCreatives.length > 0,
+      ruBtnClass: this.state.lang === 'ru' ? 'lang-btn active' : 'lang-btn',
+      enBtnClass: this.state.lang === 'en' ? 'lang-btn active' : 'lang-btn',
+      selectRu: () => this.setLang('ru'),
+      selectEn: () => this.setLang('en'),
+      modalBoxStyle, modalGridStyle, modalStageStyle, modalBaseStyle, modalHiStyle,
+      menuOpen: this.state.menuOpen,
+      modalOpen: this.state.modalOpen,
+      modalBrand: this.state.modalBrand,
+      modalNiche: this.state.modalNiche,
+      modalDesc: this.state.modalDesc,
+      modalFmt: this.state.modalFmt,
+      toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
+      closeMenu: () => this.setState({ menuOpen: false }),
+      closeModal: () => this.setState({ modalOpen: false }),
+      stopProp: (e) => { if (e && e.stopPropagation) e.stopPropagation(); },
+      contact: () => this.openTelegram('Привет! Хочу обсудить рекламные креативы для своего проекта.'),
+      orderEn: () => this.openTelegram('Привет! Интересуют EN-креативы под зарубежный трафик — пришлите, пожалуйста, актуальные примеры.'),
+      orderSimilar: () => this.openTelegram('Привет! Понравился макет «' + this.state.modalBrand + '» (' + this.state.modalNiche + ', формат ' + this.state.modalFmt + ') — хочу обсудить серию креативов в таком стиле под свой проект.')
+    };
+  }
+}
+</script>
+</body>
+</html>

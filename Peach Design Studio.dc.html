@@ -16,10 +16,9 @@
 <link rel="preload" as="script" href="https://unpkg.com/react@18.3.1/umd/react.production.min.js" integrity="sha384-DGyLxAyjq0f9SPpVevD6IgztCFlnMF6oW/XQGmfe+IsZ8TqEiDrcHkMLKI6fiB/Z" crossorigin="anonymous">
 <link rel="preload" as="script" href="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" integrity="sha384-gTGxhz21lVGYNMcdJOyq01Edg0jhn/c22nsx0kyqP0TxaV5WVdsSH1fSDUf5YJj1" crossorigin="anonymous">
 <link rel="preload" as="image" href="assets/logo.svg?v=4" fetchpriority="high">
-<link rel="preload" as="image" imagesrcset="assets/creatives/thumbs/gaming-club-sm.jpg?v=hq 1x, assets/creatives/thumbs/gaming-club-md.jpg?v=hq 1.5x, assets/creatives/thumbs/gaming-club-md.jpg?v=hq 2x, assets/creatives/thumbs/gaming-club-hd.jpg?v=hq 3x" fetchpriority="high">
-<link rel="preload" as="image" imagesrcset="assets/creatives/thumbs/buket-60min-sm.jpg?v=hq 1x, assets/creatives/thumbs/buket-60min-md.jpg?v=hq 1.5x, assets/creatives/thumbs/buket-60min-md.jpg?v=hq 2x, assets/creatives/thumbs/buket-60min-hd.jpg?v=hq 3x">
-<link rel="preload" as="image" imagesrcset="assets/creatives/thumbs/kuhni-pod-klyuch-sm.jpg?v=hq 1x, assets/creatives/thumbs/kuhni-pod-klyuch-md.jpg?v=hq 1.5x, assets/creatives/thumbs/kuhni-pod-klyuch-md.jpg?v=hq 2x, assets/creatives/thumbs/kuhni-pod-klyuch-hd.jpg?v=hq 3x">
-<link rel="preload" as="image" imagesrcset="assets/creatives/thumbs/krossovki-sm.jpg?v=hq 1x, assets/creatives/thumbs/krossovki-md.jpg?v=hq 1.5x, assets/creatives/thumbs/krossovki-md.jpg?v=hq 2x, assets/creatives/thumbs/krossovki-hd.jpg?v=hq 3x">
+<link rel="preload" as="image" imagesrcset="assets/hero/hero-1-direction-md.jpg?v=1 1x, assets/hero/hero-1-direction-hd.jpg?v=1 1.5x, assets/hero/hero-1-direction-hd.jpg?v=1 2x" fetchpriority="high">
+<link rel="preload" as="image" imagesrcset="assets/hero/hero-2-brands-md.jpg?v=1 1x, assets/hero/hero-2-brands-hd.jpg?v=1 1.5x, assets/hero/hero-2-brands-hd.jpg?v=1 2x" fetchpriority="high">
+<link rel="preload" as="image" imagesrcset="assets/hero/hero-3-scroll-md.jpg?v=1 1x, assets/hero/hero-3-scroll-hd.jpg?v=1 1.5x, assets/hero/hero-3-scroll-hd.jpg?v=1 2x" fetchpriority="high">
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&display=swap"></noscript>
 <script src="./support.js"></script>
@@ -121,105 +120,42 @@
     }
     .btn-secondary:hover{background:rgba(255,255,255,0.13);border-color:rgba(255,255,255,0.24);}
 
-    /* Hero Stage & Inertial Matte Spotlight */
-    #top{position:relative;overflow:hidden;--mx:50%;--my:22%;}
+    /* Hero Stage & Clean 1-2-3 Triptych (level, zero glow, ~2% corner radius) */
+    #top{position:relative;overflow:hidden;--mx:50%;--my:20%;}
     .hero-spotlight{
       position:absolute;inset:0;pointer-events:none;z-index:0;
-      background:radial-gradient(680px circle at var(--mx) var(--my),rgba(255,255,255,0.078) 0%,rgba(255,255,255,0.024) 36%,rgba(0,0,0,0) 72%);
+      background:radial-gradient(680px circle at var(--mx) var(--my),rgba(255,255,255,0.06) 0%,rgba(255,255,255,0.018) 36%,rgba(0,0,0,0) 72%);
       will-change:background;
     }
-    #top > .wrap,#top > .wrap-wall{position:relative;z-index:1;}
-    .hero-wall-stage{
-      position:relative;margin:36px auto 0;
-      background:
-        radial-gradient(58% 36% at 50% 18%,rgba(255,255,255,0.048) 0%,rgba(0,0,0,0) 70%),
-        radial-gradient(46% 32% at 22% 46%,rgba(232,120,96,0.045) 0%,rgba(0,0,0,0) 72%),
-        radial-gradient(46% 32% at 78% 58%,rgba(128,116,255,0.045) 0%,rgba(0,0,0,0) 72%);
+    #top > .wrap{position:relative;z-index:1;}
+    .hero-triptych{
+      display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:clamp(10px,1.8vw,22px);
+      max-width:1160px;margin:38px auto 0;padding:0 clamp(16px,4vw,40px);
+      position:relative;z-index:1;
     }
-    /* Art-Director Table: tactile glowing cards with organic tilt/stagger + scroll micro-parallax (0% crop) */
-    .hero-justified{
-      display:flex;flex-wrap:wrap;align-items:flex-start;
-      max-width:1368px;margin:0 auto;padding:26px 16px 52px;
-      position:relative;
+    .hero-poster{
+      position:relative;display:block;
+      aspect-ratio:818/1024;width:100%;
+      border-radius:clamp(4px,0.7vw,8px);
+      overflow:hidden;background:#08080a;
+      border:1px solid rgba(255,255,255,0.09);
+      transition:transform .34s cubic-bezier(.22,1,.36,1),border-color .24s ease;
     }
-    .j-slot{
-      position:relative;flex-shrink:0;
-      z-index:var(--z,1);
-      transform:translate3d(0,var(--py,0px),0);
-      will-change:transform;
-    }
-    .j-tile{
-      position:relative;width:100%;box-sizing:border-box;
-      border-radius:16px;padding:3px;
-      overflow:visible;
-      background:linear-gradient(155deg,rgba(255,255,255,0.22) 0%,rgba(24,24,30,0.96) 28%,rgba(12,12,16,0.98) 68%,rgba(var(--glow,255,255,255),0.40) 100%);
-      box-shadow:
-        0 14px 34px rgba(0,0,0,0.78),
-        0 4px 12px rgba(0,0,0,0.56),
-        0 0 28px -6px rgba(var(--glow,255,255,255),0.34);
-      transform:translate3d(var(--tx,0px),var(--ty,0px),0) rotate(var(--rot,0deg)) scale(var(--sc,1));
-      outline:1px solid transparent;
-      cursor:pointer;
-      transition:
-        transform .42s cubic-bezier(.22,1,.36,1),
-        box-shadow .36s cubic-bezier(.22,1,.36,1),
-        background .32s ease;
-    }
-    .j-tile::before{
-      content:"";position:absolute;inset:-20px -18px -24px;border-radius:34px;
-      background:radial-gradient(ellipse at 50% 54%,rgba(var(--glow,255,255,255),0.38) 0%,rgba(var(--glow,255,255,255),0.13) 44%,rgba(0,0,0,0) 74%);
-      opacity:0.46;pointer-events:none;z-index:-1;
-      transform:scale(0.96);
-      transition:opacity .38s cubic-bezier(.22,1,.36,1),transform .44s cubic-bezier(.22,1,.36,1);
-    }
-    .j-frame{
-      position:relative;width:100%;border-radius:13px;overflow:hidden;
-      background:#0e0e11;outline:1px solid transparent;
-      box-shadow:inset 0 0 0 1px rgba(255,255,255,0.08);
-    }
-    .j-frame::after{
-      content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
-      background:linear-gradient(158deg,rgba(255,255,255,0.09) 0%,rgba(255,255,255,0.02) 22%,rgba(255,255,255,0) 48%,rgba(var(--glow,255,255,255),0.06) 100%);
-      box-shadow:inset 0 1px 0 rgba(255,255,255,0.22);
-      opacity:0.72;
-      transition:opacity .32s ease;
-    }
-    .j-tile:active{
-      transform:translate3d(var(--tx,0px),calc(var(--ty,0px) - 3px),0) rotate(0deg) scale(1.025);
+    .hero-poster img{
+      display:block;width:100%;height:100%;object-fit:cover;
     }
     @media (hover:hover){
-      .j-slot:hover{z-index:40 !important;}
-      .j-tile:hover{
-        will-change:transform;
-        transform:translate3d(var(--tx,0px),calc(var(--ty,0px) - 10px),0) rotate(0deg) scale(1.065);
-        background:linear-gradient(155deg,rgba(255,255,255,0.55) 0%,rgba(var(--glow,255,255,255),0.44) 36%,rgba(16,16,22,0.96) 66%,rgba(var(--glow,255,255,255),0.78) 100%);
-        box-shadow:
-          0 0 0 1px rgba(255,255,255,0.28),
-          0 0 30px -2px rgba(var(--glow,255,255,255),0.64),
-          0 0 72px -6px rgba(var(--glow,255,255,255),0.36),
-          0 28px 64px rgba(0,0,0,0.88);
-        z-index:40 !important;
-      }
-      .j-tile:hover::before{
-        opacity:1 !important;
-        transform:scale(1.11);
-      }
-      .j-tile:hover .j-frame::after{
-        opacity:1;
+      .hero-poster:hover{
+        transform:translateY(-4px);
+        border-color:rgba(255,255,255,0.24);
       }
     }
-    @media (prefers-reduced-motion:reduce){
-      .j-slot{transform:none !important;}
-      .j-tile,.j-tile::before,.j-frame::after{transition:none !important;}
+    .nav-link-a{
+      color:var(--txt-soft);font-family:var(--sf);font-size:13px;font-weight:400;
+      text-decoration:none;transition:color .2s ease;
     }
-    .j-img{width:100%;height:100%;background-color:#0e0e11;background-image:radial-gradient(ellipse at 50% 42%,rgba(var(--glow,255,255,255),0.11),#0c0c10 74%);background-size:100% 100%;background-position:center;background-repeat:no-repeat;transform:translateZ(0);}
-
-    .work-fmt{
-      font-size:11px;font-weight:500;letter-spacing:0.01em;
-      color:var(--txt-soft);background:rgba(255,255,255,0.06);
-      border:1px solid rgba(255,255,255,0.08);border-radius:980px;
-      padding:2px 8px;white-space:nowrap;flex-shrink:0;
-    }
+    .nav-link-a:hover{color:#ffffff;}
 
     /* Bento Grids */
     .bento-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;}
@@ -262,13 +198,10 @@
     }
 
     @media (max-width:640px){
-      .hero-justified{padding:14px 4px 28px !important;}
-      .j-tile{border-radius:12px !important;padding:2.5px !important;}
-      .j-tile::before{inset:-12px -10px -14px !important;opacity:0.38;}
-      .j-frame{border-radius:9.5px !important;}
+      .hero-triptych{gap:8px !important;margin-top:28px !important;padding:0 16px !important;}
       .bento-2{grid-template-columns:1fr !important;}
       .hero-btns{flex-direction:column !important;width:100% !important;max-width:320px;margin-left:auto;margin-right:auto;}
-      .hero-btns button{width:100% !important;}
+      .hero-btns button,.hero-btns a{width:100% !important;}
     }
 
     @media (prefers-reduced-motion:reduce){
@@ -285,7 +218,7 @@
       <button onClick="{{ navHome }}" aria-label="PEACH — На главную" style="background:none;border:none;cursor:pointer;padding:0;margin-left:-16px;display:inline-flex;align-items:center;"><img src="assets/logo.svg?v=4" alt="PEACH" width="132" height="48" style="display:block;height:48px;width:auto;"></button>
 
       <nav class="nav-links">
-        <button onClick="{{ navWorks }}" style="background:none;border:none;cursor:pointer;color:var(--txt-soft);font-family:var(--sf);font-size:13px;font-weight:400;padding:0;transition:color .2s ease;" style-hover="color:#ffffff">Работы</button>
+        <a href="/works" class="nav-link-a">Примеры</a>
         <button onClick="{{ navLogic }}" style="background:none;border:none;cursor:pointer;color:var(--txt-soft);font-family:var(--sf);font-size:13px;font-weight:400;padding:0;transition:color .2s ease;" style-hover="color:#ffffff">Зачем это нужно</button>
         <button onClick="{{ navPricing }}" style="background:none;border:none;cursor:pointer;color:var(--txt-soft);font-family:var(--sf);font-size:13px;font-weight:400;padding:0;transition:color .2s ease;" style-hover="color:#ffffff">Форматы</button>
         <button onClick="{{ navProcess }}" style="background:none;border:none;cursor:pointer;color:var(--txt-soft);font-family:var(--sf);font-size:13px;font-weight:400;padding:0;transition:color .2s ease;" style-hover="color:#ffffff">Процесс</button>
@@ -302,7 +235,7 @@
     <div style="position:fixed;inset:0;z-index:90;background:rgba(0,0,0,0.96);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:36px;gap:18px;">
       <button onClick="{{ closeMenu }}" aria-label="Закрыть" style="position:absolute;top:14px;right:20px;background:rgba(255,255,255,0.08);border:none;width:36px;height:36px;border-radius:99px;cursor:pointer;color:#f5f5f7;font-size:22px;line-height:1;">×</button>
       <button onClick="{{ navHome }}" style="background:none;border:none;cursor:pointer;color:#f5f5f7;font-family:var(--sf);font-size:28px;font-weight:600;letter-spacing:-0.02em;padding:4px 0;">Главная</button>
-      <button onClick="{{ navWorks }}" style="background:none;border:none;cursor:pointer;color:#f5f5f7;font-family:var(--sf);font-size:28px;font-weight:600;letter-spacing:-0.02em;padding:4px 0;">Работы</button>
+      <a href="/works" style="text-decoration:none;color:#f5f5f7;font-family:var(--sf);font-size:28px;font-weight:600;letter-spacing:-0.02em;padding:4px 0;">Примеры работ</a>
       <button onClick="{{ navLogic }}" style="background:none;border:none;cursor:pointer;color:#f5f5f7;font-family:var(--sf);font-size:28px;font-weight:600;letter-spacing:-0.02em;padding:4px 0;">Зачем это нужно</button>
       <button onClick="{{ navPricing }}" style="background:none;border:none;cursor:pointer;color:#f5f5f7;font-family:var(--sf);font-size:28px;font-weight:600;letter-spacing:-0.02em;padding:4px 0;">Форматы и цены</button>
       <button onClick="{{ navProcess }}" style="background:none;border:none;cursor:pointer;color:#f5f5f7;font-family:var(--sf);font-size:28px;font-weight:600;letter-spacing:-0.02em;padding:4px 0;">Процесс</button>
@@ -310,8 +243,8 @@
     </div>
   </sc-if>
 
-  <!-- HERO: Apple Pro Space Black Exhibition Wall (All 30 Creatives) -->
-  <section id="top" data-screen-label="Hero" style="padding:78px 0 84px;background:radial-gradient(60% 42% at 50% 10%,rgba(255,255,255,0.038) 0%,rgba(0,0,0,0) 72%);">
+  <!-- HERO: Apple Pro Space Black Triptych (3 Brand Posters 1-2-3, level, zero glow, ~2% radius) -->
+  <section id="top" data-screen-label="Hero" style="padding:78px 0 76px;background:radial-gradient(60% 42% at 50% 10%,rgba(255,255,255,0.032) 0%,rgba(0,0,0,0) 72%);">
     <div class="hero-spotlight" aria-hidden="true"></div>
     <div class="wrap" style="text-align:center;">
       <p class="eyebrow enter-1" style="margin:0 0 10px;">Студия рекламного дизайна</p>
@@ -323,26 +256,25 @@
       </p>
       <div class="hero-btns enter-3" style="display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;">
         <button class="btn-primary" onClick="{{ contact }}">Написать в Telegram</button>
-        <button class="btn-secondary" onClick="{{ navPricing }}">Форматы и цены</button>
+        <a href="/works" class="btn-secondary" style="text-decoration:none;">Смотреть примеры</a>
       </div>
     </div>
 
-    <!-- ART-DIRECTOR GLOW CARD TABLE + MICRO-PARALLAX (ALL 30 CREATIVES: 12 FRESH TOP ROWS + 18 CLASSIC, 0% CROP) -->
-    <div class="hero-wall-stage enter-4">
-      <div class="wrap-wall">
-        <div id="hero-mosaic" class="hero-justified" style="{{ heroWallStyle }}">
-          <sc-for list="{{ heroTiles }}" as="tile" hint-placeholder-count="31">
-            <div class="j-slot" data-ps="{{ tile.ps }}" style="{{ tile.slotStyle }}">
-              <div class="j-tile" data-hd="{{ tile.hdUrl }}" onClick="{{ tile.onClick }}" title="{{ tile.title }}" style="{{ tile.boxStyle }}">
-                <div class="j-frame" style="{{ tile.frameStyle }}">
-                  <div class="j-img" data-bg="{{ tile.lazyBg }}" data-fb="{{ tile.fbUrl }}" style="{{ tile.imgStyle }}"></div>
-                </div>
-              </div>
-            </div>
-          </sc-for>
-        </div>
-        <p style="margin:6px auto 0;text-align:center;font-size:12.5px;color:#6e6e73;letter-spacing:-0.005em;">Наведите на карточку для фокуса · Нажмите, чтобы открыть целиком или заказать в этом стиле</p>
+    <!-- 3 SIGNATURE STUDIO POSTERS IN ONE CLEAN HORIZONTAL ROW (1 - 2 - 3) -->
+    <div class="hero-triptych enter-4">
+      <div class="hero-poster">
+        <img src="assets/hero/hero-1-direction-md.jpg?v=1" srcset="assets/hero/hero-1-direction-md.jpg?v=1 1x, assets/hero/hero-1-direction-hd.jpg?v=1 1.5x, assets/hero/hero-1-direction-hd.jpg?v=1 2x" alt="PEACH — Art Production &amp; Direction" width="818" height="1024" fetchpriority="high" decoding="async">
       </div>
+      <div class="hero-poster">
+        <img src="assets/hero/hero-2-brands-md.jpg?v=1" srcset="assets/hero/hero-2-brands-md.jpg?v=1 1x, assets/hero/hero-2-brands-hd.jpg?v=1 1.5x, assets/hero/hero-2-brands-hd.jpg?v=1 2x" alt="PEACH — Visuals for Iconic Brands" width="818" height="1024" fetchpriority="high" decoding="async">
+      </div>
+      <div class="hero-poster">
+        <img src="assets/hero/hero-3-scroll-md.jpg?v=1" srcset="assets/hero/hero-3-scroll-md.jpg?v=1 1x, assets/hero/hero-3-scroll-hd.jpg?v=1 1.5x, assets/hero/hero-3-scroll-hd.jpg?v=1 2x" alt="PEACH — Design You Can't Scroll Past" width="818" height="1024" fetchpriority="high" decoding="async">
+      </div>
+    </div>
+
+    <div class="wrap enter-4" style="text-align:center;margin-top:28px;">
+      <a href="/works" class="btn-secondary" style="text-decoration:none;padding:12px 26px;font-size:14.5px;">Открыть все примеры · RU / EN</a>
     </div>
   </section>
 
@@ -469,7 +401,7 @@
       </div>
 
       <p style="margin:28px auto 0;max-width:720px;text-align:center;font-size:12.5px;line-height:1.55;color:var(--ink-muted);">Сроки отсчитываются после согласования ТЗ. Во все тарифы включено 1–2 круга правок по тексту и акцентам; дополнительные ресайзы рассчитываются отдельно. Оплата в USDT, USD или в рублях по курсу в день оплаты.</p>
-      <p style="margin:10px auto 0;max-width:640px;text-align:center;font-size:13px;line-height:1.55;color:var(--ink-muted);">Работа строится по предоплате 50%. Все примеры исполнения открыты в портфолио выше. Для таргетологов и агентств действуют партнёрские условия.</p>
+      <p style="margin:10px auto 0;max-width:640px;text-align:center;font-size:13px;line-height:1.55;color:var(--ink-muted);">Работа строится по предоплате 50%. <a href="/works" style="color:var(--ink);text-decoration:underline;text-underline-offset:3px;">Все примеры исполнения открыты в портфолио</a>. Для таргетологов и агентств действуют партнёрские условия.</p>
     </div>
   </section>
 
@@ -541,7 +473,7 @@
         </div>
         <div style="display:flex;flex-direction:column;gap:10px;">
           <span style="font-size:12px;font-weight:500;color:var(--txt-soft);margin-bottom:2px;">Навигация</span>
-          <button onClick="{{ navWorks }}" style="text-align:left;background:none;border:none;cursor:pointer;color:var(--txt-muted);font-family:var(--sf);font-size:13px;padding:0;" style-hover="color:#ffffff">Работы</button>
+          <a href="/works" style="color:var(--txt-muted);font-size:13px;text-decoration:none;" style-hover="color:#ffffff">Примеры работ</a>
           <button onClick="{{ navLogic }}" style="text-align:left;background:none;border:none;cursor:pointer;color:var(--txt-muted);font-family:var(--sf);font-size:13px;padding:0;" style-hover="color:#ffffff">Зачем это нужно</button>
           <button onClick="{{ navPricing }}" style="text-align:left;background:none;border:none;cursor:pointer;color:var(--txt-muted);font-family:var(--sf);font-size:13px;padding:0;" style-hover="color:#ffffff">Форматы и цены</button>
           <button onClick="{{ navProcess }}" style="text-align:left;background:none;border:none;cursor:pointer;color:var(--txt-muted);font-family:var(--sf);font-size:13px;padding:0;" style-hover="color:#ffffff">Процесс</button>
@@ -558,87 +490,24 @@
       </div>
     </div>
   </footer>
-
-  <!-- ADAPTIVE PRACTICAL QUICK-ORDER LIGHTBOX MODAL (16:9 wide stacked vs 1:1 / 3:4 split) -->
-  <sc-if value="{{ modalOpen }}" hint-placeholder-val="{{ false }}">
-    <div onClick="{{ closeModal }}" style="position:fixed;inset:0;z-index:100;background:rgba(0,0,0,0.9);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);display:flex;align-items:center;justify-content:center;padding:20px;">
-      <div onClick="{{ stopProp }}" style="{{ modalBoxStyle }}">
-        <button onClick="{{ closeModal }}" aria-label="Закрыть" style="position:absolute;top:14px;right:14px;z-index:5;width:36px;height:36px;border-radius:99px;background:rgba(255,255,255,0.12);border:none;color:#f5f5f7;font-size:20px;line-height:1;cursor:pointer;">×</button>
-        <div class="modal-split" style="{{ modalGridStyle }}">
-          <div style="{{ modalFrameStyle }}">
-            <div style="{{ modalStageStyle }}">
-              <div style="{{ modalBaseStyle }}"></div>
-              <div style="{{ modalHiStyle }}"></div>
-            </div>
-          </div>
-          <div style="padding:6px 4px;display:flex;flex-direction:column;gap:18px;">
-            <div>
-              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
-                <span style="font-size:13px;font-weight:500;color:var(--txt-muted);">{{ modalNiche }}</span>
-                <span class="work-fmt">{{ modalFmt }}</span>
-              </div>
-              <h3 style="margin:0 0 12px;font-size:26px;font-weight:600;letter-spacing:-0.025em;line-height:1.12;color:#f5f5f7;">{{ modalBrand }}</h3>
-              <p style="margin:0;font-size:15.5px;line-height:1.5;color:var(--txt-soft);">{{ modalDesc }}</p>
-            </div>
-
-            <div style="border-top:1px solid var(--line);padding-top:14px;font-size:13px;line-height:1.5;color:var(--txt-muted);">
-              Соберём серию в таком уровне под ваш продукт и нужные форматы (16:9, 1:1, 3:4, 9:16) от 48 часов.
-            </div>
-
-            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-              <button class="btn-primary" onClick="{{ orderSimilar }}">Хочу в этом стиле</button>
-              <button class="btn-secondary" onClick="{{ closeModal }}">Закрыть</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </sc-if>
-
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:900}}">
 class Component extends DCLogic {
   state = {
-    menuOpen: false,
-    vw: (typeof window !== 'undefined' && window.innerWidth) ? window.innerWidth : 1440,
-    modalOpen: false,
-    modalSlug: '',
-    modalImg: '',
-    modalHiReady: false,
-    modalBrand: '',
-    modalNiche: '',
-    modalDesc: '',
-    modalFmt: '',
-    modalW: 764,
-    modalH: 1024,
-    modalOrient: 'portrait',
-    modalGlow: '255,255,255'
+    menuOpen: false
   };
 
   componentDidMount() {
-    if (typeof window !== 'undefined') {
-      const syncWidth = () => {
-        const w = window.innerWidth || 1440;
-        if (Math.abs(w - this.state.vw) >= 16) {
-          this.setState({ vw: w });
-        }
-      };
-      this._onResize = () => {
-        if (this._rTimer) clearTimeout(this._rTimer);
-        this._rTimer = setTimeout(syncWidth, 90);
-      };
-      window.addEventListener('resize', this._onResize, { passive: true });
-      setTimeout(() => {
-        const w = window.innerWidth || 1440;
-        if (w !== this.state.vw) this.setState({ vw: w });
-      }, 60);
+    if (typeof window !== 'undefined' && window.location && window.location.hash) {
+      const hashId = window.location.hash.replace(/^#/, '');
+      if (hashId) setTimeout(() => this.scrollToId(hashId), 120);
     }
     if (typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(pointer: fine)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       setTimeout(() => {
         const hero = document.getElementById('top');
         if (!hero) return;
-        let tx = 50, ty = 22, cx = 50, cy = 22, raf = 0;
+        let tx = 50, ty = 20, cx = 50, cy = 20, raf = 0;
         const step = () => {
           cx += (tx - cx) * 0.085;
           cy += (ty - cy) * 0.085;
@@ -658,143 +527,13 @@ class Component extends DCLogic {
           if (!raf) raf = requestAnimationFrame(step);
         };
         this._heroLeave = () => {
-          tx = 50; ty = 22;
+          tx = 50; ty = 20;
           if (!raf) raf = requestAnimationFrame(step);
         };
         hero.addEventListener('mousemove', this._heroMove, { passive: true });
         hero.addEventListener('mouseleave', this._heroLeave, { passive: true });
         this._heroEl = hero;
         this._cancelHeroRaf = () => { if (raf) cancelAnimationFrame(raf); };
-      }, 60);
-    }
-    /* Smooth inertial scroll micro-parallax for .j-slot cards (decoupled from hover transform) */
-    if (typeof window !== 'undefined' && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
-      let pRaf = 0;
-      const runParallax = (instant) => {
-        pRaf = 0;
-        const wall = document.getElementById('hero-mosaic');
-        if (!wall) return;
-        const slots = wall.querySelectorAll('.j-slot');
-        if (!slots.length) return;
-        const vw = window.innerWidth || 1440;
-        const vh = window.innerHeight || 900;
-        const maxAmp = vw <= 640 ? 7 : (vw <= 1080 ? 12 : 18);
-        const denom = Math.max(320, vh * 0.66);
-        const midY = vh * 0.5;
-        let moving = false;
-        for (let i = 0; i < slots.length; i++) {
-          const el = slots[i];
-          const ps = parseFloat(el.getAttribute('data-ps') || '0');
-          if (!ps) continue;
-          const cur = typeof el.__py === 'number' ? el.__py : 0;
-          const r = el.getBoundingClientRect();
-          /* Skip cards far outside viewport for zero wasted style writes */
-          if (r.bottom < -vh * 0.6 || r.top > vh * 1.6) {
-            if (cur !== 0 && instant) {
-              el.__py = 0;
-              el.style.setProperty('--py', '0px');
-            }
-            continue;
-          }
-          const natCenter = (r.top - cur) + r.height * 0.5;
-          const norm = Math.max(-1, Math.min(1, (natCenter - midY) / denom));
-          const target = norm * ps * maxAmp;
-          const next = instant ? target : (cur + (target - cur) * 0.14);
-          if (Math.abs(target - next) > 0.06) moving = true;
-          const finalPy = Math.abs(target - next) <= 0.06 ? target : next;
-          if (Math.abs(finalPy - cur) > 0.02 || instant) {
-            el.__py = finalPy;
-            el.style.setProperty('--py', finalPy.toFixed(2) + 'px');
-          }
-        }
-        if (moving) pRaf = requestAnimationFrame(() => runParallax(false));
-      };
-      this._onParallaxScroll = () => {
-        if (!pRaf) pRaf = requestAnimationFrame(() => runParallax(false));
-      };
-      this._onParallaxResize = () => {
-        if (!pRaf) pRaf = requestAnimationFrame(() => runParallax(true));
-      };
-      window.addEventListener('scroll', this._onParallaxScroll, { passive: true });
-      window.addEventListener('resize', this._onParallaxResize, { passive: true });
-      this._cancelParallaxRaf = () => { if (pRaf) cancelAnimationFrame(pRaf); pRaf = 0; };
-      setTimeout(() => runParallax(true), 80);
-    }
-    /* Lazy-load offscreen creative cards (2-stage: tight on initial paint, wide 520px lookahead once scrolling) */
-    if (typeof window !== 'undefined') {
-      const applyBg = (imgEl) => {
-        if (!imgEl || imgEl.getAttribute('data-loaded') === '1') return;
-        const bg = imgEl.getAttribute('data-bg');
-        if (!bg) return;
-        imgEl.style.backgroundImage = bg;
-        if (!imgEl.style.backgroundImage) {
-          const fb = imgEl.getAttribute('data-fb');
-          if (fb) imgEl.style.backgroundImage = `url('${fb}')`;
-        }
-        imgEl.setAttribute('data-loaded', '1');
-      };
-      const mountLazyObserver = (margin) => {
-        if (this._lazyIo) this._lazyIo.disconnect();
-        const wall = document.getElementById('hero-mosaic');
-        if (!wall) return;
-        const targets = wall.querySelectorAll('.j-img[data-bg]:not([data-loaded="1"])');
-        if (!targets.length) return;
-        if (typeof IntersectionObserver === 'undefined') {
-          targets.forEach(applyBg);
-          return;
-        }
-        this._lazyIo = new IntersectionObserver((entries) => {
-          for (let i = 0; i < entries.length; i++) {
-            const en = entries[i];
-            if (en.isIntersecting) {
-              applyBg(en.target);
-              this._lazyIo && this._lazyIo.unobserve(en.target);
-            }
-          }
-        }, { rootMargin: margin });
-        targets.forEach((el) => {
-          if (el.getAttribute('data-bg')) this._lazyIo.observe(el);
-        });
-      };
-      this._lazyWide = false;
-      this._syncLazy = () => mountLazyObserver(this._lazyWide ? '520px 0px' : '40px 0px');
-      this._onLazyScroll = () => {
-        if (!this._lazyWide && (window.pageYOffset || 0) > 24) {
-          this._lazyWide = true;
-          mountLazyObserver('520px 0px');
-          window.removeEventListener('scroll', this._onLazyScroll);
-        }
-      };
-      window.addEventListener('scroll', this._onLazyScroll, { passive: true });
-      setTimeout(() => this._syncLazy && this._syncLazy(), 40);
-
-      /* Prefetch optimal modal image early: 35ms hover dwell on desktop + 0ms on pointerdown/touchstart */
-      let pfTimer = 0;
-      setTimeout(() => {
-        const wall = document.getElementById('hero-mosaic');
-        if (!wall) return;
-        const startFromEvent = (e, instant) => {
-          const tile = e.target && e.target.closest ? e.target.closest('.j-tile') : null;
-          if (!tile) return;
-          const url = tile.getAttribute('data-hd');
-          if (!url) return;
-          if (pfTimer) { clearTimeout(pfTimer); pfTimer = 0; }
-          if (instant) {
-            this.prefetchModalImg(url);
-          } else {
-            pfTimer = setTimeout(() => { pfTimer = 0; this.prefetchModalImg(url); }, 35);
-          }
-        };
-        this._onTileDown = (e) => startFromEvent(e, true);
-        wall.addEventListener('pointerdown', this._onTileDown, { passive: true });
-        if (window.matchMedia && window.matchMedia('(pointer: fine)').matches) {
-          this._onTileOver = (e) => startFromEvent(e, false);
-          this._onTileOut = () => { if (pfTimer) { clearTimeout(pfTimer); pfTimer = 0; } };
-          wall.addEventListener('mouseover', this._onTileOver, { passive: true });
-          wall.addEventListener('mouseleave', this._onTileOut, { passive: true });
-        }
-        this._wallEl = wall;
-        this._clearPfTimer = () => { if (pfTimer) clearTimeout(pfTimer); };
       }, 60);
     }
     if (typeof IntersectionObserver !== 'undefined') {
@@ -815,36 +554,19 @@ class Component extends DCLogic {
       }, 60);
     }
   }
-  componentDidUpdate() {
-    if (this._syncLazy) this._syncLazy();
-  }
   componentWillUnmount() {
     if (this._io) this._io.disconnect();
-    if (this._lazyIo) this._lazyIo.disconnect();
-    if (this._onLazyScroll) window.removeEventListener('scroll', this._onLazyScroll);
-    if (this._wallEl) {
-      if (this._onTileDown) this._wallEl.removeEventListener('pointerdown', this._onTileDown);
-      if (this._onTileOver) this._wallEl.removeEventListener('mouseover', this._onTileOver);
-      if (this._onTileOut) this._wallEl.removeEventListener('mouseleave', this._onTileOut);
-    }
-    if (this._clearPfTimer) this._clearPfTimer();
-    if (this._onResize) window.removeEventListener('resize', this._onResize);
-    if (this._rTimer) clearTimeout(this._rTimer);
     if (this._heroEl && this._heroMove) {
       this._heroEl.removeEventListener('mousemove', this._heroMove);
       this._heroEl.removeEventListener('mouseleave', this._heroLeave);
     }
     if (this._cancelHeroRaf) this._cancelHeroRaf();
-    if (this._onParallaxScroll) window.removeEventListener('scroll', this._onParallaxScroll);
-    if (this._onParallaxResize) window.removeEventListener('resize', this._onParallaxResize);
-    if (this._cancelParallaxRaf) this._cancelParallaxRaf();
   }
   scrollToId(id) {
     if (this.state.menuOpen) this.setState({ menuOpen: false });
     const el = document.getElementById(id);
     if (!el) return;
-    const offset = id === 'hero-mosaic' ? 72 : 56;
-    const y = id === 'top' ? 0 : el.getBoundingClientRect().top + window.pageYOffset - offset;
+    const y = id === 'top' ? 0 : el.getBoundingClientRect().top + window.pageYOffset - 56;
     window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
   }
   openTelegram(text) {
@@ -852,317 +574,13 @@ class Component extends DCLogic {
     const url = text ? base + '?text=' + encodeURIComponent(text) : base;
     window.open(url, '_blank', 'noopener,noreferrer');
   }
-  getModalHiUrl(slug, orient) {
-    /* 16:9 -md is already full 1024x571 (zero duplicate download on Retina);
-       1:1 & 3:4 modal slot is ~402px wide so -md (560-720px, ~1.4-1.8x) is razor-sharp & 2x faster on 1x */
-    if (orient === 'wide') return 'assets/creatives/thumbs/' + slug + '-md.jpg?v=hq';
-    const dpr = (typeof window !== 'undefined' && window.devicePixelRatio) ? window.devicePixelRatio : 1;
-    return 'assets/creatives/thumbs/' + slug + (dpr > 1.25 ? '-hd' : '-md') + '.jpg?v=hq';
-  }
-  prefetchModalImg(url, onReady) {
-    if (!url || typeof window === 'undefined') return;
-    if (!this._hdCache) this._hdCache = new Map();
-    const entry = this._hdCache.get(url);
-    if (entry === 'ready') {
-      if (onReady) onReady();
-      return;
-    }
-    if (entry && entry.cbs) {
-      if (onReady) entry.cbs.push(onReady);
-      return;
-    }
-    const bucket = { cbs: onReady ? [onReady] : [] };
-    this._hdCache.set(url, bucket);
-    const finish = () => {
-      this._hdCache.set(url, 'ready');
-      const cbs = bucket.cbs;
-      bucket.cbs = [];
-      for (let i = 0; i < cbs.length; i++) cbs[i]();
-    };
-    const im = new Image();
-    im.decoding = 'async';
-    im.onload = () => {
-      if (typeof im.decode === 'function') im.decode().then(finish, finish);
-      else finish();
-    };
-    im.onerror = () => { this._hdCache.delete(url); };
-    im.src = url;
-  }
-  openCreativeModal(c) {
-    const hiUrl = this.getModalHiUrl(c.slug, c.orient);
-    const alreadyReady = !!(this._hdCache && this._hdCache.get(hiUrl) === 'ready');
-    const reqId = (this._modalReqId || 0) + 1;
-    this._modalReqId = reqId;
-    this.setState({
-      modalOpen: true,
-      modalSlug: c.slug,
-      modalImg: hiUrl,
-      modalHiReady: alreadyReady,
-      modalBrand: c.brand,
-      modalNiche: c.niche,
-      modalDesc: c.desc,
-      modalFmt: c.fmt,
-      modalW: c.w,
-      modalH: c.h,
-      modalOrient: c.orient,
-      modalGlow: c.glow || '255,255,255'
-    });
-    if (!alreadyReady) {
-      this.prefetchModalImg(hiUrl, () => {
-        if (this._modalReqId === reqId && this.state.modalOpen) {
-          this.setState({ modalHiReady: true });
-        }
-      });
-    }
-  }
-
-  packJustifiedRows(list, containerW, gap, rowGap, targetH, mode) {
-    const isMob = mode === 'mob';
-    const isTab = mode === 'tab';
-    const rows = [];
-    let cur = [];
-    let sumAr = 0;
-    for (let i = 0; i < list.length; i++) {
-      const c = list[i];
-      const ar = c.w / c.h;
-      if (cur.length === 0) {
-        cur.push(c);
-        sumAr = ar;
-        continue;
-      }
-      if (isMob && (c.orient === 'wide' || cur[0].orient === 'wide')) {
-        rows.push({ items: cur, sumAr });
-        cur = [c];
-        sumAr = ar;
-        continue;
-      }
-      const hPrev = (containerW - gap * (cur.length - 1)) / sumAr;
-      const hWith = (containerW - gap * cur.length) / (sumAr + ar);
-      if (Math.abs(hWith - targetH) <= Math.abs(hPrev - targetH)) {
-        cur.push(c);
-        sumAr += ar;
-      } else {
-        rows.push({ items: cur, sumAr });
-        cur = [c];
-        sumAr = ar;
-      }
-    }
-    if (cur.length) rows.push({ items: cur, sumAr });
-
-    /* Prevent lonely 1-card trailing row on desktop/tablet */
-    if (!isMob && rows.length >= 2) {
-      const last = rows[rows.length - 1];
-      const prev = rows[rows.length - 2];
-      if (last.items.length === 1 && prev.items.length >= 4) {
-        const mergedSumAr = prev.sumAr + last.sumAr;
-        const mergedH = (containerW - gap * prev.items.length) / mergedSumAr;
-        if (mergedH >= targetH * 0.74) {
-          prev.items.push(last.items[0]);
-          prev.sumAr = mergedSumAr;
-          rows.pop();
-        } else {
-          const moveCount = prev.items.length >= 6 ? 2 : 1;
-          for (let m = 0; m < moveCount; m++) {
-            const moved = prev.items.pop();
-            const mAr = moved.w / moved.h;
-            prev.sumAr -= mAr;
-            last.items.unshift(moved);
-            last.sumAr += mAr;
-          }
-        }
-      }
-    }
-
-    /* Curated Option B chaos offsets: [rotDeg, tyPx, txPx, scale, z, parallaxSpeed] */
-    const HERO_CHAOS = [
-      /* Row 1 (gaming-club, buket, kuhni, krossovki) */
-      [-1.5,   6,  -8, 1.015, 3,  0.56],
-      [ 2.4, -15, -10, 0.965, 2, -0.82],
-      [-2.0,  14,   2, 1.020, 4,  0.94],
-      [ 2.5, -11,   8, 0.975, 2, -0.76],
-      /* Row 2 (ryby, ribay, tort, pc-purple) */
-      [ 2.2,  11,   9, 0.970, 3, -0.62],
-      [-1.3,  -9,  -2, 1.020, 5,  1.00],
-      [ 2.5,  13,   5, 0.960, 2, -0.86],
-      [-2.3, -13,   7, 1.015, 4,  0.84],
-      /* Row 3 (dom, barbershop, pc-green, ramen) */
-      [-2.1, -10,  -7, 1.010, 3,  0.64],
-      [ 2.3,  14,  -5, 0.965, 2, -0.84],
-      [-2.5, -13,   4, 1.020, 4,  0.90],
-      [ 1.4,   8,   9, 1.010, 3, -0.60]
-    ];
-    const ROT_SEQ = [-2.3, 1.9, -1.6, 2.6, -2.1, 1.5, 2.4, -2.5, 1.7, -1.8, 2.2];
-    const TY_SEQ  = [-13, 12, -9, 15, -14, 10, -11, 14, -8];
-    const TX_SEQ  = [-7, 5, -9, 8, -4, 6, -6, 9, 3, -8, 4, -3, 7];
-    const SC_SEQ  = [1.015, 0.968, 1.020, 0.962, 1.010, 0.975, 1.018];
-    const Z_SEQ   = [3, 2, 4, 2, 5, 3, 4];
-    const PS_MAG  = [0.64, 0.88, 0.54, 0.96, 0.72, 0.82, 0.60];
-
-    const rotMul = isMob ? 0.42 : (isTab ? 0.62 : 1.0);
-    const tyMul  = isMob ? 0.36 : (isTab ? 0.62 : 1.0);
-    const txMul  = isMob ? 0.0  : (isTab ? 0.45 : 1.0);
-    const scMul  = isMob ? 0.35 : (isTab ? 0.65 : 1.0);
-
-    const out = [];
-    let gIdx = 0;
-    for (let r = 0; r < rows.length; r++) {
-      const row = rows[r];
-      const n = row.items.length;
-      const isLastRow = r === rows.length - 1;
-      const totalGap = (n - 1) * gap;
-      const rawH = (containerW - totalGap) / row.sumAr;
-      /* Prevent sparse trailing orphan row from blowing up too tall */
-      const denomAr = (isLastRow && rawH > targetH * 1.42)
-        ? Math.max(row.sumAr, (containerW - totalGap) / targetH)
-        : row.sumAr;
-      for (let k = 0; k < n; k++) {
-        const c = row.items[k];
-        const ar = c.w / c.h;
-        const share = (ar / denomAr).toFixed(6);
-        const mr = (k < n - 1) ? gap : 0;
-        const mb = isLastRow ? 0 : rowGap;
-
-        let rot, ty, tx, sc, z, ps;
-        if (gIdx < HERO_CHAOS.length) {
-          [rot, ty, tx, sc, z, ps] = HERO_CHAOS[gIdx];
-        } else {
-          const j = gIdx - HERO_CHAOS.length;
-          rot = ROT_SEQ[(j * 3 + r) % ROT_SEQ.length];
-          if (c.orient === 'wide') rot *= 0.65;
-          ty = TY_SEQ[(j * 2 + r * 3) % TY_SEQ.length];
-          tx = TX_SEQ[(j * 5 + k) % TX_SEQ.length];
-          sc = SC_SEQ[(j + r * 2) % SC_SEQ.length];
-          z  = Z_SEQ[(j * 2 + k) % Z_SEQ.length];
-          const sign = ((k + r) % 2 === 0) ? 1 : -1;
-          ps = sign * PS_MAG[(j * 3 + k) % PS_MAG.length];
-        }
-        /* Keep first/last card shifts gentle on mobile solo wide cards */
-        const fRot = (rot * rotMul).toFixed(2);
-        const fTy  = Math.round(ty * tyMul);
-        const fTx  = Math.round(tx * txMul);
-        let fScNum = 1 + (sc - 1) * scMul;
-        if (isMob && n === 1 && fScNum > 0.992) fScNum = 0.992;
-        const fSc  = fScNum.toFixed(3);
-        const glow = c.glow || '255,255,255';
-
-        const eagerCount = isMob ? 5 : 8;
-        const imgSet = `image-set(url('assets/creatives/thumbs/${c.slug}-sm.jpg?v=hq') 1x,url('assets/creatives/thumbs/${c.slug}-md.jpg?v=hq') 1.5x,url('assets/creatives/thumbs/${c.slug}-md.jpg?v=hq') 2x,url('assets/creatives/thumbs/${c.slug}-hd.jpg?v=hq') 3x)`;
-        const isEager = gIdx < eagerCount;
-
-        out.push({
-          title: c.brand + ' · ' + c.niche + ' (' + c.fmt + ')',
-          ps: ps.toFixed(2),
-          hdUrl: this.getModalHiUrl(c.slug, c.orient),
-          fbUrl: `assets/creatives/thumbs/${c.slug}-md.jpg?v=hq`,
-          lazyBg: isEager ? '' : imgSet,
-          slotStyle: `width:calc((100% - ${(totalGap + 0.5).toFixed(1)}px) * ${share});margin-right:${mr}px;margin-bottom:${mb}px;--z:${z};`,
-          boxStyle: `--rot:${fRot}deg;--ty:${fTy}px;--tx:${fTx}px;--sc:${fSc};--glow:${glow};`,
-          frameStyle: `aspect-ratio:${c.w}/${c.h};`,
-          imgStyle: isEager ? `background-image:${imgSet};` : '',
-          onClick: () => this.openCreativeModal(c)
-        });
-        gIdx++;
-      }
-    }
-    return out;
-  }
 
   renderVals() {
-    /*
-      Unified creative catalog: run .\build-creatives.ps1 after dropping new files in assets/creatives/.
-      Order: 12 FRESH multi-format creatives FIRST (diagonal 16:9 sweep: LEFT -> CENTER -> RIGHT),
-      followed by 18 classic 3:4 creatives in alternating light/dark rhythm.
-    */
-    const creatives = [
-      /* === FRESH BATCH (TOP ROWS) === */
-      { slug:'gaming-club',       w:1024, h:571,  fmt:'16:9', orient:'wide',     cat:'tech', glow:'255,68,90',   brand:'CYBER CLUB',        niche:'Компьютерный клуб',   desc:'Эмоция командной ночи, железо RTX 5090 / 360 Гц и бесплатный первый час снимают барьер первого визита.' },
-      { slug:'buket-60min',       w:1024, h:1024, fmt:'1:1',  orient:'square',   cat:'life', glow:'58,120,255',  brand:'ЦВЕТЫ ЗА 60 МИН',   niche:'Доставка цветов',     desc:'Яркий контраст коралловых пионов на синем фоне и гарантия «фото до доставки» убирают страх онлайн-заказа.' },
-      { slug:'kuhni-pod-klyuch',  w:1024, h:1024, fmt:'1:1',  orient:'square',   cat:'auto', glow:'234,166,104', brand:'КУХНИ ПОД КЛЮЧ',    niche:'Мебель и ремонт',     desc:'Тёплый интерьер с мраморным островом и фиксация цены в договоре закрывают главную боль — скрытые доплаты.' },
-      { slug:'krossovki',         w:1024, h:1024, fmt:'1:1',  orient:'square',   cat:'life', glow:'198,240,46',  brand:'SNEAKER CLEAN',     niche:'Химчистка обуви',     desc:'Разрез «до / после» прямо на одном кроссовке за полсекунды доказывает результат лучше любых отзывов.' },
-
-      { slug:'ryby-bolshe-risa',  w:1024, h:1024, fmt:'1:1',  orient:'square',   cat:'food', glow:'46,226,212',  brand:'ДОСТАВКА РОЛЛОВ',   niche:'Доставка еды',        desc:'Дерзкий заголовок «Рыбы больше, чем риса», аппетитный крупный план и скидка −30% мгновенно выделяются в ленте.' },
-      { slug:'ribay-steakhouse',  w:1024, h:571,  fmt:'16:9', orient:'wide',     cat:'food', glow:'242,134,82',  brand:'СТЕЙК-ХАУС',        niche:'Ресторан',            desc:'Живой пар, прожарка Medium Rare и пятничный триггер «Пятница заслужила настоящий рибай» продают вечер целиком.' },
-      { slug:'tort',              w:1024, h:1024, fmt:'1:1',  orient:'square',   cat:'food', glow:'232,96,118',  brand:'КОНДИТЕРСКАЯ',      niche:'Торты на заказ',      desc:'Разрез с ягодной начинкой на глубоком бордовом фоне и доставка день в день работают на импульсный заказ.' },
-      { slug:'pc-purple',         w:1024, h:1024, fmt:'1:1',  orient:'square',   cat:'tech', glow:'188,68,255',  brand:'CUSTOM PC',         niche:'Сборка ПК',           desc:'Удар по боли «Хватит играть на минималках», плашка 4K · 240 FPS и неоновая водянка сразу цепляют геймеров.' },
-
-      { slug:'dom-45dney',        w:1024, h:1024, fmt:'1:1',  orient:'square',   cat:'auto', glow:'120,174,242', brand:'МОДУЛЬНЫЕ ДОМА',    niche:'Строительство',       desc:'Срок 45 дней вместо долгостроя, прозрачная цена от 3,9 млн ₽ и уютный свет барнхауса в лесу.' },
-      { slug:'barbershop',        w:1024, h:1024, fmt:'1:1',  orient:'square',   cat:'med',  glow:'234,154,94',  brand:'BARBERSHOP',        niche:'Барбершоп',           desc:'Практичное обещание «стрижка, которая лежит без укладки», чистый фейд и скидка −25% на первый визит.' },
-      { slug:'pc-green',          w:764,  h:1024, fmt:'3:4',  orient:'portrait', cat:'tech', glow:'110,236,70',  brand:'CUSTOM PC · PRO',   niche:'Сборка ПК',           desc:'Конкретика доверия для высокого чека: RTX 5090, гарантия 3 года и обязательный 24-часовой стресс-тест.' },
-      { slug:'ramen-rolly-dark',  w:1024, h:571,  fmt:'16:9', orient:'wide',     cat:'food', glow:'244,106,52',  brand:'РАМЕН И РОЛЛЫ',     niche:'Доставка еды',        desc:'Обещание «привезём кипящим за 30 минут», бесплатная доставка и −30% на первый заказ закрывают все возражения.' },
-
-      /* === CLASSIC 3:4 COLLECTION (ROWS BELOW) === */
-      { slug:'monolith-studio',   w:764,  h:1024, fmt:'3:4',  orient:'portrait', cat:'life', glow:'226,226,220', brand:'MONOLITH STUDIO',   niche:'Одежда',              desc:'Лупа на фактуре шерсти мериноса и бесплатная примерка перед оплатой убирают риск онлайн-покупки.' },
-      { slug:'werk-detailing',    w:764,  h:1024, fmt:'3:4',  orient:'portrait', cat:'auto', glow:'238,72,64',   brand:'WERK DETAILING',    niche:'Автодетейлинг',       desc:'Процесс оклейки плёнкой XPEL крупным планом подтверждает работу без стыков и 10-летнюю гарантию.' },
-      { slug:'the-fluent',        w:764,  h:1024, fmt:'3:4',  orient:'portrait', cat:'life', glow:'230,184,172', brand:'THE FLUENT',        niche:'Английский B1–C1',    desc:'Контраст неловкой фразы и уверенной речи на Live Call попадает точно в боль рабочих созвонов.' },
-      { slug:'kala-villas',       w:764,  h:1024, fmt:'3:4',  orient:'portrait', cat:'auto', glow:'64,212,186',  brand:'KALA VILLAS',       niche:'Виллы · Бали',        desc:'Контраст «Москва −15° → Бали +30°» в формате посадочного билета и вид на инфинити-бассейн мгновенно продают побег из зимы.' },
-      { slug:'aura-audio',        w:764,  h:1024, fmt:'3:4',  orient:'portrait', cat:'tech', glow:'114,188,242', brand:'AURA AUDIO',        niche:'Электроника',         desc:'Тумблер шумоподавления −45 дБ на фоне ночного трафика визуально объясняет главную фишку за полсекунды.' },
-      { slug:'nude-lab',          w:764,  h:1024, fmt:'3:4',  orient:'portrait', cat:'med',  glow:'234,200,162', brand:'NUDE LAB',          niche:'Косметика',           desc:'Рейтинг 4.9 по 1 420 отзывам, текстура сыворотки крупным планом и скидка на быструю доставку.' },
-      { slug:'blanc-dental',      w:764,  h:1024, fmt:'3:4',  orient:'portrait', cat:'med',  glow:'110,232,180', brand:'BLANC DENTAL',      niche:'Стоматология',        desc:'Ювелирная подача прозрачных элайнеров с бесплатным 3D-прогнозом улыбки снимает страх заметных брекетов.' },
-
-      { slug:'marina-crest',      w:764,  h:1024, fmt:'3:4',  orient:'portrait', cat:'auto', glow:'74,148,246',  brand:'MARINA CREST',      niche:'Недвижимость · Дубай',desc:'Вход от $51 000, рассрочка 0% и доходность до 12% в USD считываются за секунду на фоне вида на марину.' },
-      { slug:'base-club',         w:764,  h:1024, fmt:'3:4',  orient:'portrait', cat:'life', glow:'68,112,248',  brand:'BASE CLUB',         niche:'Онлайн-фитнес',       desc:'Гиря рядом с шампанским и круассаном за секунду объясняет формат тренировок без жёстких диет.' },
-      { slug:'forno-express',     w:764,  h:1024, fmt:'3:4',  orient:'portrait', cat:'food', glow:'238,124,72',  brand:'FORNO EXPRESS',     niche:'Доставка еды',        desc:'Тянущаяся буррата, доставка за 35 минут и скидка −25% по промокоду работают на мгновенный заказ.' },
-      { slug:'klinika-vera',      w:764,  h:1024, fmt:'3:4',  orient:'portrait', cat:'med',  glow:'234,178,142', brand:'КЛИНИКА VERA',      niche:'Аппаратный уход',     desc:'Чистый портрет без ретуши доказывает результат BBL Hero и ведёт на запись без реабилитации.' },
-      { slug:'shift-design',      w:764,  h:1024, fmt:'3:4',  orient:'portrait', cat:'life', glow:'238,172,82',  brand:'SHIFT',             niche:'Школа UX/UI',         desc:'Три готовых мобильных кейса в рамке Figma показывают конкретный результат за 4 месяца обучения.' },
-      { slug:'synth-lab',         w:764,  h:1024, fmt:'3:4',  orient:'portrait', cat:'life', glow:'194,234,56',  brand:'SYNTH LAB',         niche:'AI-буткемп',          desc:'Схема автоматизации из 5 рабочих AI-систем делает сложный продукт понятным и практичным за секунду.' },
-
-      { slug:'forma-studio',      w:764,  h:1024, fmt:'3:4',  orient:'portrait', cat:'life', glow:'234,194,150', brand:'FORMA STUDIO',      niche:'Студия пилатеса',     desc:'Локация в 4 минутах от метро, формат мини-групп и пробное занятие за 1 900 ₽ дают лёгкий первый шаг.' },
-      { slug:'bavaria-tech',      w:764,  h:1024, fmt:'3:4',  orient:'portrait', cat:'auto', glow:'246,178,42',  brand:'BAVARIA TECH',      niche:'Автосервис',          desc:'Диагностика по 42 пунктам с фотоотчётом и сметой заранее снимает страх навязанного ремонта.' },
-      { slug:'kontur-clinic',     w:764,  h:1024, fmt:'3:4',  orient:'portrait', cat:'med',  glow:'234,152,106', brand:'KONTUR CLINIC',     niche:'Косметология',        desc:'Визуальные линии подтяжки SMAS на живом портрете показывают эффект лифтинга за 1 визит без операции.' },
-      { slug:'andaman-residences',w:764,  h:1024, fmt:'3:4',  orient:'portrait', cat:'auto', glow:'124,172,242', brand:'ANDAMAN RESIDENCES',niche:'Виллы · Пхукет',      desc:'Ограничение в 4 свободные виллы на январь и тёплый кадр бассейна продают состояние отдыха, а не метры.' },
-      { slug:'muse-color-lab',    w:764,  h:1024, fmt:'3:4',  orient:'portrait', cat:'med',  glow:'234,204,172', brand:'MUSE COLOR LAB',    niche:'Салон красоты',       desc:'Живой кадр естественного Airtouch с фиксированной ценой от 11 900 ₽ и быстрым расчётом по фото.' },
-      { slug:'medliniya',         w:764,  h:1024, fmt:'3:4',  orient:'portrait', cat:'med',  glow:'228,180,148', brand:'МЕДЛИНИЯ',          niche:'Медицина',            desc:'Состав чек-апа, длительность 3 часа и честная цена 8 900 ₽ сразу закрывают все вопросы перед записью.' }
-    ];
-
-    /* 1. Compute dynamic Art-Director Glow Card Table for current viewport width */
-    const vw = this.state.vw || 1440;
-    const isMob = vw <= 640;
-    const isTab = vw > 640 && vw <= 1080;
-    const mode = isMob ? 'mob' : (isTab ? 'tab' : 'desk');
-    const wallPad = isMob ? 40 : (isTab ? 72 : 96);
-    const wallW = Math.min(1336, Math.max(272, vw - wallPad));
-    const wallGap = isMob ? 10 : (isTab ? 14 : 18);
-    const rowGap = isMob ? 18 : (isTab ? 26 : 36);
-    const targetH = isMob ? 190 : (isTab ? 228 : 266);
-    const heroTiles = this.packJustifiedRows(creatives, wallW, wallGap, rowGap, targetH, mode);
-    const heroWallStyle = `max-width:1368px;`;
-
-    /* 2. Adaptive Lightbox Modal styles (wide stacked vs square/vertical split + color-matched glow) */
-    const isModalWide = this.state.modalOrient === 'wide';
-    const mw = this.state.modalW || 764;
-    const mh = this.state.modalH || 1024;
-    const mg = this.state.modalGlow || '255,255,255';
-    const modalBoxStyle = `position:relative;width:100%;max-width:${isModalWide ? 920 : 880}px;max-height:92dvh;overflow-y:auto;border-radius:28px;background:#121215;border:1px solid rgba(${mg},0.28);padding:24px;box-shadow:0 0 88px -22px rgba(${mg},0.34),0 36px 96px rgba(0,0,0,0.9);`;
-    const modalFrameStyle = `border-radius:16px;padding:3px;background:linear-gradient(155deg,rgba(255,255,255,0.22),rgba(14,14,18,0.96) 45%,rgba(${mg},0.42));box-shadow:0 0 42px -12px rgba(${mg},0.36),0 18px 44px rgba(0,0,0,0.72);`;
-    const modalGridStyle = isModalWide ? 'grid-template-columns:1fr;gap:20px;' : '';
-    const mSlug = this.state.modalSlug;
-    const modalBaseSet = mSlug
-      ? `image-set(url('assets/creatives/thumbs/${mSlug}-sm.jpg?v=hq') 1x,url('assets/creatives/thumbs/${mSlug}-md.jpg?v=hq') 1.5x,url('assets/creatives/thumbs/${mSlug}-md.jpg?v=hq') 2x,url('assets/creatives/thumbs/${mSlug}-hd.jpg?v=hq') 3x)`
-      : 'none';
-    const modalStageStyle = `position:relative;width:100%;aspect-ratio:${mw}/${mh};max-height:${isModalWide ? '62dvh' : '74dvh'};border-radius:13px;overflow:hidden;background:#08080a;`;
-    const modalBaseStyle = mSlug
-      ? `position:absolute;inset:0;background-image:${modalBaseSet};background-position:center;background-size:contain;background-repeat:no-repeat;`
-      : 'position:absolute;inset:0;';
-    const modalHiStyle = (this.state.modalImg && this.state.modalHiReady)
-      ? `position:absolute;inset:0;background-image:url('${this.state.modalImg}');background-position:center;background-size:contain;background-repeat:no-repeat;opacity:1;transition:opacity .12s ease;`
-      : 'position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .12s ease;';
-
     return {
-      heroTiles, heroWallStyle,
-      modalBoxStyle, modalFrameStyle, modalGridStyle, modalStageStyle, modalBaseStyle, modalHiStyle,
       menuOpen: this.state.menuOpen,
-      modalOpen: this.state.modalOpen,
-      modalBrand: this.state.modalBrand,
-      modalNiche: this.state.modalNiche,
-      modalDesc: this.state.modalDesc,
-      modalFmt: this.state.modalFmt,
-      orderSimilar: () => this.openTelegram('Привет! Понравился макет «' + this.state.modalBrand + '» (' + this.state.modalNiche + ', формат ' + this.state.modalFmt + ') — хочу обсудить серию креативов в таком стиле под свой проект.'),
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
       closeMenu: () => this.setState({ menuOpen: false }),
-      closeModal: () => this.setState({ modalOpen: false }),
-      stopProp: (e) => { if (e && e.stopPropagation) e.stopPropagation(); },
       navHome: () => this.scrollToId('top'),
-      navWorks: () => this.scrollToId('hero-mosaic'),
       navLogic: () => this.scrollToId('logic'),
       navPricing: () => this.scrollToId('pricing'),
       navProcess: () => this.scrollToId('process'),
