@@ -16,9 +16,6 @@
 <link rel="preload" as="script" href="https://unpkg.com/react@18.3.1/umd/react.production.min.js" integrity="sha384-DGyLxAyjq0f9SPpVevD6IgztCFlnMF6oW/XQGmfe+IsZ8TqEiDrcHkMLKI6fiB/Z" crossorigin="anonymous">
 <link rel="preload" as="script" href="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" integrity="sha384-gTGxhz21lVGYNMcdJOyq01Edg0jhn/c22nsx0kyqP0TxaV5WVdsSH1fSDUf5YJj1" crossorigin="anonymous">
 <link rel="preload" as="image" href="assets/logo.svg?v=4" fetchpriority="high">
-<link rel="preload" as="image" imagesrcset="assets/hero/hero-3-scroll-md.jpg?v=3 1x, assets/hero/hero-3-scroll-hd.jpg?v=3 1.5x, assets/hero/hero-3-scroll-hd.jpg?v=3 2x" fetchpriority="high">
-<link rel="preload" as="image" imagesrcset="assets/hero/hero-1-direction-md.jpg?v=3 1x, assets/hero/hero-1-direction-hd.jpg?v=3 1.5x, assets/hero/hero-1-direction-hd.jpg?v=3 2x" fetchpriority="high">
-<link rel="preload" as="image" imagesrcset="assets/hero/hero-2-brands-md.jpg?v=3 1x, assets/hero/hero-2-brands-hd.jpg?v=3 1.5x, assets/hero/hero-2-brands-hd.jpg?v=3 2x" fetchpriority="high">
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&display=swap"></noscript>
 <script src="./support.js"></script>
@@ -120,36 +117,34 @@
     }
     .btn-secondary:hover{background:rgba(255,255,255,0.13);border-color:rgba(255,255,255,0.24);}
 
-    /* Hero Stage & Clean 1-2-3 Triptych (level, zero glow, ~2% corner radius) */
-    #top{position:relative;overflow:hidden;--mx:50%;--my:20%;}
+    /* Hero Stage & Seamless Full-Bleed Cinema Loop (zero box edges, dissolves into #000) */
+    #top{position:relative;overflow:hidden;background:#000000;--mx:50%;--my:18%;}
     .hero-spotlight{
       position:absolute;inset:0;pointer-events:none;z-index:0;
-      background:radial-gradient(680px circle at var(--mx) var(--my),rgba(255,255,255,0.06) 0%,rgba(255,255,255,0.018) 36%,rgba(0,0,0,0) 72%);
+      background:radial-gradient(640px circle at var(--mx) var(--my),rgba(255,255,255,0.048) 0%,rgba(255,255,255,0.014) 36%,rgba(0,0,0,0) 72%);
       will-change:background;
     }
-    #top > .wrap{position:relative;z-index:1;}
-    .hero-triptych{
-      display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
-      gap:clamp(10px,1.8vw,22px);
-      max-width:1160px;margin:38px auto 0;padding:0 clamp(16px,4vw,40px);
+    #top > .wrap{position:relative;z-index:3;}
+    .hero-cinema{
       position:relative;z-index:1;
+      width:100%;max-width:1440px;
+      margin:-18px auto 0;
+      height:clamp(300px,37vw,515px);
+      overflow:hidden;background:#000000;
+      pointer-events:none;
     }
-    .hero-poster{
-      position:relative;display:block;
-      aspect-ratio:818/1024;width:100%;
-      border-radius:clamp(4px,0.7vw,8px);
-      overflow:hidden;background:#08080a;
-      border:1px solid rgba(255,255,255,0.09);
-      transition:transform .34s cubic-bezier(.22,1,.36,1),border-color .24s ease;
+    .hero-video{
+      display:block;width:100%;height:100%;
+      object-fit:cover;object-position:50% 54%;
+      opacity:0;
+      transition:opacity .7s cubic-bezier(.22,1,.36,1);
     }
-    .hero-poster img{
-      display:block;width:100%;height:100%;object-fit:cover;
-    }
-    @media (hover:hover){
-      .hero-poster:hover{
-        transform:translateY(-4px);
-        border-color:rgba(255,255,255,0.24);
-      }
+    .hero-video.is-ready{opacity:1;}
+    .hero-cinema::after{
+      content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
+      background:
+        linear-gradient(180deg,#000000 0%,rgba(0,0,0,0.52) 10%,rgba(0,0,0,0) 27%,rgba(0,0,0,0) 76%,rgba(0,0,0,0.72) 93%,#000000 100%),
+        linear-gradient(90deg,#000000 0%,rgba(0,0,0,0) 11%,rgba(0,0,0,0) 89%,#000000 100%);
     }
     .nav-link-a{
       color:var(--txt-soft);font-family:var(--sf);font-size:13px;font-weight:400;
@@ -198,7 +193,9 @@
     }
 
     @media (max-width:640px){
-      .hero-triptych{gap:8px !important;margin-top:28px !important;padding:0 16px !important;}
+      #top{padding-top:88px !important;}
+      .hero-cinema{margin-top:8px !important;height:280px !important;}
+      .hero-video{object-position:56% 54% !important;}
       .bento-2{grid-template-columns:1fr !important;}
       .hero-btns{flex-direction:column !important;width:100% !important;max-width:320px;margin-left:auto;margin-right:auto;}
       .hero-btns button,.hero-btns a{width:100% !important;}
@@ -243,15 +240,15 @@
     </div>
   </sc-if>
 
-  <!-- HERO: Apple Pro Space Black Triptych (3 Brand Posters 1-2-3, level, zero glow, ~2% radius) -->
-  <section id="top" data-screen-label="Hero" style="padding:78px 0 76px;background:radial-gradient(60% 42% at 50% 10%,rgba(255,255,255,0.032) 0%,rgba(0,0,0,0) 72%);">
+  <!-- HERO: Apple Pro Space Black Cinema Stage with Seamless Fluted-Glass Light Loop -->
+  <section id="top" data-screen-label="Hero" style="padding:100px 0 0;background:#000000;">
     <div class="hero-spotlight" aria-hidden="true"></div>
     <div class="wrap" style="text-align:center;">
-      <p class="eyebrow enter-1" style="margin:0 0 10px;">Студия рекламного дизайна</p>
-      <h1 class="title-grad enter-2" style="margin:0 auto 14px;max-width:960px;font-size:clamp(32px,4.2vw,54px);font-weight:600;letter-spacing:-0.032em;line-height:1.06;">
+      <p class="eyebrow enter-1" style="margin:0 0 12px;">Студия рекламного дизайна</p>
+      <h1 class="title-grad enter-2" style="margin:0 auto 16px;max-width:1040px;font-size:clamp(34px,4.5vw,58px);font-weight:600;letter-spacing:-0.033em;line-height:1.05;">
         Рекламные креативы,<br>которые невозможно игнорировать.
       </h1>
-      <p class="enter-3" style="margin:0 auto 24px;max-width:560px;font-size:clamp(15px,1.2vw,17.5px);line-height:1.48;color:var(--txt-muted);font-weight:400;letter-spacing:-0.01em;">
+      <p class="enter-3" style="margin:0 auto 28px;max-width:560px;font-size:clamp(15px,1.22vw,17.5px);line-height:1.48;color:var(--txt-muted);font-weight:400;letter-spacing:-0.01em;">
         Продающие макеты для бизнеса, таргетологов и команд трафика. Запуск новой серии за 48 часов.
       </p>
       <div class="hero-btns enter-3" style="display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;">
@@ -260,21 +257,9 @@
       </div>
     </div>
 
-    <!-- 3 SIGNATURE STUDIO POSTERS IN ONE CLEAN HORIZONTAL ROW (1 - 2 - 3) -->
-    <div class="hero-triptych enter-4">
-      <div class="hero-poster">
-        <img src="assets/hero/hero-3-scroll-md.jpg?v=3" srcset="assets/hero/hero-3-scroll-md.jpg?v=3 1x, assets/hero/hero-3-scroll-hd.jpg?v=3 1.5x, assets/hero/hero-3-scroll-hd.jpg?v=3 2x" alt="PEACH — Дизайн, который не пролистать" width="818" height="1024" fetchpriority="high" decoding="async">
-      </div>
-      <div class="hero-poster">
-        <img src="assets/hero/hero-1-direction-md.jpg?v=3" srcset="assets/hero/hero-1-direction-md.jpg?v=3 1x, assets/hero/hero-1-direction-hd.jpg?v=3 1.5x, assets/hero/hero-1-direction-hd.jpg?v=3 2x" alt="PEACH — Арт-продакшн и дирекшн" width="818" height="1024" fetchpriority="high" decoding="async">
-      </div>
-      <div class="hero-poster">
-        <img src="assets/hero/hero-2-brands-md.jpg?v=3" srcset="assets/hero/hero-2-brands-md.jpg?v=3 1x, assets/hero/hero-2-brands-hd.jpg?v=3 1.5x, assets/hero/hero-2-brands-hd.jpg?v=3 2x" alt="PEACH — Визуал для знаковых брендов" width="818" height="1024" fetchpriority="high" decoding="async">
-      </div>
-    </div>
-
-    <div class="wrap enter-4" style="text-align:center;margin-top:28px;">
-      <a href="/works" class="btn-secondary" style="text-decoration:none;padding:12px 26px;font-size:14.5px;">Открыть все примеры · RU / EN</a>
+    <!-- SEAMLESS 5S FLUTED-GLASS LIGHT-WAVE LOOP (DISSOLVES INTO #000 ON ALL 4 EDGES) -->
+    <div class="hero-cinema enter-4" aria-hidden="true">
+      <video id="hero-loop" class="hero-video" src="assets/hero/hero-fluted-glass.mp4?v=1" autoplay muted loop playsinline preload="auto"></video>
     </div>
   </section>
 
@@ -502,6 +487,35 @@ class Component extends DCLogic {
       const hashId = window.location.hash.replace(/^#/, '');
       if (hashId) setTimeout(() => this.scrollToId(hashId), 120);
     }
+    /* Ensure reliable silent autoplay across Chrome/Safari/iOS + pause offscreen */
+    if (typeof window !== 'undefined') {
+      setTimeout(() => {
+        const v = document.getElementById('hero-loop');
+        if (!v) return;
+        v.muted = true;
+        v.defaultMuted = true;
+        v.playsInline = true;
+        const revealVid = () => v.classList.add('is-ready');
+        if (v.readyState >= 2) revealVid();
+        else v.addEventListener('loadeddata', revealVid, { once: true });
+        const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!reduced) {
+          const tryPlay = () => {
+            const p = v.play();
+            if (p && typeof p.catch === 'function') p.catch(() => {});
+          };
+          tryPlay();
+          if (typeof IntersectionObserver !== 'undefined') {
+            this._vidIo = new IntersectionObserver((entries) => {
+              const vis = entries[0] && entries[0].isIntersecting;
+              if (vis) tryPlay();
+              else if (!v.paused) v.pause();
+            }, { threshold: 0.05 });
+            this._vidIo.observe(v);
+          }
+        }
+      }, 40);
+    }
     if (typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(pointer: fine)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       setTimeout(() => {
         const hero = document.getElementById('top');
@@ -555,6 +569,7 @@ class Component extends DCLogic {
   }
   componentWillUnmount() {
     if (this._io) this._io.disconnect();
+    if (this._vidIo) this._vidIo.disconnect();
     if (this._heroEl && this._heroMove) {
       this._heroEl.removeEventListener('mousemove', this._heroMove);
       this._heroEl.removeEventListener('mouseleave', this._heroLeave);
