@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Примеры работ — PEACH Studio</title>
-<meta name="description" content="Примеры рекламных креативов студии PEACH — RU и EN макеты в форматах 16:9, 1:1 и 3:4. Запуск новой серии за 48 часов.">
+<meta name="description" content="Примеры рекламных креативов студии PEACH — RU и EN макеты в форматах 4:5, 3:4, 1:1 и 16:9. Запуск новой серии за 48 часов.">
 <meta name="theme-color" content="#000000">
 <style>html,body{margin:0;padding:0;background:#000;color:#f5f5f7}x-dc{display:none!important}</style>
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=3">
@@ -28,7 +28,7 @@
 <x-dc>
 <helmet>
   <title>Примеры работ — PEACH Studio</title>
-  <meta name="description" content="Примеры рекламных креативов студии PEACH — RU и EN макеты в форматах 16:9, 1:1 и 3:4.">
+  <meta name="description" content="Примеры рекламных креативов студии PEACH — RU и EN макеты в форматах 4:5, 3:4, 1:1 и 16:9.">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=3">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=3">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=3">
@@ -232,8 +232,8 @@
       <h1 class="title-grad enter-2" style="margin:0 auto 12px;max-width:760px;font-size:clamp(30px,4vw,48px);font-weight:600;letter-spacing:-0.03em;line-height:1.08;">
         Примеры рекламных креативов
       </h1>
-      <p class="enter-2" style="margin:0 auto 24px;max-width:520px;font-size:clamp(15px,1.2vw,17px);line-height:1.48;color:var(--txt-muted);">
-        Статичные макеты для трафика в форматах 16:9, 1:1 и 3:4. Нажмите на любой креатив, чтобы открыть целиком.
+      <p class="enter-2" style="margin:0 auto 24px;max-width:540px;font-size:clamp(15px,1.2vw,17px);line-height:1.48;color:var(--txt-muted);">
+        Статичные макеты для трафика в форматах 4:5, 3:4, 1:1 и 16:9. Нажмите на любой креатив, чтобы открыть целиком.
       </p>
 
       <div class="lang-switch enter-3" role="tablist" aria-label="Язык креативов">
@@ -406,26 +406,43 @@ class Component extends DCLogic {
       };
       window.addEventListener('keydown', this._onKeyDown);
 
-      /* 2-stage lazy-loading for offscreen cards */
+      /* 2-stage lazy-loading for offscreen cards (safe across RU/EN tab DOM reuse) */
       const applyBg = (imgEl) => {
-        if (!imgEl || imgEl.getAttribute('data-loaded') === '1') return;
+        if (!imgEl) return;
         const bg = imgEl.getAttribute('data-bg');
-        if (!bg) return;
+        if (!bg || imgEl.getAttribute('data-loaded-bg') === bg) return;
         imgEl.style.backgroundImage = bg;
         if (!imgEl.style.backgroundImage) {
           const fb = imgEl.getAttribute('data-fb');
           if (fb) imgEl.style.backgroundImage = `url('${fb}')`;
         }
-        imgEl.setAttribute('data-loaded', '1');
+        imgEl.setAttribute('data-loaded-bg', bg);
       };
       const mountLazyObserver = (margin) => {
         if (this._lazyIo) this._lazyIo.disconnect();
         const grid = document.getElementById('works-grid');
         if (!grid) return;
-        const targets = grid.querySelectorAll('.w-img[data-bg]:not([data-loaded="1"])');
-        if (!targets.length) return;
+        const imgs = grid.querySelectorAll('.w-img');
+        const pending = [];
+        for (let i = 0; i < imgs.length; i++) {
+          const el = imgs[i];
+          const bg = el.getAttribute('data-bg');
+          const loadedBg = el.getAttribute('data-loaded-bg');
+          if (!bg) {
+            if (loadedBg) el.removeAttribute('data-loaded-bg');
+            continue;
+          }
+          if (loadedBg !== bg) {
+            if (loadedBg) {
+              el.style.backgroundImage = '';
+              el.removeAttribute('data-loaded-bg');
+            }
+            pending.push(el);
+          }
+        }
+        if (!pending.length) return;
         if (typeof IntersectionObserver === 'undefined') {
-          targets.forEach(applyBg);
+          pending.forEach(applyBg);
           return;
         }
         this._lazyIo = new IntersectionObserver((entries) => {
@@ -437,8 +454,8 @@ class Component extends DCLogic {
             }
           }
         }, { rootMargin: margin });
-        targets.forEach((el) => {
-          if (el.getAttribute('data-bg')) this._lazyIo.observe(el);
+        pending.forEach((el) => {
+          this._lazyIo.observe(el);
         });
       };
       this._lazyWide = false;
@@ -713,8 +730,25 @@ class Component extends DCLogic {
       { slug:'medliniya',         w:764,  h:1024, fmt:'3:4',  orient:'portrait', brand:'МЕДЛИНИЯ',          niche:'Медицина',            desc:'Состав чек-апа, длительность 3 часа и честная цена 8 900 ₽ сразу закрывают все вопросы перед записью.' }
     ];
 
-    /* EN creatives catalog (ready for adding English ad creatives — drop into assets/creatives/ and add entries here) */
-    const enCreatives = [];
+    /* EN creatives catalog (14 English 4:5 creatives for US / EU / Tier-1 traffic) */
+    const enCreatives = [
+      { slug:'rolls-royce-spectre', w:818, h:1024, fmt:'4:5', orient:'portrait', brand:'PRIVATE FLEET',     niche:'Премиум-автопрокат',     desc:'Заголовок «Own the Room Before You Walk In», подача Rolls-Royce Spectre к трапу и отелю и закрытая регистрация продают статус с первого взгляда.' },
+      { slug:'uji-matcha',          w:818, h:1024, fmt:'4:5', orient:'portrait', brand:'UJI MATCHA',        niche:'Напитки · D2C',          desc:'Контраст цены ($1.60 вместо $8 в кофейне), тёплая фактура камня и свежий лёд с матчей первого сбора сразу закрывают рациональный барьер.' },
+      { slug:'crispy-burger',       w:818, h:1024, fmt:'4:5', orient:'portrait', brand:'DRY-AGED BURGER',   niche:'Ресторан · HoReCa',      desc:'Плотный красный кафель, живой кадр двойного смэш-бургера в руке и маркер «Open til 2AM» работают на импульсный аппетит.' },
+      { slug:'yacht-miami',         w:818, h:1024, fmt:'4:5', orient:'portrait', brand:'MIAMI DAY YACHT',   niche:'Аренда яхт · Майами',    desc:'Провокация «Skip the Beach Club Crowd», аэросъёмка 68-футовой итальянской яхты и капитан с экипажем продают приватный день в море.' },
+      { slug:'anc-headphones',      w:818, h:1024, fmt:'4:5', orient:'portrait', brand:'ANC STUDIO',        niche:'Аудио и гаджеты',        desc:'Плашка шумоподавления −48 дБ, тезис «Mute the Entire Cabin» и 30-дневный тест в перелётах снимают все сомнения перед покупкой.' },
+
+      { slug:'no-3pm-crash',        w:818, h:1024, fmt:'4:5', orient:'portrait', brand:'ZERO CRASH',        niche:'Напитки · D2C',          desc:'Сочный коралловый фон, динамика брызг со льдом и фокус на конкретной боли «No 3PM Crash» без сахара моментально останавливают скролл.' },
+      { slug:'unplug-cabin',        w:818, h:1024, fmt:'4:5', orient:'portrait', brand:'PACIFIC A-FRAME',   niche:'Загородный отдых',       desc:'Контрастное обещание «Unplug for 48 Hours», кедровая купель в хвойном лесу и отсутствие скрытых сборов за уборку ведут к мгновенной брони.' },
+      { slug:'hot-honey-burger',    w:818, h:1024, fmt:'4:5', orient:'portrait', brand:'HOT HONEY BURGER',  niche:'Ресторан · HoReCa',      desc:'Насыщенный жёлтый фон, графичная типографика «Heat You Can Actually Taste» и тройной бургер с халапеньо выделяются в любой ленте.' },
+      { slug:'sedona-sanctuary',    w:818, h:1024, fmt:'4:5', orient:'portrait', brand:'SEDONA SANCTUARY',  niche:'Бутик-отель · США',      desc:'Сумеречный свет красных скал Седоны, лимит в 12 гостей и формат all-inclusive продают тишину и уединение вместо сухих номеров.' },
+      { slug:'amalfi-sanctuary',    w:818, h:1024, fmt:'4:5', orient:'portrait', brand:'AMALFI SANCTUARY',  niche:'Бутик-отель · Италия',   desc:'Заголовок «Leave the Calendar on Read», приватный выход к морю и бонусы прямого бронирования мгновенно переключают в режим отпуска.' },
+
+      { slug:'soho-loft',           w:818, h:1024, fmt:'4:5', orient:'portrait', brand:'SOHO RESIDENCES',   niche:'Аренда жилья · NYC',     desc:'Обещание «Move In With One Suitcase», солнечный лофт в Сохо и Вильямсбурге от 30 ночей и аренда без комиссии брокера закрывают главную боль переезда.' },
+      { slug:'nitro-cold-brew',     w:818, h:1024, fmt:'4:5', orient:'portrait', brand:'NITRO COLD BREW',   niche:'Кофе · D2C',             desc:'Бархатная текстура азотного колд-брю в гранёном стакане, 220 мг кофеина и «Zero bitterness» бьют точно в аудиторию ценителей вкуса.' },
+      { slug:'blood-orange-spritz', w:818, h:1024, fmt:'4:5', orient:'portrait', brand:'BOTANICAL SPRITZ',  niche:'Напитки · 0.0% ABV',     desc:'Тёплый солнечный свет на штукатурке, рубиновый спритц и сильный хук «All the Buzz. Zero Hangover» идеально продают безалкогольную альтернативу.' },
+      { slug:'wagyu-burger',        w:818, h:1024, fmt:'4:5', orient:'portrait', brand:'A5 WAGYU BURGER',   niche:'Ресторан · Fine Dining', desc:'Камерный ресторанный свет, мраморная прожарка 100% A5 Wagyu с выдержанным грюйером и чёрным трюфелем переводят бургер в категорию fine dining.' }
+    ];
 
     const activeList = this.state.lang === 'en' ? enCreatives : ruCreatives;
     const vw = this.state.vw || 1440;
@@ -723,7 +757,7 @@ class Component extends DCLogic {
     const wallPad = isMob ? 32 : 64;
     const wallW = Math.min(1336, Math.max(280, vw - wallPad));
     const wallGap = isMob ? 8 : (isTab ? 10 : 14);
-    const targetH = isMob ? 195 : (isTab ? 235 : 272);
+    const targetH = isMob ? 195 : (isTab ? 235 : (this.state.lang === 'en' ? 308 : 272));
     const tiles = activeList.length ? this.packJustifiedRows(activeList, wallW, wallGap, targetH, isMob) : [];
 
     const isModalWide = this.state.modalOrient === 'wide';

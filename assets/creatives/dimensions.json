@@ -1,5 +1,27 @@
 ﻿[
     {
+        "slug":  "amalfi-sanctuary",
+        "file":  "amalfi-sanctuary.jpg",
+        "w":  818,
+        "h":  1024,
+        "fmt":  "3:4",
+        "orient":  "portrait",
+        "sm":  "340x426",
+        "md":  "560x701",
+        "hd":  "818x1024"
+    },
+    {
+        "slug":  "anc-headphones",
+        "file":  "anc-headphones.jpg",
+        "w":  818,
+        "h":  1024,
+        "fmt":  "3:4",
+        "orient":  "portrait",
+        "sm":  "340x426",
+        "md":  "560x701",
+        "hd":  "818x1024"
+    },
+    {
         "slug":  "andaman-residences",
         "file":  "andaman-residences.jpg",
         "w":  764,
@@ -66,6 +88,17 @@
         "hd":  "764x1024"
     },
     {
+        "slug":  "blood-orange-spritz",
+        "file":  "blood-orange-spritz.jpg",
+        "w":  818,
+        "h":  1024,
+        "fmt":  "3:4",
+        "orient":  "portrait",
+        "sm":  "340x426",
+        "md":  "560x701",
+        "hd":  "818x1024"
+    },
+    {
         "slug":  "buket-60min",
         "file":  "buket-60min.jpg",
         "w":  1024,
@@ -75,6 +108,17 @@
         "sm":  "440x440",
         "md":  "720x720",
         "hd":  "1024x1024"
+    },
+    {
+        "slug":  "crispy-burger",
+        "file":  "crispy-burger.jpg",
+        "w":  818,
+        "h":  1024,
+        "fmt":  "3:4",
+        "orient":  "portrait",
+        "sm":  "340x426",
+        "md":  "560x701",
+        "hd":  "818x1024"
     },
     {
         "slug":  "dom-45dney",
@@ -119,6 +163,17 @@
         "sm":  "680x379",
         "md":  "1024x571",
         "hd":  "1024x571"
+    },
+    {
+        "slug":  "hot-honey-burger",
+        "file":  "hot-honey-burger.jpg",
+        "w":  818,
+        "h":  1024,
+        "fmt":  "3:4",
+        "orient":  "portrait",
+        "sm":  "340x426",
+        "md":  "560x701",
+        "hd":  "818x1024"
     },
     {
         "slug":  "kala-villas",
@@ -220,6 +275,28 @@
         "hd":  "764x1024"
     },
     {
+        "slug":  "nitro-cold-brew",
+        "file":  "nitro-cold-brew.jpg",
+        "w":  818,
+        "h":  1024,
+        "fmt":  "3:4",
+        "orient":  "portrait",
+        "sm":  "340x426",
+        "md":  "560x701",
+        "hd":  "818x1024"
+    },
+    {
+        "slug":  "no-3pm-crash",
+        "file":  "no-3pm-crash.jpg",
+        "w":  818,
+        "h":  1024,
+        "fmt":  "3:4",
+        "orient":  "portrait",
+        "sm":  "340x426",
+        "md":  "560x701",
+        "hd":  "818x1024"
+    },
+    {
         "slug":  "nude-lab",
         "file":  "nude-lab.jpg",
         "w":  764,
@@ -275,6 +352,17 @@
         "hd":  "1024x571"
     },
     {
+        "slug":  "rolls-royce-spectre",
+        "file":  "rolls-royce-spectre.jpg",
+        "w":  818,
+        "h":  1024,
+        "fmt":  "3:4",
+        "orient":  "portrait",
+        "sm":  "340x426",
+        "md":  "560x701",
+        "hd":  "818x1024"
+    },
+    {
         "slug":  "ryby-bolshe-risa",
         "file":  "ryby-bolshe-risa.jpg",
         "w":  1024,
@@ -286,6 +374,17 @@
         "hd":  "1024x1024"
     },
     {
+        "slug":  "sedona-sanctuary",
+        "file":  "sedona-sanctuary.jpg",
+        "w":  818,
+        "h":  1024,
+        "fmt":  "3:4",
+        "orient":  "portrait",
+        "sm":  "340x426",
+        "md":  "560x701",
+        "hd":  "818x1024"
+    },
+    {
         "slug":  "shift-design",
         "file":  "shift-design.jpg",
         "w":  764,
@@ -295,6 +394,17 @@
         "sm":  "340x456",
         "md":  "560x751",
         "hd":  "764x1024"
+    },
+    {
+        "slug":  "soho-loft",
+        "file":  "soho-loft.jpg",
+        "w":  818,
+        "h":  1024,
+        "fmt":  "3:4",
+        "orient":  "portrait",
+        "sm":  "340x426",
+        "md":  "560x701",
+        "hd":  "818x1024"
     },
     {
         "slug":  "synth-lab",
@@ -330,6 +440,39 @@
         "hd":  "1024x1024"
     },
     {
+        "slug":  "uji-matcha",
+        "file":  "uji-matcha.jpg",
+        "w":  818,
+        "h":  1024,
+        "fmt":  "3:4",
+        "orient":  "portrait",
+        "sm":  "340x426",
+        "md":  "560x701",
+        "hd":  "818x1024"
+    },
+    {
+        "slug":  "unplug-cabin",
+        "file":  "unplug-cabin.jpg",
+        "w":  818,
+        "h":  1024,
+        "fmt":  "3:4",
+        "orient":  "portrait",
+        "sm":  "340x426",
+        "md":  "560x701",
+        "hd":  "818x1024"
+    },
+    {
+        "slug":  "wagyu-burger",
+        "file":  "wagyu-burger.jpg",
+        "w":  818,
+        "h":  1024,
+        "fmt":  "3:4",
+        "orient":  "portrait",
+        "sm":  "340x426",
+        "md":  "560x701",
+        "hd":  "818x1024"
+    },
+    {
         "slug":  "werk-detailing",
         "file":  "werk-detailing.jpg",
         "w":  764,
@@ -339,5 +482,16 @@
         "sm":  "340x456",
         "md":  "560x751",
         "hd":  "764x1024"
+    },
+    {
+        "slug":  "yacht-miami",
+        "file":  "yacht-miami.jpg",
+        "w":  818,
+        "h":  1024,
+        "fmt":  "3:4",
+        "orient":  "portrait",
+        "sm":  "340x426",
+        "md":  "560x701",
+        "hd":  "818x1024"
     }
 ]
