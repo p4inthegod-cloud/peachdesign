@@ -171,6 +171,48 @@
     }
 
     .modal-split{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;}
+
+    /* Two-Contact Studio Cards & Contact Modal */
+    @keyframes sheetFade{from{opacity:0}to{opacity:1}}
+    @keyframes sheetPop{from{opacity:0;transform:translateY(14px) scale(0.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+    .contact-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;text-align:left;}
+    .contact-card{
+      background:rgba(255,255,255,0.035);
+      border:1px solid rgba(255,255,255,0.10);
+      border-radius:20px;padding:24px 22px;
+      display:flex;flex-direction:column;justify-content:space-between;gap:20px;
+      transition:background .25s ease,border-color .25s ease,transform .28s cubic-bezier(.22,1,.36,1);
+    }
+    .contact-card:hover{
+      background:rgba(255,255,255,0.055);
+      border-color:rgba(255,255,255,0.22);
+      transform:translateY(-2px);
+    }
+    .contact-role{
+      display:flex;align-items:center;justify-content:space-between;gap:8px;
+      margin-bottom:10px;
+    }
+    .contact-channel{
+      padding:3px 10px;border-radius:980px;font-size:11.5px;font-weight:500;
+      background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.10);color:#f5f5f7;
+      white-space:nowrap;
+    }
+    .sheet-backdrop{
+      position:fixed;inset:0;z-index:110;
+      background:rgba(0,0,0,0.86);
+      backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
+      display:flex;align-items:center;justify-content:center;padding:20px;
+      animation:sheetFade .22s ease both;
+    }
+    .sheet-panel{
+      position:relative;width:100%;max-width:650px;max-height:92dvh;overflow-y:auto;
+      border-radius:26px;background:#111114;
+      border:1px solid rgba(255,255,255,0.14);
+      padding:clamp(24px,4vw,34px);
+      box-shadow:0 36px 96px rgba(0,0,0,0.88),inset 0 1px 0 rgba(255,255,255,0.06);
+      animation:sheetPop .32s cubic-bezier(.16,1,.3,1) both;
+    }
+
     .footer-cols{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:32px;padding-bottom:40px;border-bottom:1px solid var(--line);}
 
     @media (max-width:920px){
@@ -186,10 +228,12 @@
       .brand-logo{height:42px !important;}
       .w-tile{border-radius:5px !important;}
       .lang-btn{padding:8px 15px !important;font-size:13.5px !important;}
+      .contact-grid{grid-template-columns:1fr !important;gap:12px !important;}
+      .contact-card{padding:20px 18px !important;gap:16px !important;}
     }
     @media (prefers-reduced-motion:reduce){
-      .enter-1,.enter-2,.enter-3{animation:none !important;}
-      .w-tile{transition:none !important;}
+      .enter-1,.enter-2,.enter-3,.sheet-backdrop,.sheet-panel{animation:none !important;}
+      .w-tile,.contact-card{transition:none !important;}
     }
   </style>
 </helmet>
@@ -207,7 +251,7 @@
         <a href="/#process" class="nav-link-a">Процесс</a>
       </nav>
 
-      <button class="desk-tg-btn" onClick="{{ contact }}" style="background:#f5f5f7;color:#000;border:none;border-radius:980px;cursor:pointer;font-family:var(--sf);font-size:13px;font-weight:500;padding:7px 16px;transition:background .2s ease;" style-hover="background:#ffffff">Telegram</button>
+      <button class="desk-tg-btn" onClick="{{ openContact }}" style="background:#f5f5f7;color:#000;border:none;border-radius:980px;cursor:pointer;font-family:var(--sf);font-size:13px;font-weight:500;padding:7px 16px;transition:background .2s ease;" style-hover="background:#ffffff">Связаться</button>
 
       <button class="mob-menu-btn" onClick="{{ toggleMenu }}" style="align-items:center;gap:8px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.14);border-radius:980px;cursor:pointer;color:#f5f5f7;font-family:var(--sf);font-size:13px;font-weight:500;padding:6px 14px;">Меню</button>
     </div>
@@ -221,7 +265,10 @@
       <button onClick="{{ closeMenu }}" style="background:none;border:none;cursor:pointer;color:#ffffff;font-family:var(--sf);font-size:28px;font-weight:600;letter-spacing:-0.02em;padding:4px 0;">Примеры работ</button>
       <a href="/#pricing" style="text-decoration:none;color:#f5f5f7;font-family:var(--sf);font-size:28px;font-weight:600;letter-spacing:-0.02em;padding:4px 0;">Форматы и цены</a>
       <a href="/#process" style="text-decoration:none;color:#f5f5f7;font-family:var(--sf);font-size:28px;font-weight:600;letter-spacing:-0.02em;padding:4px 0;">Процесс</a>
-      <button onClick="{{ contact }}" class="btn-primary" style="margin-top:20px;width:100%;">Написать в Telegram</button>
+      <div style="margin-top:20px;width:100%;display:flex;flex-direction:column;gap:10px;">
+        <button onClick="{{ contactArtDirector }}" class="btn-primary" style="width:100%;">Арт-директор · Telegram</button>
+        <button onClick="{{ contactManager }}" class="btn-secondary" style="width:100%;">Менеджер · WhatsApp</button>
+      </div>
     </div>
   </sc-if>
 
@@ -291,11 +338,11 @@
         <h2 class="title-grad" style="margin:0 auto 14px;max-width:560px;font-size:clamp(26px,3.6vw,40px);font-weight:600;letter-spacing:-0.028em;line-height:1.1;">
           Нужны креативы в таком же уровне под ваш проект?
         </h2>
-        <p style="margin:0 auto 26px;max-width:480px;font-size:16px;line-height:1.5;color:var(--txt-muted);">
-          Делаем макеты на RU и EN под нужный формат (9:16, 4:5, 1:1 или 16:9). Напишите в Telegram — ответим в течение часа.
+        <p style="margin:0 auto 26px;max-width:500px;font-size:16px;line-height:1.5;color:var(--txt-muted);">
+          Делаем макеты на RU и EN под нужный формат (9:16, 4:5, 1:1 или 16:9). Выберите удобный контакт — ответим в течение часа.
         </p>
         <div style="display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;">
-          <button class="btn-primary" onClick="{{ contact }}">Написать в Telegram</button>
+          <button class="btn-primary" onClick="{{ openContact }}">Связаться со студией</button>
           <a href="/#pricing" class="btn-secondary" style="text-decoration:none;">Форматы и цены</a>
         </div>
       </div>
@@ -319,8 +366,8 @@
         </div>
         <div style="display:flex;flex-direction:column;gap:10px;">
           <span style="font-size:12px;font-weight:500;color:var(--txt-soft);margin-bottom:2px;">Контакты</span>
-          <button onClick="{{ contact }}" style="text-align:left;background:none;border:none;cursor:pointer;color:var(--txt-muted);font-family:var(--sf);font-size:13px;padding:0;" style-hover="color:#ffffff">Telegram</button>
-          <a href="https://wa.me/15878835749" target="_blank" rel="noopener noreferrer" style="color:var(--txt-muted);font-size:13px;text-decoration:none;" style-hover="color:#ffffff">WhatsApp · +1 (587) 883-5749</a>
+          <button onClick="{{ contactArtDirector }}" style="text-align:left;background:none;border:none;cursor:pointer;color:var(--txt-muted);font-family:var(--sf);font-size:13px;padding:0;" style-hover="color:#ffffff">Арт-директор · Telegram</button>
+          <a href="https://wa.me/15878835749" target="_blank" rel="noopener noreferrer" style="color:var(--txt-muted);font-size:13px;text-decoration:none;" style-hover="color:#ffffff">Менеджер · WhatsApp (+1 587 883-5749)</a>
         </div>
       </div>
       <div style="padding-top:24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--txt-muted);">
@@ -364,12 +411,51 @@
     </div>
   </sc-if>
 
+  <!-- TWO-CONTACT STUDIO MODAL (Art Director in Telegram / Manager in WhatsApp) -->
+  <sc-if value="{{ contactOpen }}" hint-placeholder-val="{{ false }}">
+    <div class="sheet-backdrop" onClick="{{ closeContact }}">
+      <div class="sheet-panel" onClick="{{ stopProp }}">
+        <button onClick="{{ closeContact }}" aria-label="Закрыть" style="position:absolute;top:16px;right:16px;width:34px;height:34px;border-radius:99px;background:rgba(255,255,255,0.09);border:none;color:#f5f5f7;font-size:20px;line-height:1;cursor:pointer;">×</button>
+        <p class="eyebrow" style="margin:0 0 6px;">{{ contactEyebrow }}</p>
+        <h3 style="margin:0 0 8px;font-size:clamp(22px,2.8vw,28px);font-weight:600;letter-spacing:-0.025em;line-height:1.15;color:#f5f5f7;padding-right:32px;">{{ contactTitle }}</h3>
+        <p style="margin:0 0 22px;font-size:14.5px;line-height:1.5;color:var(--txt-muted);">Выберите, с кем удобнее начать диалог — контекст запроса подставится в сообщение автоматически.</p>
+        <div class="contact-grid">
+          <div class="contact-card">
+            <div>
+              <div class="contact-role">
+                <span style="font-size:18px;font-weight:600;letter-spacing:-0.02em;color:#f5f5f7;">Арт-директор</span>
+                <span class="contact-channel">Telegram</span>
+              </div>
+              <p style="margin:0;font-size:13.5px;line-height:1.5;color:var(--txt-muted);">Визуальная концепция, заходы под нишу и обсуждение нестандартных задач напрямую.</p>
+            </div>
+            <button class="btn-primary" onClick="{{ sendArtDirector }}" style="width:100%;padding:12px 18px;font-size:14px;">Написать в Telegram</button>
+          </div>
+          <div class="contact-card">
+            <div>
+              <div class="contact-role">
+                <span style="font-size:18px;font-weight:600;letter-spacing:-0.02em;color:#f5f5f7;">Менеджер</span>
+                <span class="contact-channel">WhatsApp</span>
+              </div>
+              <p style="margin:0;font-size:13.5px;line-height:1.5;color:var(--txt-muted);">Бриф, расчёт сроков и стоимости, подбор пакета и быстрый запуск в работу.</p>
+              <p style="margin:8px 0 0;font-size:12px;color:var(--txt-soft);">+1 (587) 883-5749</p>
+            </div>
+            <button class="btn-secondary" onClick="{{ sendManager }}" style="width:100%;padding:12px 18px;font-size:14px;">Написать в WhatsApp</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:900}}">
 class Component extends DCLogic {
   state = {
     menuOpen: false,
+    contactOpen: false,
+    contactEyebrow: 'Связь со студией',
+    contactTitle: 'С кем удобнее связаться?',
+    contactMsg: 'Привет! Хочу обсудить рекламные креативы для своего проекта.',
     lang: (typeof window !== 'undefined' && window.location && /[?&]lang=en(?:&|$)/i.test(window.location.search)) ? 'en' : 'ru',
     vw: (typeof window !== 'undefined' && window.innerWidth) ? window.innerWidth : 1440,
     modalOpen: false,
@@ -402,7 +488,11 @@ class Component extends DCLogic {
       }, 60);
 
       this._onKeyDown = (e) => {
-        if (e && e.key === 'Escape' && this.state.modalOpen) this.setState({ modalOpen: false });
+        if (e && e.key === 'Escape') {
+          if (this.state.contactOpen) this.setState({ contactOpen: false });
+          else if (this.state.modalOpen) this.setState({ modalOpen: false });
+          else if (this.state.menuOpen) this.setState({ menuOpen: false });
+        }
       };
       window.addEventListener('keydown', this._onKeyDown);
 
@@ -537,6 +627,21 @@ class Component extends DCLogic {
     const base = 'https://t.me/d4nelss';
     const url = text ? base + '?text=' + encodeURIComponent(text) : base;
     window.open(url, '_blank', 'noopener,noreferrer');
+  }
+  openWhatsApp(text) {
+    const base = 'https://wa.me/15878835749';
+    const url = text ? base + '?text=' + encodeURIComponent(text) : base;
+    window.open(url, '_blank', 'noopener,noreferrer');
+  }
+  openContactModal(eyebrow, title, msg) {
+    this.setState({
+      menuOpen: false,
+      modalOpen: false,
+      contactOpen: true,
+      contactEyebrow: eyebrow || 'Связь со студией',
+      contactTitle: title || 'С кем удобнее связаться?',
+      contactMsg: msg || 'Привет! Хочу обсудить рекламные креативы для своего проекта.'
+    });
   }
   getModalHiUrl(slug, orient) {
     if (orient === 'wide') return 'assets/creatives/thumbs/' + slug + '-md.jpg?v=hq';
@@ -790,6 +895,9 @@ class Component extends DCLogic {
       selectEn: () => this.setLang('en'),
       modalBoxStyle, modalGridStyle, modalStageStyle, modalBaseStyle, modalHiStyle,
       menuOpen: this.state.menuOpen,
+      contactOpen: this.state.contactOpen,
+      contactEyebrow: this.state.contactEyebrow,
+      contactTitle: this.state.contactTitle,
       modalOpen: this.state.modalOpen,
       modalBrand: this.state.modalBrand,
       modalNiche: this.state.modalNiche,
@@ -797,11 +905,16 @@ class Component extends DCLogic {
       modalFmt: this.state.modalFmt,
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
       closeMenu: () => this.setState({ menuOpen: false }),
+      closeContact: () => this.setState({ contactOpen: false }),
       closeModal: () => this.setState({ modalOpen: false }),
       stopProp: (e) => { if (e && e.stopPropagation) e.stopPropagation(); },
-      contact: () => this.openTelegram('Привет! Хочу обсудить рекламные креативы для своего проекта.'),
-      orderEn: () => this.openTelegram('Привет! Интересуют EN-креативы под зарубежный трафик — пришлите, пожалуйста, актуальные примеры.'),
-      orderSimilar: () => this.openTelegram('Привет! Понравился макет «' + this.state.modalBrand + '» (' + this.state.modalNiche + ', формат ' + this.state.modalFmt + ') — хочу обсудить серию креативов в таком стиле под свой проект.')
+      openContact: () => this.openContactModal('Связь со студией', 'С кем удобнее связаться?', 'Привет! Хочу обсудить рекламные креативы для своего проекта.'),
+      contactArtDirector: () => { if (this.state.menuOpen) this.setState({ menuOpen: false }); this.openTelegram('Привет! Хочу обсудить рекламные креативы для своего проекта.'); },
+      contactManager: () => { if (this.state.menuOpen) this.setState({ menuOpen: false }); this.openWhatsApp('Привет! Хочу обсудить рекламные креативы для своего проекта.'); },
+      sendArtDirector: () => { this.setState({ contactOpen: false }); this.openTelegram(this.state.contactMsg); },
+      sendManager: () => { this.setState({ contactOpen: false }); this.openWhatsApp(this.state.contactMsg); },
+      orderEn: () => this.openContactModal('EN-креативы', 'Запрос примеров под зарубежный трафик', 'Привет! Интересуют EN-креативы под зарубежный трафик — пришлите, пожалуйста, актуальные примеры.'),
+      orderSimilar: () => this.openContactModal('Похожий стиль', this.state.modalBrand + ' · ' + this.state.modalFmt, 'Привет! Понравился макет «' + this.state.modalBrand + '» (' + this.state.modalNiche + ', формат ' + this.state.modalFmt + ') — хочу обсудить серию креативов в таком стиле под свой проект.')
     };
   }
 }
