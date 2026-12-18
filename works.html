@@ -264,7 +264,7 @@
   <section style="padding:4px 0 72px;">
     <div class="wrap-wall">
       <div id="works-grid" class="works-grid">
-        <sc-for list="{{ tiles }}" as="tile" hint-placeholder-count="21">
+        <sc-for list="{{ tiles }}" as="tile" hint-placeholder-count="20">
           <div class="w-tile" data-hd="{{ tile.hdUrl }}" onClick="{{ tile.onClick }}" title="{{ tile.title }}" style="{{ tile.boxStyle }}">
             <div class="w-img" data-bg="{{ tile.lazyBg }}" data-fb="{{ tile.fbUrl }}" style="{{ tile.imgStyle }}"></div>
           </div>
@@ -729,31 +729,29 @@ class Component extends DCLogic {
   }
 
   renderVals() {
-    /* Curated unified showcase (21 flagship creatives across 5 balanced rows: 3 + 5 + 5 + 5 + 3 on desktop) */
+    /* Curated unified showcase (20 flagship creatives across 4 mirror-balanced rows: 4 + 6 + 6 + 4 on desktop) */
     const creatives = [
       { slug:'ribay-steakhouse',    w:1024, h:571,  fmt:'16:9', orient:'wide',     brand:'СТЕЙК-ХАУС',            niche:'Ресторан',             desc:'Живой пар, прожарка Medium Rare и пятничный триггер «Пятница заслужила настоящий рибай» продают вечер целиком.' },
       { slug:'uji-matcha',          w:818,  h:1024, fmt:'4:5',  orient:'portrait', brand:'UJI MATCHA',            niche:'Напитки · D2C',        desc:'Контраст цены ($1.60 вместо $8 в кофейне), тёплая фактура камня и свежий лёд с матчей первого сбора сразу закрывают рациональный барьер.' },
       { slug:'krossovki',           w:1024, h:1024, fmt:'1:1',  orient:'square',   brand:'SNEAKER CLEAN',         niche:'Химчистка обуви',      desc:'Разрез «до / после» прямо на одном кроссовке за полсекунды доказывает результат лучше любых отзывов.' },
+      { slug:'hot-honey-burger',    w:818,  h:1024, fmt:'4:5',  orient:'portrait', brand:'HOT HONEY BURGER',      niche:'Ресторан · HoReCa',    desc:'Насыщенный жёлтый фон, графичная типографика «Heat You Can Actually Taste» и тройной бургер с халапеньо выделяются в любой ленте.' },
 
       { slug:'avtopodbor-140',      w:768,  h:1024, fmt:'3:4',  orient:'portrait', brand:'АВТОПОДБОР',            niche:'Проверка авто',        desc:'Экран толщиномера «485 μm · ШПАКЛЁВКА» прямо на капоте и проверка по 140 пунктам мгновенно бьют в страх купить битую машину.' },
       { slug:'ortoped-podushka',    w:818,  h:1024, fmt:'4:5',  orient:'portrait', brand:'ПОДУШКА С ПАМЯТЬЮ',     niche:'Товары для сна',       desc:'Тактильный кадр с эффектом памяти, гарантия 5 лет и яркий бейдж «Тест 30 ночей» с возвратом денег полностью снимают риск покупки.' },
       { slug:'banya-drova',         w:768,  h:1024, fmt:'3:4',  orient:'portrait', brand:'ЗАКРЫТАЯ БАНЯ',         niche:'Загородный отдых',     desc:'Медный ковш, пар от раскалённых камней и тихий тезис «Баня, где слышно только треск дров» продают приватный отдых без чужих компаний.' },
       { slug:'audit-kvartiry',      w:818,  h:1024, fmt:'4:5',  orient:'portrait', brand:'ЮРИДИЧЕСКИЙ АУДИТ',     niche:'Недвижимость · Право', desc:'Сильный контраст глубокого синего фона, папки со штампом «0 РИСКОВ» и проверки по 37 базам за 24 часа закрывает страх сделки.' },
       { slug:'sport-massazh',       w:818,  h:1024, fmt:'4:5',  orient:'portrait', brand:'СТУДИЯ МАССАЖА',        niche:'Массаж и тело',        desc:'Тёплый живой кадр проработки плеч, точная боль «Снимем каменный спазм с шеи за один сеанс» и локация в 4 минутах от метро.' },
-
-      { slug:'hot-honey-burger',    w:818,  h:1024, fmt:'4:5',  orient:'portrait', brand:'HOT HONEY BURGER',      niche:'Ресторан · HoReCa',    desc:'Насыщенный жёлтый фон, графичная типографика «Heat You Can Actually Taste» и тройной бургер с халапеньо выделяются в любой ленте.' },
       { slug:'dostavka-kitay',      w:818,  h:1024, fmt:'4:5',  orient:'portrait', brand:'КАРГО · КИТАЙ',         niche:'Логистика · B2B',      desc:'Метафора надёжности через стальной контейнер и жёлтый замок «14 ДНЕЙ», страховка 100% груза и полный пакет документов.' },
-      { slug:'vetklinika-15min',    w:818,  h:1024, fmt:'4:5',  orient:'portrait', brand:'ВЕТКЛИНИКА 24/7',       niche:'Ветеринария',          desc:'Спокойный портрет золотистого ретривера рядом с анализатором «15 МИН» сразу снимает тревогу владельца за скорость диагностики.' },
-      { slug:'blanc-dental',        w:764,  h:1024, fmt:'3:4',  orient:'portrait', brand:'BLANC DENTAL',          niche:'Стоматология',         desc:'Ювелирная подача прозрачных элайнеров с бесплатным 3D-прогнозом улыбки снимает страх заметных брекетов.' },
-      { slug:'amalfi-sanctuary',    w:818,  h:1024, fmt:'4:5',  orient:'portrait', brand:'AMALFI SANCTUARY',      niche:'Бутик-отель · Италия', desc:'Заголовок «Leave the Calendar on Read», приватный выход к морю и бонусы прямого бронирования мгновенно переключают в режим отпуска.' },
 
+      { slug:'vetklinika-15min',    w:818,  h:1024, fmt:'4:5',  orient:'portrait', brand:'ВЕТКЛИНИКА 24/7',       niche:'Ветеринария',          desc:'Спокойный портрет золотистого ретривера рядом с анализатором «15 МИН» сразу снимает тревогу владельца за скорость диагностики.' },
       { slug:'shumoizolyatsiya',    w:818,  h:1024, fmt:'4:5',  orient:'portrait', brand:'ШУМОИЗОЛЯЦИЯ АВТО',     niche:'Автосервис · СПб',     desc:'Наглядный сплит двери «ДО · 72 дБ» и «ПОСЛЕ · 54 дБ» с шумомером и фотоотчётом сборки доказывает снижение шума до 42% за 1 день.' },
       { slug:'kofe-utrom',          w:768,  h:1024, fmt:'3:4',  orient:'portrait', brand:'КОФЕЙНЯ',               niche:'Кофе и выпечка',       desc:'Утренний солнечный свет на камне, свежий круассан с фисташкой, дерзкий хук про горелый кофе и оффер «Утром 2-й кофе — 0 ₽».' },
       { slug:'yacht-miami',         w:818,  h:1024, fmt:'4:5',  orient:'portrait', brand:'MIAMI DAY YACHT',       niche:'Аренда яхт · Майами',  desc:'Провокация «Skip the Beach Club Crowd», аэросъёмка 68-футовой итальянской яхты и капитан с экипажем продают приватный день в море.' },
       { slug:'remont-bez-doplat',   w:768,  h:1024, fmt:'3:4',  orient:'portrait', brand:'РЕМОНТ ПОД КЛЮЧ',       niche:'Ремонт и отделка',     desc:'Планшет со штампом «0 ₽ ДОПЛАТ», образцы дуба, травертина и латуни и фиксация цены до старта за 90 дней снимают главный страх ремонта.' },
-      { slug:'blood-orange-spritz', w:818,  h:1024, fmt:'4:5',  orient:'portrait', brand:'BOTANICAL SPRITZ',      niche:'Напитки · 0.0% ABV',   desc:'Тёплый солнечный свет на штукатурке, рубиновый спритц и сильный хук «All the Buzz. Zero Hangover» идеально продают безалкогольную альтернативу.' },
+      { slug:'amalfi-sanctuary',    w:818,  h:1024, fmt:'4:5',  orient:'portrait', brand:'AMALFI SANCTUARY',      niche:'Бутик-отель · Италия', desc:'Заголовок «Leave the Calendar on Read», приватный выход к морю и бонусы прямого бронирования мгновенно переключают в режим отпуска.' },
 
       { slug:'nitro-cold-brew',     w:818,  h:1024, fmt:'4:5',  orient:'portrait', brand:'NITRO COLD BREW',       niche:'Кофе · D2C',           desc:'Бархатная текстура азотного колд-брю в гранёном стакане, 220 мг кофеина и «Zero bitterness» бьют точно в аудиторию ценителей вкуса.' },
+      { slug:'blood-orange-spritz', w:818,  h:1024, fmt:'4:5',  orient:'portrait', brand:'BOTANICAL SPRITZ',      niche:'Напитки · 0.0% ABV',   desc:'Тёплый солнечный свет на штукатурке, рубиновый спритц и сильный хук «All the Buzz. Zero Hangover» идеально продают безалкогольную альтернативу.' },
       { slug:'dom-45dney',          w:1024, h:1024, fmt:'1:1',  orient:'square',   brand:'МОДУЛЬНЫЕ ДОМА',        niche:'Строительство',        desc:'Срок 45 дней вместо долгостроя, прозрачная цена от 3,9 млн ₽ и уютный свет барнхауса в лесу.' },
       { slug:'ramen-rolly-dark',    w:1024, h:571,  fmt:'16:9', orient:'wide',     brand:'РАМЕН И РОЛЛЫ',         niche:'Доставка еды',         desc:'Обещание «привезём кипящим за 30 минут», бесплатная доставка и −30% на первый заказ закрывают все возражения.' }
     ];
@@ -764,7 +762,7 @@ class Component extends DCLogic {
     const wallPad = isMob ? 32 : 64;
     const wallW = Math.min(1336, Math.max(280, vw - wallPad));
     const wallGap = isMob ? 8 : (isTab ? 10 : 14);
-    const targetH = isMob ? 195 : (isTab ? 235 : Math.round(wallW * 0.256));
+    const targetH = isMob ? 195 : (isTab ? 235 : Math.round(wallW * 0.212));
     const tiles = this.packJustifiedRows(creatives, wallW, wallGap, targetH, isMob);
 
     const isModalWide = this.state.modalOrient === 'wide';
