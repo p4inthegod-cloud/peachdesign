@@ -303,7 +303,7 @@
     <div class="wrap-wall">
       <sc-if value="{{ showGrid }}" hint-placeholder-val="{{ true }}">
         <div id="works-grid" class="works-grid">
-          <sc-for list="{{ tiles }}" as="tile" hint-placeholder-count="31">
+          <sc-for list="{{ tiles }}" as="tile" hint-placeholder-count="17">
             <div class="w-tile" data-hd="{{ tile.hdUrl }}" onClick="{{ tile.onClick }}" title="{{ tile.title }}" style="{{ tile.boxStyle }}">
               <div class="w-img" data-bg="{{ tile.lazyBg }}" data-fb="{{ tile.fbUrl }}" style="{{ tile.imgStyle }}"></div>
             </div>
@@ -795,7 +795,7 @@ class Component extends DCLogic {
   }
 
   renderVals() {
-    /* RU creatives catalog (31 works: 12 fresh multi-format + 19 classic 3:4) */
+    /* RU creatives catalog (17 works: 12 fresh multi-format + Kala Villas + 4 curated best 3:4) */
     const ruCreatives = [
       { slug:'gaming-club',       w:1024, h:571,  fmt:'16:9', orient:'wide',     brand:'CYBER CLUB',        niche:'Компьютерный клуб',   desc:'Эмоция командной ночи, железо RTX 5090 / 360 Гц и бесплатный первый час снимают барьер первого визита.' },
       { slug:'buket-60min',       w:1024, h:1024, fmt:'1:1',  orient:'square',   brand:'ЦВЕТЫ ЗА 60 МИН',   niche:'Доставка цветов',     desc:'Яркий контраст коралловых пионов на синем фоне и гарантия «фото до доставки» убирают страх онлайн-заказа.' },
@@ -812,27 +812,11 @@ class Component extends DCLogic {
       { slug:'pc-green',          w:764,  h:1024, fmt:'3:4',  orient:'portrait', brand:'CUSTOM PC · PRO',   niche:'Сборка ПК',           desc:'Конкретика доверия для высокого чека: RTX 5090, гарантия 3 года и обязательный 24-часовой стресс-тест.' },
       { slug:'ramen-rolly-dark',  w:1024, h:571,  fmt:'16:9', orient:'wide',     brand:'РАМЕН И РОЛЛЫ',     niche:'Доставка еды',        desc:'Обещание «привезём кипящим за 30 минут», бесплатная доставка и −30% на первый заказ закрывают все возражения.' },
 
-      { slug:'monolith-studio',   w:764,  h:1024, fmt:'3:4',  orient:'portrait', brand:'MONOLITH STUDIO',   niche:'Одежда',              desc:'Лупа на фактуре шерсти мериноса и бесплатная примерка перед оплатой убирают риск онлайн-покупки.' },
       { slug:'werk-detailing',    w:764,  h:1024, fmt:'3:4',  orient:'portrait', brand:'WERK DETAILING',    niche:'Автодетейлинг',       desc:'Процесс оклейки плёнкой XPEL крупным планом подтверждает работу без стыков и 10-летнюю гарантию.' },
-      { slug:'the-fluent',        w:764,  h:1024, fmt:'3:4',  orient:'portrait', brand:'THE FLUENT',        niche:'Английский B1–C1',    desc:'Контраст неловкой фразы и уверенной речи на Live Call попадает точно в боль рабочих созвонов.' },
-      { slug:'kala-villas',       w:764,  h:1024, fmt:'3:4',  orient:'portrait', brand:'KALA VILLAS',       niche:'Виллы · Бали',        desc:'Контраст «Москва −15° → Бали +30°» в формате посадочного билета и вид на инфинити-бассейн мгновенно продают побег из зимы.' },
-      { slug:'aura-audio',        w:764,  h:1024, fmt:'3:4',  orient:'portrait', brand:'AURA AUDIO',        niche:'Электроника',         desc:'Тумблер шумоподавления −45 дБ на фоне ночного трафика визуально объясняет главную фишку за полсекунды.' },
-      { slug:'nude-lab',          w:764,  h:1024, fmt:'3:4',  orient:'portrait', brand:'NUDE LAB',          niche:'Косметика',           desc:'Рейтинг 4.9 по 1 420 отзывам, текстура сыворотки крупным планом и скидка на быструю доставку.' },
+      { slug:'monolith-studio',   w:764,  h:1024, fmt:'3:4',  orient:'portrait', brand:'MONOLITH STUDIO',   niche:'Одежда',              desc:'Лупа на фактуре шерсти мериноса и бесплатная примерка перед оплатой убирают риск онлайн-покупки.' },
       { slug:'blanc-dental',      w:764,  h:1024, fmt:'3:4',  orient:'portrait', brand:'BLANC DENTAL',      niche:'Стоматология',        desc:'Ювелирная подача прозрачных элайнеров с бесплатным 3D-прогнозом улыбки снимает страх заметных брекетов.' },
-
-      { slug:'marina-crest',      w:764,  h:1024, fmt:'3:4',  orient:'portrait', brand:'MARINA CREST',      niche:'Недвижимость · Дубай',desc:'Вход от $51 000, рассрочка 0% и доходность до 12% в USD считываются за секунду на фоне вида на марину.' },
-      { slug:'base-club',         w:764,  h:1024, fmt:'3:4',  orient:'portrait', brand:'BASE CLUB',         niche:'Онлайн-фитнес',       desc:'Гиря рядом с шампанским и круассаном за секунду объясняет формат тренировок без жёстких диет.' },
-      { slug:'forno-express',     w:764,  h:1024, fmt:'3:4',  orient:'portrait', brand:'FORNO EXPRESS',     niche:'Доставка еды',        desc:'Тянущаяся буррата, доставка за 35 минут и скидка −25% по промокоду работают на мгновенный заказ.' },
-      { slug:'klinika-vera',      w:764,  h:1024, fmt:'3:4',  orient:'portrait', brand:'КЛИНИКА VERA',      niche:'Аппаратный уход',     desc:'Чистый портрет без ретуши доказывает результат BBL Hero и ведёт на запись без реабилитации.' },
-      { slug:'shift-design',      w:764,  h:1024, fmt:'3:4',  orient:'portrait', brand:'SHIFT',             niche:'Школа UX/UI',         desc:'Три готовых мобильных кейса в рамке Figma показывают конкретный результат за 4 месяца обучения.' },
-      { slug:'synth-lab',         w:764,  h:1024, fmt:'3:4',  orient:'portrait', brand:'SYNTH LAB',         niche:'AI-буткемп',          desc:'Схема автоматизации из 5 рабочих AI-систем делает сложный продукт понятным и практичным за секунду.' },
-
-      { slug:'forma-studio',      w:764,  h:1024, fmt:'3:4',  orient:'portrait', brand:'FORMA STUDIO',      niche:'Студия пилатеса',     desc:'Локация в 4 минутах от метро, формат мини-групп и пробное занятие за 1 900 ₽ дают лёгкий первый шаг.' },
-      { slug:'bavaria-tech',      w:764,  h:1024, fmt:'3:4',  orient:'portrait', brand:'BAVARIA TECH',      niche:'Автосервис',          desc:'Диагностика по 42 пунктам с фотоотчётом и сметой заранее снимает страх навязанного ремонта.' },
-      { slug:'kontur-clinic',     w:764,  h:1024, fmt:'3:4',  orient:'portrait', brand:'KONTUR CLINIC',     niche:'Косметология',        desc:'Визуальные линии подтяжки SMAS на живом портрете показывают эффект лифтинга за 1 визит без операции.' },
-      { slug:'andaman-residences',w:764,  h:1024, fmt:'3:4',  orient:'portrait', brand:'ANDAMAN RESIDENCES',niche:'Виллы · Пхукет',      desc:'Ограничение в 4 свободные виллы на январь и тёплый кадр бассейна продают состояние отдыха, а не метры.' },
-      { slug:'muse-color-lab',    w:764,  h:1024, fmt:'3:4',  orient:'portrait', brand:'MUSE COLOR LAB',    niche:'Салон красоты',       desc:'Живой кадр естественного Airtouch с фиксированной ценой от 11 900 ₽ и быстрым расчётом по фото.' },
-      { slug:'medliniya',         w:764,  h:1024, fmt:'3:4',  orient:'portrait', brand:'МЕДЛИНИЯ',          niche:'Медицина',            desc:'Состав чек-апа, длительность 3 часа и честная цена 8 900 ₽ сразу закрывают все вопросы перед записью.' }
+      { slug:'kala-villas',       w:764,  h:1024, fmt:'3:4',  orient:'portrait', brand:'KALA VILLAS',       niche:'Виллы · Бали',        desc:'Контраст «Москва −15° → Бали +30°» в формате посадочного билета и вид на инфинити-бассейн мгновенно продают побег из зимы.' },
+      { slug:'aura-audio',        w:764,  h:1024, fmt:'3:4',  orient:'portrait', brand:'AURA AUDIO',        niche:'Электроника',         desc:'Тумблер шумоподавления −45 дБ на фоне ночного трафика визуально объясняет главную фишку за полсекунды.' }
     ];
 
     /* EN creatives catalog (14 English 4:5 creatives for US / EU / Tier-1 traffic) */
