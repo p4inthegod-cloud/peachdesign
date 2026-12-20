@@ -1,20 +1,14 @@
 {
   "cleanUrls": true,
-  "redirects": [
-    { "source": "/", "destination": "/maintenance", "statusCode": 307 },
-    { "source": "/index.html", "destination": "/maintenance", "statusCode": 307 },
-    { "source": "/works", "destination": "/maintenance", "statusCode": 307 },
-    { "source": "/works.html", "destination": "/maintenance", "statusCode": 307 }
-  ],
   "headers": [
     {
-      "source": "/maintenance",
+      "source": "/",
       "headers": [
         { "key": "Cache-Control", "value": "no-store, max-age=0" }
       ]
     },
     {
-      "source": "/maintenance.html",
+      "source": "/works",
       "headers": [
         { "key": "Cache-Control", "value": "no-store, max-age=0" }
       ]
