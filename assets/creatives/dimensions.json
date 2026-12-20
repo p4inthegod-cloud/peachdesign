@@ -35,13 +35,13 @@
     {
         "slug":  "audit-kvartiry",
         "file":  "audit-kvartiry.jpg",
-        "w":  818,
-        "h":  1024,
+        "w":  1599,
+        "h":  2000,
         "fmt":  "3:4",
         "orient":  "portrait",
-        "sm":  "340x426",
-        "md":  "560x701",
-        "hd":  "818x1024"
+        "sm":  "340x425",
+        "md":  "560x700",
+        "hd":  "1599x2000"
     },
     {
         "slug":  "aura-audio",
@@ -57,24 +57,24 @@
     {
         "slug":  "avtopodbor-140",
         "file":  "avtopodbor-140.jpg",
-        "w":  768,
-        "h":  1024,
+        "w":  1500,
+        "h":  2000,
         "fmt":  "3:4",
         "orient":  "portrait",
         "sm":  "340x453",
         "md":  "560x747",
-        "hd":  "768x1024"
+        "hd":  "1500x2000"
     },
     {
         "slug":  "banya-drova",
         "file":  "banya-drova.jpg",
-        "w":  768,
-        "h":  1024,
+        "w":  1500,
+        "h":  2000,
         "fmt":  "3:4",
         "orient":  "portrait",
         "sm":  "340x453",
         "md":  "560x747",
-        "hd":  "768x1024"
+        "hd":  "1500x2000"
     },
     {
         "slug":  "barbershop",
@@ -167,13 +167,13 @@
     {
         "slug":  "dostavka-kitay",
         "file":  "dostavka-kitay.jpg",
-        "w":  818,
-        "h":  1024,
+        "w":  1599,
+        "h":  2000,
         "fmt":  "3:4",
         "orient":  "portrait",
-        "sm":  "340x426",
-        "md":  "560x701",
-        "hd":  "818x1024"
+        "sm":  "340x425",
+        "md":  "560x700",
+        "hd":  "1599x2000"
     },
     {
         "slug":  "forma-studio",
@@ -207,6 +207,17 @@
         "sm":  "680x379",
         "md":  "1024x571",
         "hd":  "1024x571"
+    },
+    {
+        "slug":  "goryachie-zavtraki",
+        "file":  "goryachie-zavtraki.jpg",
+        "w":  1599,
+        "h":  2000,
+        "fmt":  "3:4",
+        "orient":  "portrait",
+        "sm":  "340x425",
+        "md":  "560x700",
+        "hd":  "1599x2000"
     },
     {
         "slug":  "hot-honey-burger",
@@ -244,13 +255,13 @@
     {
         "slug":  "kofe-utrom",
         "file":  "kofe-utrom.jpg",
-        "w":  768,
-        "h":  1024,
+        "w":  1500,
+        "h":  2000,
         "fmt":  "3:4",
         "orient":  "portrait",
         "sm":  "340x453",
         "md":  "560x747",
-        "hd":  "768x1024"
+        "hd":  "1500x2000"
     },
     {
         "slug":  "kontur-clinic",
@@ -284,6 +295,17 @@
         "sm":  "440x440",
         "md":  "720x720",
         "hd":  "1024x1024"
+    },
+    {
+        "slug":  "kurtka-membrana",
+        "file":  "kurtka-membrana.jpg",
+        "w":  1599,
+        "h":  2000,
+        "fmt":  "3:4",
+        "orient":  "portrait",
+        "sm":  "340x425",
+        "md":  "560x700",
+        "hd":  "1599x2000"
     },
     {
         "slug":  "marina-crest",
@@ -365,13 +387,13 @@
     {
         "slug":  "ortoped-podushka",
         "file":  "ortoped-podushka.jpg",
-        "w":  818,
-        "h":  1024,
+        "w":  1599,
+        "h":  2000,
         "fmt":  "3:4",
         "orient":  "portrait",
-        "sm":  "340x426",
-        "md":  "560x701",
-        "hd":  "818x1024"
+        "sm":  "340x425",
+        "md":  "560x700",
+        "hd":  "1599x2000"
     },
     {
         "slug":  "pc-green",
@@ -396,6 +418,17 @@
         "hd":  "1024x1024"
     },
     {
+        "slug":  "pizza-iz-pechi",
+        "file":  "pizza-iz-pechi.jpg",
+        "w":  1599,
+        "h":  2000,
+        "fmt":  "3:4",
+        "orient":  "portrait",
+        "sm":  "340x425",
+        "md":  "560x700",
+        "hd":  "1599x2000"
+    },
+    {
         "slug":  "ramen-rolly-dark",
         "file":  "ramen-rolly-dark.jpg",
         "w":  1024,
@@ -409,13 +442,13 @@
     {
         "slug":  "remont-bez-doplat",
         "file":  "remont-bez-doplat.jpg",
-        "w":  768,
-        "h":  1024,
+        "w":  1500,
+        "h":  2000,
         "fmt":  "3:4",
         "orient":  "portrait",
         "sm":  "340x453",
         "md":  "560x747",
-        "hd":  "768x1024"
+        "hd":  "1500x2000"
     },
     {
         "slug":  "ribay-steakhouse",
@@ -475,13 +508,13 @@
     {
         "slug":  "shumoizolyatsiya",
         "file":  "shumoizolyatsiya.jpg",
-        "w":  818,
-        "h":  1024,
+        "w":  1599,
+        "h":  2000,
         "fmt":  "3:4",
         "orient":  "portrait",
-        "sm":  "340x426",
-        "md":  "560x701",
-        "hd":  "818x1024"
+        "sm":  "340x425",
+        "md":  "560x700",
+        "hd":  "1599x2000"
     },
     {
         "slug":  "soho-loft",
@@ -497,13 +530,13 @@
     {
         "slug":  "sport-massazh",
         "file":  "sport-massazh.jpg",
-        "w":  818,
-        "h":  1024,
+        "w":  1599,
+        "h":  2000,
         "fmt":  "3:4",
         "orient":  "portrait",
-        "sm":  "340x426",
-        "md":  "560x701",
-        "hd":  "818x1024"
+        "sm":  "340x425",
+        "md":  "560x700",
+        "hd":  "1599x2000"
     },
     {
         "slug":  "synth-lab",
@@ -563,13 +596,13 @@
     {
         "slug":  "vetklinika-15min",
         "file":  "vetklinika-15min.jpg",
-        "w":  818,
-        "h":  1024,
+        "w":  1599,
+        "h":  2000,
         "fmt":  "3:4",
         "orient":  "portrait",
-        "sm":  "340x426",
-        "md":  "560x701",
-        "hd":  "818x1024"
+        "sm":  "340x425",
+        "md":  "560x700",
+        "hd":  "1599x2000"
     },
     {
         "slug":  "wagyu-burger",
