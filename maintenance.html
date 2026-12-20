@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Технические работы — PEACH Studio</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#000000">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=3">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=3">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&display=swap">
+<style>
+  :root{
+    --bg:#000000;
+    --card:#111114;
+    --txt:#f5f5f7;
+    --txt-soft:#a1a1a6;
+    --txt-muted:#86868b;
+    --line:rgba(255,255,255,0.09);
+    --line-strong:rgba(255,255,255,0.14);
+    --sf:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter","Helvetica Neue",Arial,sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html,body{
+    margin:0;padding:0;min-height:100%;
+    background:var(--bg);color:var(--txt);
+    font-family:var(--sf);
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+  }
+  body{
+    min-height:100svh;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    padding:32px 20px;
+    background:
+      radial-gradient(60% 45% at 50% 0%, rgba(255,255,255,0.065) 0%, rgba(0,0,0,0) 70%),
+      #000000;
+  }
+  @keyframes pulseDot{
+    0%,100%{opacity:1;transform:scale(1);}
+    50%{opacity:0.4;transform:scale(0.82);}
+  }
+  @keyframes fadeUp{
+    from{opacity:0;transform:translateY(10px);}
+    to{opacity:1;transform:translateY(0);}
+  }
+  .stage{
+    width:100%;max-width:560px;
+    display:flex;flex-direction:column;align-items:center;
+    animation:fadeUp .42s cubic-bezier(.22,1,.36,1) both;
+  }
+  .logo{
+    display:block;height:52px;width:auto;margin-bottom:28px;
+  }
+  .card{
+    width:100%;
+    border-radius:28px;
+    background:radial-gradient(85% 95% at 50% 0%, rgba(255,255,255,0.055) 0%, rgba(17,17,20,0.96) 65%), var(--card);
+    border:1px solid var(--line-strong);
+    padding:clamp(32px,5vw,48px) clamp(22px,4.5vw,40px);
+    text-align:center;
+    box-shadow:0 32px 90px rgba(0,0,0,0.8), inset 0 1px 0 rgba(255,255,255,0.06);
+  }
+  .badge{
+    display:inline-flex;align-items:center;gap:9px;
+    padding:6px 14px;border-radius:980px;
+    background:rgba(255,255,255,0.06);
+    border:1px solid rgba(255,255,255,0.11);
+    font-size:12.5px;font-weight:500;letter-spacing:0.01em;color:var(--txt-soft);
+    margin-bottom:22px;
+  }
+  .dot{
+    width:7px;height:7px;border-radius:99px;background:#f5f5f7;
+    box-shadow:0 0 10px rgba(255,255,255,0.65);
+    animation:pulseDot 2.1s ease-in-out infinite;
+  }
+  h1{
+    margin:0 0 12px;
+    font-size:clamp(28px,4.6vw,40px);font-weight:600;
+    letter-spacing:-0.03em;line-height:1.08;
+    background:linear-gradient(180deg,#ffffff 0%,#b8b8bf 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .sub{
+    margin:0 auto 28px;max-width:410px;
+    font-size:15.5px;line-height:1.52;color:var(--txt-muted);
+  }
+  .timer-box{
+    display:inline-flex;flex-direction:column;align-items:center;gap:4px;
+    padding:14px 26px;border-radius:18px;
+    background:rgba(255,255,255,0.035);
+    border:1px solid var(--line);
+    margin-bottom:30px;
+  }
+  .timer-label{
+    font-size:11.5px;font-weight:500;letter-spacing:0.02em;color:var(--txt-muted);
+  }
+  .timer-val{
+    font-size:28px;font-weight:600;letter-spacing:-0.02em;
+    font-variant-numeric:tabular-nums;color:var(--txt);line-height:1.15;
+  }
+  .divider{
+    height:1px;width:100%;background:var(--line);margin:0 0 24px;
+  }
+  .contact-hint{
+    margin:0 0 16px;font-size:13.5px;line-height:1.45;color:var(--txt-soft);
+  }
+  .actions{
+    display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;
+  }
+  .btn-primary{
+    display:inline-flex;align-items:center;justify-content:center;
+    background:#f5f5f7;color:#000;border:none;border-radius:980px;
+    font-family:var(--sf);font-size:14px;font-weight:500;letter-spacing:-0.01em;
+    padding:12px 22px;text-decoration:none;
+    transition:background .2s ease,transform .2s ease;
+  }
+  .btn-primary:hover{background:#ffffff;transform:scale(1.015);}
+  .btn-secondary{
+    display:inline-flex;align-items:center;justify-content:center;
+    background:rgba(255,255,255,0.08);color:#f5f5f7;
+    border:1px solid rgba(255,255,255,0.14);border-radius:980px;
+    font-family:var(--sf);font-size:14px;font-weight:500;letter-spacing:-0.01em;
+    padding:12px 22px;text-decoration:none;
+    transition:background .2s ease,border-color .2s ease;
+  }
+  .btn-secondary:hover{background:rgba(255,255,255,0.14);border-color:rgba(255,255,255,0.26);}
+  .foot{
+    margin-top:24px;font-size:12px;color:var(--txt-muted);text-align:center;
+  }
+  @media (max-width:480px){
+    .actions{flex-direction:column;width:100%;}
+    .btn-primary,.btn-secondary{width:100%;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .stage,.dot{animation:none !important;}
+  }
+</style>
+</head>
+<body>
+  <main class="stage">
+    <img class="logo" src="assets/logo.svg?v=4" alt="PEACH" width="144" height="52">
+    <section class="card" aria-label="Технические работы">
+      <div class="badge"><span class="dot" aria-hidden="true"></span><span>Технические работы</span></div>
+      <h1>Сайт временно недоступен</h1>
+      <p class="sub">Проводим плановые технические работы и обновляем материалы студии. Вернёмся в течение часа.</p>
+      <div class="timer-box" aria-live="polite">
+        <span class="timer-label" id="t-label">Ориентировочно до открытия</span>
+        <span class="timer-val" id="t-val">60:00</span>
+      </div>
+      <div class="divider"></div>
+      <p class="contact-hint">Если задача срочная — мы на связи напрямую:</p>
+      <div class="actions">
+        <a class="btn-primary" href="https://t.me/d4nelss" target="_blank" rel="noopener noreferrer">Арт-директор · Telegram</a>
+        <a class="btn-secondary" href="https://wa.me/15878835749" target="_blank" rel="noopener noreferrer">Менеджер · WhatsApp</a>
+      </div>
+    </section>
+    <p class="foot">© 2026 PEACH Studio · +1 (587) 883-5749</p>
+  </main>
+  <script>
+    (function () {
+      var targetMs = Date.parse('2026-12-20T12:23:00Z');
+      var valEl = document.getElementById('t-val');
+      var lblEl = document.getElementById('t-label');
+      function pad(n) { return n < 10 ? '0' + n : String(n); }
+      function tick() {
+        var diff = Math.max(0, Math.floor((targetMs - Date.now()) / 1000));
+        if (diff <= 0) {
+          lblEl.textContent = 'Обновление почти завершено';
+          valEl.textContent = 'Скоро откроемся';
+          valEl.style.fontSize = '19px';
+          return;
+        }
+        var m = Math.floor(diff / 60);
+        var s = diff % 60;
+        valEl.textContent = pad(m) + ':' + pad(s);
+      }
+      tick();
+      setInterval(tick, 1000);
+    })();
+  </script>
+</body>
+</html>
