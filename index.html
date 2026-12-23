@@ -69,7 +69,6 @@
     .wrap{width:100%;max-width:1160px;margin:0 auto;padding:0 clamp(20px,4vw,40px);}
 
     @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
-    @keyframes pulseDot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.42;transform:scale(.82)}}
     .enter-1{animation:fadeUp .38s cubic-bezier(.22,1,.36,1) both;}
     .enter-2{animation:fadeUp .40s cubic-bezier(.22,1,.36,1) .04s both;}
     .enter-3{animation:fadeUp .42s cubic-bezier(.22,1,.36,1) .07s both;}
@@ -239,19 +238,7 @@
       padding:3px 10px;border-radius:980px;width:fit-content;
     }
 
-    /* Scarcity Bar & Pricing Value Stack */
-    .scarcity-pill{
-      display:inline-flex;align-items:center;gap:9px;
-      margin:20px auto 0;padding:8px 16px;border-radius:980px;
-      background:#ffffff;border:1px solid rgba(0,0,0,0.09);
-      box-shadow:0 4px 16px rgba(0,0,0,0.04);
-      font-size:13px;font-weight:500;color:var(--ink);line-height:1.35;
-    }
-    .scarcity-dot{
-      width:7px;height:7px;border-radius:99px;background:var(--peach-light);flex-shrink:0;
-      box-shadow:0 0 8px rgba(217,93,57,0.55);
-      animation:pulseDot 2.2s ease-in-out infinite;
-    }
+    /* Pricing Value Stack */
     .light-card{
       background:var(--light-card);border:1px solid var(--line-light);border-radius:24px;
       padding:32px 28px;display:flex;flex-direction:column;justify-content:space-between;gap:24px;
@@ -330,11 +317,10 @@
       .proof-thumb{max-width:240px;}
       .hero-btns{flex-direction:column !important;width:100% !important;max-width:340px !important;margin-left:auto !important;margin-right:auto !important;gap:10px !important;}
       .hero-btns .btn-primary,.hero-btns .btn-peach,.hero-btns .btn-secondary{width:100% !important;padding:13px 20px !important;font-size:14.5px !important;}
-      .scarcity-pill{border-radius:16px !important;text-align:left !important;padding:10px 14px !important;font-size:12.5px !important;}
     }
 
     @media (prefers-reduced-motion:reduce){
-      .enter-1,.enter-2,.enter-3,.enter-4,.scarcity-dot{animation:none !important;}
+      .enter-1,.enter-2,.enter-3,.enter-4{animation:none !important;}
       .reveal{opacity:1 !important;transform:none !important;transition:none !important;}
       .hero-card{transition:none !important;}
     }
@@ -517,13 +503,9 @@
   <!-- SEC 02: GRAND SLAM OFFER PRICING (#F5F5F7) -->
   <section id="pricing" data-screen-label="Форматы и цены" style="background:var(--light-bg);color:var(--ink);padding:108px 0;">
     <div class="wrap">
-      <div style="text-align:center;max-width:720px;margin:0 auto 44px;">
+      <div style="text-align:center;max-width:720px;margin:0 auto 48px;">
         <p style="margin:0 0 10px;font-size:13px;font-weight:500;color:var(--ink-muted);">Форматы работы</p>
         <h2 style="margin:0;font-size:clamp(30px,4vw,46px);font-weight:600;letter-spacing:-0.028em;line-height:1.08;color:var(--ink);">Готовые серии под тесты, а не макеты на развес</h2>
-        <div class="scarcity-pill">
-          <span class="scarcity-dot" aria-hidden="true"></span>
-          <span>Берём до 4 новых проектов в неделю, чтобы держать срок и авторский контроль. На эту неделю <strong style="color:var(--peach-light);font-weight:600;">свободно 2&nbsp;слота</strong></span>
-        </div>
       </div>
 
       <div class="bento-3 reveal">
