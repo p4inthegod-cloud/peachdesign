@@ -44,6 +44,8 @@
       --txt-soft:#a1a1a6;
       --line:rgba(255,255,255,0.08);
       --line-strong:rgba(255,255,255,0.14);
+      --peach:#FF8A5B;
+      --peach-hover:#FF9B72;
       --sf:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter","Helvetica Neue",Arial,sans-serif;
     }
     html,body{
@@ -102,6 +104,15 @@
       transition:background .2s ease,transform .2s ease;
     }
     .btn-primary:hover{background:#ffffff;transform:scale(1.015);}
+    .btn-peach{
+      display:inline-flex;align-items:center;justify-content:center;
+      background:var(--peach);color:#0A0A0C;border:none;border-radius:980px;
+      font-family:var(--sf);font-size:15px;font-weight:600;letter-spacing:-0.012em;
+      padding:13px 26px;cursor:pointer;text-decoration:none;
+      box-shadow:0 8px 26px rgba(255,138,91,0.22);
+      transition:background .2s ease,transform .2s ease,box-shadow .2s ease;
+    }
+    .btn-peach:hover{background:var(--peach-hover);transform:scale(1.015);box-shadow:0 12px 32px rgba(255,138,91,0.30);}
     .btn-secondary{
       display:inline-flex;align-items:center;justify-content:center;
       background:rgba(255,255,255,0.08);color:#f5f5f7;
@@ -278,14 +289,14 @@
     <div class="wrap">
       <div style="border-radius:24px;background:#0c0c0f;border:1px solid var(--line-strong);padding:clamp(36px,5vw,56px) clamp(24px,4vw,48px);text-align:center;">
         <p class="eyebrow">Бесплатный мини-аудит · за 24 часа</p>
-        <h2 class="title-grad" style="margin:0 auto 14px;max-width:640px;font-size:clamp(26px,3.6vw,40px);font-weight:600;letter-spacing:-0.028em;line-height:1.1;">
-          Пришлите 2–3 ваших текущих креатива — покажем, где они теряют клики.
+        <h2 class="title-grad" style="margin:0 auto 14px;max-width:820px;font-size:clamp(24px,3.3vw,38px);font-weight:600;letter-spacing:-0.028em;line-height:1.1;text-wrap:balance;">
+          Пришлите 2–3 ваших текущих креатива —<br>покажем, где они теряют клики.
         </h2>
         <p style="margin:0 auto 26px;max-width:520px;font-size:16px;line-height:1.5;color:var(--txt-muted);">
           За 24 часа разберём текущую рекламу и предложим 3 сильных угла для нового теста. Первые концепты под ваш проект — за 48 часов.
         </p>
         <div style="display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;">
-          <button class="btn-primary" onClick="{{ requestAudit }}">Получить разбор в Telegram</button>
+          <button class="btn-peach" onClick="{{ requestAudit }}">Получить разбор в Telegram</button>
           <a href="/#pricing" class="btn-secondary" style="text-decoration:none;">Форматы и цены</a>
         </div>
         <p style="margin:16px 0 0;font-size:13px;color:var(--txt-muted);">
